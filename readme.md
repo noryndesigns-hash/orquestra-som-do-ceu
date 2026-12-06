@@ -1,50 +1,101 @@
-# Orquestra Som do Céu · Gestão de Presença (celular + Supabase)
+# Orquestra Som do Céu · Gestão de Presença
 
-Pacote: `index.html` (o app, feito para celular), **`config.js` (o único arquivo que você edita)**, `manifest.webmanifest`, `sw.js` e `icons/` (instalação no celular), `_headers` (segurança na hospedagem), `supabase/schema.sql` (banco, segurança, configuração inicial), `supabase/config.toml` e `supabase/templates/` (opcional: Autenticação por comando).
-Mantenha `index.html`, `config.js`, `manifest.webmanifest`, `sw.js` e `icons/` na mesma pasta ao publicar. Só funciona em HTTPS (ou `localhost`).
+Sistema para a liderança da Orquestra Som do Céu: chamada, frequência, integrantes, aniversários, partituras, relatórios e um assistente de IA. Funciona no celular e no computador, instalável como aplicativo. Os dados ficam no Supabase, protegidos por RLS.
 
-> **Estado real:** o site já aponta para o seu projeto Supabase. Faltam: rodar o `schema.sql`, configurar a autenticação e o e-mail (SMTP), hospedar e criar o primeiro administrador. **Atenção:** a chave `anon` fica visível no site por definição; os dados só ficam protegidos depois de rodar o `schema.sql` (RLS). Se o projeto tiver outras tabelas, confirme que todas têm RLS ligado. O código foi testado contra um Supabase **simulado em memória** (70 verificações). O `schema.sql`, o RLS, os e-mails, o Storage e o tempo real **nunca rodaram num projeto real**. Use o verificador (passo 7) e a lista final antes de usar com dados reais.
+## Arquivos
 
-## Configuração em 7 passos (cerca de 20 minutos)
-**1. Projeto.** Em supabase.com crie conta e um projeto (plano Free). Em **Project Settings → API** copie a **Project URL** e a chave **anon public**. (A chave `service_role` e a senha do banco **nunca** vão para o site.)
+| Arquivo | Função |
+|---|---|
+| `index.html` | O sistema inteiro (interface, lógica e estilos) |
+| `config.js` | Liga o site ao seu projeto Supabase (URL, chave anon, sitekey do captcha). É o único arquivo que você edita |
+| `sw.js` | Cache da "casca" do app. Não guarda dados nem login |
+| `manifest.webmanifest`, `icons/` | Instalação no celular |
+| `_headers` | Cabeçalhos de segurança (CSP, HSTS, etc.) lidos pelo Cloudflare Pages |
+| `fundo-aniversario.jpg` | Foto usada na aba de Aniversários |
+| `supabase/schema.sql` | Banco, RLS, funções e bucket de fotos |
+| `supabase/primeiro-admin.sql` | Promove a primeira conta a administrador |
+| `supabase/ai-usage.sql` | Limite diário de perguntas à IA e histórico |
+| `supabase/ai-config.sql` | Memória da IA e permissão para apagar o histórico |
+| `supabase/partituras.sql` | Tabela e armazenamento privado das partituras |
+| `supabase/partituras-acoes.sql` | Permite mover partituras entre naipes |
+| `supabase/excluir-integrante.sql` | Exclusão de integrante com histórico (somente administradores) |
+| `supabase/functions/assistente-ia/index.ts` | Edge Function da IA (chave do provedor fica nos secrets) |
+| `supabase/templates/` | Modelos de e-mail de confirmação e recuperação de senha |
+| `supabase/config.toml` | Configuração opcional pela CLI do Supabase |
 
-**2. Banco.** **SQL Editor → New query**, cole `supabase/schema.sql` e rode **uma vez**. Isso cria tabelas, RLS, o bucket privado `photos`, as funções e a configuração inicial do grupo (sem dados de pessoas).
+**Nunca publique** arquivos `.env`, chaves `service_role`, senhas do banco ou tokens. A chave `anon` no `config.js` é pública por definição; a segurança dos dados depende do RLS.
 
-**3. Autenticação** (painel **Authentication**), ou rode `supabase/config.toml` pela CLI (opcional, não testado):
-- **Providers → Email:** *Confirm email* ligado · *Minimum password length* 8 · *Email OTP length* **6**.
-- **URL Configuration:** *Site URL* e *Redirect URLs* = o endereço do site (passo 5).
-- **SMTP próprio** (obrigatório para uso real; o e-mail padrão é só para testes e limitado): Resend, Brevo etc. em **Project Settings → Authentication → SMTP**.
-- **Attack Protection → Enable Captcha protection:** provedor **hCaptcha** e cole a **Secret key** da sua conta hCaptcha (nunca no site). A sitekey pública já está em `config.js` (`hcaptchaSiteKey`); o site envia o token do CAPTCHA em cadastro, login, reenvio de código e recuperação de senha. Para desligar o CAPTCHA no site, deixe `hcaptchaSiteKey` vazio **e** desligue a proteção no painel.
-- **Email Templates → Confirm signup:** use o conteúdo de `supabase/templates/confirmation.html` (precisa de `{{ .Token }}`). **Reset Password:** `recovery.html`.
+## Passo a passo para colocar no ar
 
-**4. Ligar o site.** O `config.js` **já vem preenchido** com o projeto `cbijjlyhxxkmywfalnqv` (URL derivada da chave anon; confira se é a mesma de **Project Settings → API**). Se você trocar de projeto, edite `url` e `anonKey`.
+### 1. Projeto no Supabase
+Crie um projeto (plano gratuito). Em **Project Settings → API** confira se a URL e a chave `anon` batem com as do `config.js`.
 
-**5. Publicar.** Arraste a pasta inteira para Cloudflare Pages, Netlify ou GitHub Pages (todos têm plano gratuito com HTTPS). Volte ao passo 3 e informe o endereço em *Site URL*.
+### 2. Banco de dados (SQL Editor, uma aba por arquivo, nesta ordem)
+1. `supabase/schema.sql`
+2. `supabase/primeiro-admin.sql` (depois de criar a conta do administrador, passo 4)
+3. `supabase/ai-usage.sql`
+4. `supabase/ai-config.sql`
+5. `supabase/partituras.sql`
+6. `supabase/partituras-acoes.sql`
+7. `supabase/excluir-integrante.sql`
 
-**6. Primeiro administrador.** Ninguém vira administrador sozinho: toda conta nova entra como **Aguardando**. Crie a conta do proprietário (e-mail `nicolasayardesramos@gmail.com`) em **Authentication → Users → Add user**, com uma senha nova e **Auto Confirm User** marcado (não precisa de SMTP para o primeiro acesso), e rode `supabase/primeiro-admin.sql` no **SQL Editor**: ele promove essa conta a administrador geral e mostra uma linha de conferência. (Alternativa: criar a conta pelo site, com o código por e-mail.) Os demais líderes criam conta e você libera em **Centro de Contas → Usuários e permissões** (perfis: Administrador, Responsável pela chamada, Consulta).
+Todos podem ser executados mais de uma vez sem erro.
 
-**7. Verificar.** Abra `https://SEU-SITE/?diag=1`: o app testa URL, autenticação, confirmação de e-mail ligada, tabelas protegidas e funções criadas, e diz o que falta. (Não dá para checar daqui: tamanho do código OTP, SMTP, modelos de e-mail e o bucket de fotos.)
+### 3. Autenticação (Authentication)
+- **Providers → Email:** *Confirm email* ligado, *Email OTP length* = 6, *Minimum password length* = 8.
+- **URL Configuration:** *Site URL* e *Redirect URLs* = endereço final do site (passo 5).
+- **SMTP:** obrigatório para uso real. Recomendado Resend (`smtp.resend.com`, porta 465, usuário `resend`, senha = chave API). Sem domínio próprio, o remetente é `onboarding@resend.dev`.
+- **Email Templates:** use `supabase/templates/confirmation.html` (precisa de `{{ .Token }}`) e `recovery.html`.
+- **Attack Protection:** ative o captcha com **hCaptcha** e cole a *Secret key* no painel. A *site key* pública já está no `config.js`. A secreta nunca vai para o site.
 
-## Migrar os dados do app atual
-1. No app atual: **Centro de Contas → Backup e exportação**, marque tudo **incluindo “Fotos (dentro do arquivo)”** e crie o backup (`.json`).
-2. No site novo: **Centro de Contas → Restaurar dados**, escolha o arquivo, confira a prévia e use **“Importar sem substituir”**. O histórico de auditoria antigo não é importado.
+### 4. Primeiro administrador
+1. Em **Authentication → Users → Add user**, crie a conta do proprietário com uma senha nova e marque *Auto Confirm User*.
+2. No SQL Editor, rode `supabase/primeiro-admin.sql` (ajuste o e-mail dentro do arquivo, se necessário).
+3. Os demais líderes criam conta pelo site. Quem aprova e define o perfil é o administrador, em **Centro de Contas → Usuários e permissões**.
 
-## Celular
-Barra inferior com 4 abas + **Mais**, janelas que sobem de baixo (arraste para fechar), botões de 48 px, campos de 16 px (sem zoom no iPhone), chamada com barra fixa de **Finalizar** e contador. **Instalar:** Android/Chrome: **Mais → Instalar no celular**; iPhone/Safari: **Compartilhar → Adicionar à Tela de Início**. O modo instalado guarda só a “casca” da tela; **dados e login nunca ficam em cache**. Ao publicar versão nova, troque `gdi-v1` por `gdi-v2` em `sw.js`. Não foi testado em aparelhos reais.
+### 5. Assistente de IA (opcional)
+Em **Edge Functions**, publique a função `assistente-ia` (conteúdo de `supabase/functions/assistente-ia/index.ts`). Depois, em **Secrets**, cadastre:
+- `AI_BASE_URL` (ex.: `https://api.groq.com/openai/v1`)
+- `AI_MODEL` (ex.: `openai/gpt-oss-20b`)
+- `AI_API_KEY` (chave do provedor)
+- `AI_MODELS` (opcional, lista de modelos separada por vírgula)
+- `ALLOWED_ORIGINS` (endereço do site, separado por vírgula; inclua `http://localhost:8080` para testar localmente)
 
-## Como o app trabalha
-- **Salvamento automático:** o selo no topo mostra *Salvando…*, *Salvo na nuvem* (só após a confirmação do servidor), *Sem conexão*, *Falha ao salvar* ou *N alterações pendentes*. Sem internet, a alteração fica guardada neste aparelho e é reenviada sem duplicar; isso **não** substitui a nuvem e some se o navegador limpar os dados. Fotos não entram na fila.
-- **Conflitos:** integrantes, configurações e presenças têm versão; se outro líder alterou o mesmo registro, a gravação é recusada e nada é sobrescrito.
-- **Fotos:** bucket privado, URLs assinadas de 1 hora. Remover só marca como removida; a exclusão definitiva é uma ação à parte em **Centro de Contas → Armazenamento**.
-- **Armazenamento:** mede o banco (`pg_database_size`) e os arquivos (`storage.objects`) por uma função restrita a administradores, a cada 15 minutos e depois de fotos e restaurações. Alertas em 70/85/95% (configuráveis). Se a medição falhar, aparece “desconhecida”, nunca um número inventado. Nada é apagado automaticamente.
+Sem esses secrets, a aba mostra "não configurado" e nenhuma resposta é simulada.
 
-## Limites do plano gratuito (guias de 2026; confirme no painel)
-Banco 500 MB · arquivos 1 GB (uma fonte cita 500 MB: o app usa **500 MB** por padrão, ajustável) · transferência 5 GB/mês · 50 mil usuários ativos/mês · projeto **pausado após cerca de 1 semana sem atividade** (reative no painel) · **sem backup automático**: use o botão de backup com regularidade (o app lembra). Opção futura sem custo: rotina externa agendada (ex.: GitHub Actions com `pg_dump`), não incluída.
+### 6. Publicar o site
+Use o Cloudflare Pages conectado ao repositório do GitHub, com **Framework: None**, sem build command, sem output directory e sem root directory. Cada envio ao GitHub publica a versão nova. Anote o endereço gerado (`https://nome.pages.dev`) e atualize-o no passo 3 e no secret `ALLOWED_ORIGINS`.
 
-## Segurança: o que está e o que não está
-- RLS em todas as tabelas; visitantes sem login não leem nada; conta pendente ou suspensa perde o acesso na hora, mesmo com sessão aberta. Auditoria em tabela **só de inclusão**. O último administrador ativo não pode ser removido.
-- **Troca de privacidade:** o login por *nome de usuário* usa `login_email`, que revela o e-mail de quem tem aquele usuário a qualquer visitante que o adivinhe. Para desligar: `drop function public.login_email(text);` e use só o e-mail.
-- Corrigir chamada finalizada e exportar CSV são restritos pela interface; no banco, quem registra chamadas pode regravá-las. Não há login com Google nem autenticação multifator. Cadastro com e-mail já existente não recebe código (o Supabase não revela se o e-mail existe).
+### 7. Verificar
+Abra `https://SEU-ENDERECO/?diag=1`. A tela testa a conexão, a autenticação, as tabelas protegidas e as funções. Itens que só podem ser conferidos no painel (SMTP, tamanho do código, modelos de e-mail e bucket de fotos) aparecem como informação.
 
-## Testes no seu projeto (faça antes de usar)
-Cadastro com código por e-mail · login errado/certo · conta pendente sem acesso · aprovação pelo administrador · cadastro de integrante e leitura em outro aparelho · chamada e correção · foto (enviar, ver, remover) · desligar a internet e religar · duas pessoas editando o mesmo integrante · conta **Consulta** tentando gravar (deve ser recusada) · alertas (reduza os limites em Armazenamento para forçar 70/85/95%) · backup, abrir o arquivo em **Restaurar dados** e restaurar num projeto de teste · recuperação de senha.
+## Atualizações do site
+
+Ao publicar uma versão nova, troque o nome do cache em `sw.js` (`gdi-vN` para `gdi-vN+1`) para que os aparelhos baixem a versão atual. A versão atual usa `gdi-v4`.
+
+## Uso no celular
+
+- **Android (Chrome):** menu ⋮ → *Instalar aplicativo*.
+- **iPhone (Safari):** Compartilhar → *Adicionar à Tela de Início*.
+
+A barra inferior tem as abas principais; *Mais* abre as demais. Segure um ícone do menu e arraste para trocar de aba.
+
+## Dados e segurança
+
+- **Salvamento automático:** o selo do topo mostra se a alteração já está na nuvem. Sem internet, a alteração fica guardada neste aparelho e é enviada quando a conexão volta.
+- **Conflitos:** se outro líder alterou o mesmo registro, a gravação é recusada e nada é sobrescrito.
+- **Exclusão:** integrantes são arquivados por padrão. A exclusão definitiva é restrita a administradores; se houver histórico de presença, o sistema pede uma confirmação explícita, porque o histórico também é apagado.
+- **Termos e cookies:** o aviso de cookies permite escolher somente os necessários. Os termos de uso são aceitos pela primeira vez em cada conta e podem ser consultados em *Preferências → Privacidade*.
+- **Backups:** o plano gratuito do Supabase não tem backup automático. Exporte regularmente em **Centro de Contas → Backup e exportação**.
+
+## Limites e cuidados
+
+- **Plano gratuito:** banco de 500 MB, arquivos de 1 GB, projeto pausado após cerca de uma semana sem acesso. Entre no site ao menos uma vez por semana.
+- **Limites de IA:** o plano gratuito de provedores tem limite de tokens por minuto. Em uso intenso, as respostas podem falhar temporariamente.
+- **Login por nome de usuário:** revela o e-mail de quem tem aquele usuário. Para desativar, rode `drop function public.login_email(text);` e use somente o e-mail.
+- **Partituras escaneadas** (feitas de foto) não têm texto, então o naipe não é sugerido automaticamente.
+- **O que não foi testado em um projeto real:** cadastro com código por e-mail, Storage, tempo real e a aplicação dos SQLs. Confira com a lista de testes antes de usar com dados reais.
+
+## Testes recomendados (no seu projeto, antes de usar)
+
+Cadastro e confirmação por e-mail · login correto e errado · conta pendente sem acesso · aprovação pelo administrador · cadastro de integrante e leitura em outro aparelho · chamada e correção · foto · desligar a internet e religar · edição simultânea do mesmo registro · conta de Consulta tentando gravar (deve ser recusada) · alertas de armazenamento · backup e restauração num projeto de teste · recuperação de senha · assistente de IA e limite diário · partituras (envio, busca, movimentação, exclusão).
