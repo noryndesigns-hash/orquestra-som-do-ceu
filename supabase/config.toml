@@ -1,0 +1,42 @@
+# OPCIONAL e NÃO TESTADO: aplica as configurações de Autenticação por comando (Supabase CLI), em vez de clicar no painel.
+#   npx supabase login
+#   npx supabase link --project-ref cbijjlyhxxkmywfalnqv
+#   npx supabase config push
+# Antes, troque site_url pelo endereço real do site. Se algo falhar, faça o passo 3 do README pelo painel.
+project_id = "som-do-ceu"
+
+[auth]
+site_url = "https://SEU-SITE-AQUI"
+additional_redirect_urls = ["https://SEU-SITE-AQUI"]
+minimum_password_length = 8
+password_requirements = "letters_digits"
+
+# CAPTCHA (hCaptcha). A sitekey pública está no config.js; a SECRET fica só aqui (via variável de ambiente) ou no painel.
+[auth.captcha]
+enabled = true
+provider = "hcaptcha"
+secret = "env(SUPABASE_AUTH_CAPTCHA_SECRET)"
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 3600
+max_frequency = "60s"
+
+[auth.email.template.confirmation]
+subject = "Seu código de verificação — Orquestra Som do Céu"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Redefinir senha — Orquestra Som do Céu"
+content_path = "./supabase/templates/recovery.html"
+
+# E-mail real exige SMTP próprio (o serviço padrão é só para testes). Preencha e use uma variável de ambiente para a senha:
+# [auth.email.smtp]
+# host = "smtp.seuprovedor.com"
+# port = 587
+# user = "usuario"
+# pass = "env(SMTP_PASS)"
+# admin_email = "no-reply@seudominio.com"
+# sender_name = "Orquestra Som do Céu"

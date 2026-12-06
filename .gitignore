@@ -1,0 +1,19 @@
+# Segredos e configurações locais
+.env
+.env.*
+*.key
+*.pem
+supabase/.temp/
+supabase/.branches/
+.supabase/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependências e saídas de build
+node_modules/
+*.zip
+supabase.exe
