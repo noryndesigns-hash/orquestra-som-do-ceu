@@ -2396,17 +2396,6 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset||{};if(d.ad){
 if(d.ot!=null){t.value=t.value.replace(/\D/g,'').slice(-1);const n=document.querySelector('[data-ot="'+(+d.ot+1)+'"]');if(t.value&&n)n.focus();if(otpVal().length==OTPLEN)AC.xv()}});
 document.addEventListener('paste',e=>{const t=e.target;if(t.dataset&&t.dataset.ot!=null){const s=((e.clipboardData&&e.clipboardData.getData('text'))||'').replace(/\D/g,'').slice(0,OTPLEN);if(s){e.preventDefault();document.querySelectorAll('.ot').forEach((b,i)=>b.value=s[i]||'');if(s.length==OTPLEN)AC.xv()}}});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!db&&e.target.dataset&&e.target.dataset.ad!=null){const m={login:'xl',account:'xa',personal:'xp',recover:'xrc',reset:'xrn'}[AU.v];if(m&&e.target.type!='checkbox')AC[m]()}});
-
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('./sw.js').then(reg=>{
-    reg.addEventListener('updatefound',()=>{
-      const nw=reg.installing;
-      nw.addEventListener('statechange',()=>{
-        if(nw.state==='installed'&&navigator.serviceWorker.controller){
-          toast('Nova versão disponível — recarregue a página para atualizar.',0,8000);
-        }
-      });
-    });
-  }).catch(()=>{});
 boot();
 /* mouse-motion */
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(pointer:coarse)').matches)return;const r=document.documentElement;let q=0,e;addEventListener('pointermove',ev=>{e=ev;if(q)return;q=requestAnimationFrame(()=>{q=0;const x=e.clientX,y=e.clientY,w=innerWidth,h=innerHeight;r.style.setProperty('--px',(x/w-.5).toFixed(3));r.style.setProperty('--py',(y/h-.5).toFixed(3));document.body.style.setProperty('--mx',x+'px');document.body.style.setProperty('--my',y+'px');const c=e.target.closest&&e.target.closest('.card,.au-glass-card');if(c){const b=c.getBoundingClientRect(),px=(x-b.left)/b.width,py=(y-b.top)/b.height,k=c.offsetHeight>420?2:5;c.style.setProperty('--ry',((px-.5)*k).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-py)*k).toFixed(2)+'deg');c.style.setProperty('--cx',(x-b.left)+'px');c.style.setProperty('--cy',(y-b.top)+'px')}const p=e.target.closest&&e.target.closest('.bdp');if(p){const b=p.getBoundingClientRect();p.style.setProperty('--mx2',(x-b.left)+'px');p.style.setProperty('--my2',(y-b.top)+'px')}})},{passive:true});addEventListener('pointerout',ev=>{const c=ev.target.closest&&ev.target.closest('.card,.au-glass-card');if(c&&!c.contains(ev.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}})})();
