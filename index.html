@@ -1720,8 +1720,7 @@ async function ptExcluir({id}){
   const p=PTS.lista.find(x=>x.id==id);if(!p)return;
   if(!confirm(`Excluir "${p.titulo}"? Esta ação não pode ser desfeita.`))return;
   W(async()=>{
-    const r1=await sb.storage.from('partituras').remove([p.caminho]);if(r1.error)throw r1.error;
-    const r2=await sb.from('partituras').delete().eq('id',id);if(r2.error)throw r2.error;
+    const r2=await sb.from('partituras').update({apagado_em:new Date().toISOString()}).eq('id',id);if(r2.error)throw r2.error;
     PTS.lista=PTS.lista.filter(x=>x.id!=id);
   },'Partitura excluída.');
 }
