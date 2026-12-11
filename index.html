@@ -1674,7 +1674,7 @@ function ptDetectar(texto){
 async function ptLoad(){
   if(PTS.loading)return;PTS.loading=true;
   try{
-    const {data,error}=await sb.from('partituras').select('id,titulo,compositor,naipe,caminho,criado_em').order('titulo');
+    const {data,error}=await sb.from('partituras').select('id,titulo,compositor,naipe,caminho,criado_em,apagado_em').order('titulo');
     if(error)throw error;
     PTS.lista=data||[];
   }catch(e){toast('Não foi possível carregar as partituras.',1)}
