@@ -1728,7 +1728,7 @@ async function ptExcluir({id}){
 const ptNorm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function ptFiltrados(){
   const q=ptNorm(PTS.busca);
-  let l=PTS.lista.filter(p=>(PTS.naipe=='todos'||p.naipe==PTS.naipe)&&(!q||ptNorm(p.titulo+' '+(p.compositor||'')).includes(q)));
+  let l=PTS.lista.filter(p=>(!p.apagado_em&&(PTS.naipe=='todos'||p.naipe==PTS.naipe))&&(!q||ptNorm(p.titulo+' '+(p.compositor||'')).includes(q)));
   if(PTS.ordem=='titulo')l=l.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-BR'));
   if(PTS.ordem=='recentes')l=l.sort((a,b)=>String(b.criado_em||'').localeCompare(String(a.criado_em||'')));
   return l;
