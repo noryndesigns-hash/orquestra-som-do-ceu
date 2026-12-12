@@ -1286,6 +1286,7 @@ Object.assign(AC,{
   }
 });
 
+Object.assign(AC,{iaRetry:()=>{IA.erro=false;IA.loaded=false;iaLoad();render()}});
 function hdr(){const el=$('#tp');if(!el)return;const f=(ME.name||'').split(' ')[0],dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 el.innerHTML=`<div class=tl><img class=ml src="${WL}" alt="Orquestra Som do Céu"><span class=gr>Olá${f?', '+esc(f):''}</span><small>${dt}</small></div><div class=ac>${syncH()}<div class=acr>${notifH()}<button class=chip data-a=am aria-haspopup=menu aria-expanded=${AMO} aria-label="Menu da conta">${av({name:ME.name||'U',photo:ME.av},36)}<span class=cn><b>${esc(ME.name||'Minha conta')}</b><small>${RN[ROLE]}</small></span><i class=dot title="Sessão ativa"></i>${ic('chev')}</button></div>${AMO?menuH():''}</div>`}
 function countUp(){if(typeof performance=='undefined')return;document.querySelectorAll('#v .k b').forEach(b=>{const n=+b.textContent;if(!/^\d+$/.test(b.textContent)||n<2)return;const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
@@ -1389,11 +1390,10 @@ async function iaLoad(){
   if(IA.loading)return;IA.loading=true;
   try{
     const h=await iaCab();
-    const [e,hi]=await Promise.all([fetch(iaUrl()+'?acao=estado',{headers:h}).then(r=>r.json()),fetch(iaUrl()+'?acao=historico',{headers:h}).then(r=>r.json())]);
-    IA.pend=!e.configurado;IA.uso={usado:e.usado||0,limite:e.limite||30};IA.modelos=e.modelos||[];if(!IA.modelo&&IA.modelos.length)IA.modelo=IA.modelos[0];
+    const [rE,rH]=await Promise.all([fetch(iaUrl()+'?acao=estado',{headers:h}),fetch(iaUrl()+'?acao=historico',{headers:h})]);if(!rE.ok)throw new Error('estado '+rE.status);const e=await rE.json();const hi=rH.ok?await rH.json():{};if(typeof e.configurado!=='boolean')throw new Error('resposta sem estado');IA.pend=e.configurado===false;IA.uso={usado:e.usado||0,limite:e.limite||30};IA.modelos=e.modelos||[];if(!IA.modelo&&IA.modelos.length)IA.modelo=IA.modelos[0];
     if(hi.nomes)IA.nomes=hi.nomes;
     if(!IA.msgs.length&&Array.isArray(hi.mensagens))IA.msgs=hi.mensagens.map(m=>({role:m.role,content:m.content,charts:m.charts||null}));
-  }catch(err){IA.erro=true}
+  }catch(err){IA.erro=true;IA.erroMsg=(err&&err.message)||'erro'}
   finally{IA.loading=false;IA.loaded=true;if(tab=='ia')render()}
 }
 async function iaAsk(q){
@@ -1527,7 +1527,7 @@ function iaV(){
       </div>
     </div>
     <input type=file id=iaArq accept=".txt,.csv,.md,.json,.pdf" hidden>
-    ${IA.erro?'<p class=er>Não foi possível carregar o histórico. Recarregue a página.</p>':''}
+    ${IA.erro?'<div class=ia-banner>Não foi possível falar com o assistente agora ('+esc(IA.erroMsg||'')+'). <button class=btn2 data-a=iaRetry>Tentar de novo</button></div>':''}
   </div>`;
 }
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='iaArq')iaLerArquivo(e.target.files[0])});
