@@ -1386,11 +1386,18 @@ const iaN=t=>String(t==null?'':t).replace(/Integrante \d+/g,c=>IA.nomes[c]||c);
 const IA_SUG=['Quantos integrantes estão ativos?','Qual foi a frequência geral no último mês?','Quem teve mais faltas não justificadas este ano?','Mostre um gráfico de barras da frequência por integrante no último trimestre'];
 const iaUrl=()=>CFG.url+'/functions/v1/assistente-ia';
 async function iaCab(){const s=(await sb.auth.getSession()).data.session;if(!s)throw new Error('sem sessão');return{apikey:CFG.anonKey,Authorization:'Bearer '+s.access_token}}
+async function iaFetch(url,opts){
+  const base=opts||{};
+  const go=async()=>fetch(url,{...base,headers:{...(await iaCab()),...(base.headers||{})}});
+  let r=await go();
+  if(r.status==401){try{await sb.auth.refreshSession()}catch(e){} r=await go()}
+  return r;
+}
 async function iaLoad(){
   if(IA.loading)return;IA.loading=true;
   try{
     const h=await iaCab();
-    const [rE,rH]=await Promise.all([fetch(iaUrl()+'?acao=estado',{headers:h}),fetch(iaUrl()+'?acao=historico',{headers:h})]);if(!rE.ok)throw new Error('estado '+rE.status);const e=await rE.json();const hi=rH.ok?await rH.json():{};if(typeof e.configurado!=='boolean')throw new Error('resposta sem estado');IA.pend=e.configurado===false;IA.uso={usado:e.usado||0,limite:e.limite||30};IA.modelos=e.modelos||[];if(!IA.modelo&&IA.modelos.length)IA.modelo=IA.modelos[0];
+    const [rE,rH]=await Promise.all([iaFetch(iaUrl()+'?acao=estado'),iaFetch(iaUrl()+'?acao=historico')]);if(!rE.ok)throw new Error('estado '+rE.status);const e=await rE.json();const hi=rH.ok?await rH.json():{};if(typeof e.configurado!=='boolean')throw new Error('resposta sem estado');IA.pend=e.configurado===false;IA.uso={usado:e.usado||0,limite:e.limite||30};IA.modelos=e.modelos||[];if(!IA.modelo&&IA.modelos.length)IA.modelo=IA.modelos[0];
     if(hi.nomes)IA.nomes=hi.nomes;
     if(!IA.msgs.length&&Array.isArray(hi.mensagens))IA.msgs=hi.mensagens.map(m=>({role:m.role,content:m.content,charts:m.charts||null}));
   }catch(err){IA.erro=true;IA.erroMsg=(err&&err.message)||'erro'}
@@ -1401,7 +1408,7 @@ async function iaAsk(q){
   if(IA.uso&&IA.uso.usado>=IA.uso.limite){toast('Limite diário atingido. Tente amanhã.',1);return}
   const anexo=IA.anexo;IA.anexo=null;IA.msgs.push({role:'user',content:q,novo:true});IA.busy=true;IA.draft='';iaRolar(true);render();
   try{
-    const r=await fetch(iaUrl(),{method:'POST',headers:{...await iaCab(),'Content-Type':'application/json'},body:JSON.stringify({messages:(()=>{const p=IA.msgs.slice(-10).map(m=>({role:m.role,content:m.content}));if(anexo)p[p.length-1].content='Conteúdo do arquivo "'+anexo.nome+'":\n'+anexo.texto+'\n\nPergunta: '+q;return p})(),modelo:IA.modelo,modo:IA.modo,anexoPdf:!!IA.pdfBlob})});
+    const r=await iaFetch(iaUrl(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:(()=>{const p=IA.msgs.slice(-10).map(m=>({role:m.role,content:m.content}));if(anexo)p[p.length-1].content='Conteúdo do arquivo "'+anexo.nome+'":\n'+anexo.texto+'\n\nPergunta: '+q;return p})(),modelo:IA.modelo,modo:IA.modo,anexoPdf:!!IA.pdfBlob})});
     const j=await r.json().catch(()=>({}));
     if(r.ok){tocar('resposta');if(j.nomes)IA.nomes=j.nomes;const propostas=(j.acoes||[]).map(a=>({...a,estado:'pendente'}));setTimeout(()=>{const a=[...document.querySelectorAll('.ia-assistant .ia-av')].pop();explodir(a,16)},120);IA.msgs.push({role:'assistant',content:j.resposta||'',charts:j.graficos&&j.graficos.length?j.graficos:null,acoes:propostas.length?propostas:null,novo:true});if(IA.uso)IA.uso.usado++}
     else if(r.status==503){tocar('aviso');IA.msgs.pop();IA.draft=q;IA.pend=true;toast(j.mensagem||'Assistente indisponível.',1)}
