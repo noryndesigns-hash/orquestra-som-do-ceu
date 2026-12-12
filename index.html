@@ -1724,10 +1724,18 @@ async function ptExcluir({id}){
     PTS.lista=PTS.lista.filter(x=>x.id!=id);
   },'Partitura excluída.');
 }
-const ptNorm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+async function ptRestaurar({id}){
+  const p=PTS.lista.find(x=>x.id==id);if(!p)return;
+  W(async()=>{
+    const r=await sb.from('partituras').update({apagado_em:null}).eq('id',id);if(r.error)throw r.error;
+    p.apagado_em=null;
+    PTS.lista=[...PTS.lista];
+  },'Partitura restaurada.');
+}
+  const ptNorm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function ptFiltrados(){
   const q=ptNorm(PTS.busca);
-  let l=PTS.lista.filter(p=>(!p.apagado_em&&(PTS.naipe=='todos'||p.naipe==PTS.naipe))&&(!q||ptNorm(p.titulo+' '+(p.compositor||'')).includes(q)));
+  let l=PTS.lista.filter(p=>((PTS.lixeira ? !!p.apagado_em : !p.apagado_em)&&(PTS.naipe=='todos'||p.naipe==PTS.naipe))&&(!q||ptNorm(p.titulo+' '+(p.compositor||'')).includes(q)));
   if(PTS.ordem=='titulo')l=l.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-BR'));
   if(PTS.ordem=='recentes')l=l.sort((a,b)=>String(b.criado_em||'').localeCompare(String(a.criado_em||'')));
   return l;
@@ -1768,7 +1776,8 @@ document.addEventListener('change',e=>{
 Object.assign(AC,{
   ptNova:()=>{const i=document.getElementById('ptArq');if(i){i.value='';i.click()}},
   ptLimpar:()=>{PTS.busca='';PTS.naipe='todos';PTS.ordem='naipe';render()},
-  ptBaixar,ptExcluir,ptEnviar
+  ptBaixar,ptExcluir,
+},ptEnviar
 });
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='ptArq')ptPreparar(e.target.files[0])});
 
@@ -2398,4 +2407,47 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!db&&e.target.dataset
 boot();
 /* mouse-motion */
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(pointer:coarse)').matches)return;const r=document.documentElement;let q=0,e;addEventListener('pointermove',ev=>{e=ev;if(q)return;q=requestAnimationFrame(()=>{q=0;const x=e.clientX,y=e.clientY,w=innerWidth,h=innerHeight;r.style.setProperty('--px',(x/w-.5).toFixed(3));r.style.setProperty('--py',(y/h-.5).toFixed(3));document.body.style.setProperty('--mx',x+'px');document.body.style.setProperty('--my',y+'px');const c=e.target.closest&&e.target.closest('.card,.au-glass-card');if(c){const b=c.getBoundingClientRect(),px=(x-b.left)/b.width,py=(y-b.top)/b.height,k=c.offsetHeight>420?2:5;c.style.setProperty('--ry',((px-.5)*k).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-py)*k).toFixed(2)+'deg');c.style.setProperty('--cx',(x-b.left)+'px');c.style.setProperty('--cy',(y-b.top)+'px')}const p=e.target.closest&&e.target.closest('.bdp');if(p){const b=p.getBoundingClientRect();p.style.setProperty('--mx2',(x-b.left)+'px');p.style.setProperty('--my2',(y-b.top)+'px')}})},{passive:true});addEventListener('pointerout',ev=>{const c=ev.target.closest&&ev.target.closest('.card,.au-glass-card');if(c&&!c.contains(ev.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}})})();
+/* ===== Lixeira de partituras ===== */
+(function(){
+  const rotularBotao=(btn)=>{
+    btn.textContent=PTS.lixeira?'↩ Voltar às partituras':'🗑 Mostrar lixeira';
+  };
+
+  function garantirBotao(){
+    if(document.getElementById('ptBtnLixeira'))return;
+    const alvo=[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Importar ZIP'));
+    if(!alvo)return;
+    const btn=document.createElement('button');
+    btn.id='ptBtnLixeira';
+    btn.type='button';
+    btn.className=alvo.className;
+    rotularBotao(btn);
+    btn.onclick=()=>{
+      PTS.lixeira=!PTS.lixeira;
+      rotularBotao(btn);
+      render();
+    };
+    alvo.parentNode.insertBefore(btn,alvo);
+  }
+
+  function ajustarLinhas(){
+    document.querySelectorAll('[data-a="ptExcluir"]').forEach(b=>{
+      b.title=PTS.lixeira?'Restaurar':'Excluir';
+    });
+  }
+
+  new MutationObserver(()=>{garantirBotao();ajustarLinhas();})
+    .observe(document.body,{childList:true,subtree:true});
+
+    garantirBotao();
+})();
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a="ptExcluir"]');
+  if(b&&PTS.lixeira){
+    e.stopImmediatePropagation();
+    e.preventDefault();
+    ptRestaurar({id:b.dataset.id});
+  }
+},true);
 </script></body></html>
