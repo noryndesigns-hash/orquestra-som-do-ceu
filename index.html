@@ -1585,6 +1585,8 @@ try{const g=JSON.parse(localStorage.getItem('gdiMasc')||'null');if(g&&MASC_PAL[g
 const salvarMasc=()=>{if(cookiesSomenteNecessarios())return;try{localStorage.setItem('gdiMasc',JSON.stringify(MASC))}catch(e){}};
 
 /* ══ Mascote: nuvenzinha com rosto ═══════════════════════════════════════ */
+let MASC_UID=0;
+function mascAccUnico(svg){const n='m'+(++MASC_UID)+'-';return svg.replace(/id="ac-/g,'id="'+n+'ac-').replace(/url\(#ac-/g,'url(#'+n+'ac-')}
 const NUVEM=(c='')=>{
   const P=MASC_PAL[MASC.cor],[c0,c1,c2,c3]=P.c;
   const CORPO='M26 80 C12 80 10 62 22 58 C16 44 28 34 40 38 C42 22 62 16 68 32 C80 24 94 34 88 48 C98 52 96 72 84 72 C84 84 68 88 60 82 C54 90 36 90 32 82 C30 81 28 81 26 80 Z';
@@ -1621,7 +1623,7 @@ const NUVEM=(c='')=>{
     <ellipse class="mc-sorriso" cx="51" cy="68" rx="3.6" ry="2" fill="#ff7aa6"/>
     <ellipse class="mc-oh" cx="51" cy="65" rx="3.4" ry="4" fill="#0b1956"/>
   </g>
-  ${MASC_ACC[MASC.acc].svg}
+  ${mascAccUnico(MASC_ACC[MASC.acc].svg)}
 </svg>`;
 };
 
