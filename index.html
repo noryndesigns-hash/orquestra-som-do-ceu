@@ -1416,6 +1416,44 @@ Object.assign(AC,{
   albSalvar:({id})=>albSalvarF(id),
   albExcluir:({id})=>albExcluirF(id)
 });
+/* ===== Foto de perfil ===== */
+async function perfilFotoCarregar(){
+  try{
+    const {data}=await sb.from('perfil_foto').select('caminho').eq('user_id',UID).maybeSingle();
+    if(!data)return;
+    const {data:s}=await sb.storage.from('photos').createSignedUrl(data.caminho,86400*7);
+    if(s?.signedUrl){ME.av=s.signedUrl;if(tab=='home'||tab=='mc')render()}
+  }catch(e){}
+}
+async function avatarQuadrado(file){
+  const img=await new Promise((ok,err)=>{const u=URL.createObjectURL(file);const i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);err(new Error('Não foi possível ler a imagem.'))};i.src=u});
+  const lado=Math.min(img.width,img.height),tam=512;
+  const c=document.createElement('canvas');c.width=tam;c.height=tam;
+  c.getContext('2d').drawImage(img,(img.width-lado)/2,(img.height-lado)/2,lado,lado,0,0,tam,tam);
+  const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.88));
+  if(!blob)throw new Error('Não foi possível preparar a imagem.');
+  return blob;
+}
+function meFotoEscolher(){
+  const i=document.createElement('input');
+  i.type='file';i.accept='image/*';
+  i.onchange=()=>{if(i.files[0])meFotoSalvar(i.files[0])};
+  i.click();
+}
+async function meFotoSalvar(file){
+  W(async()=>{
+    const blob=await avatarQuadrado(file);
+    const caminho=`perfis/${UID}.jpg`;
+    const up=await sb.storage.from('photos').upload(caminho,blob,{contentType:'image/jpeg',upsert:true});
+    if(up.error)throw up.error;
+    const r=await sb.from('perfil_foto').upsert({user_id:UID,caminho,atualizado_em:new Date().toISOString()});
+    if(r.error)throw r.error;
+    const {data:s}=await sb.storage.from('photos').createSignedUrl(caminho,86400*7);
+    ME.av=(s?.signedUrl||'')+'&v='+Date.now();
+    render();
+  },'Foto de perfil atualizada.');
+}
+Object.assign(AC,{meFoto:()=>meFotoEscolher()});
 function hdr(){const el=$('#tp');if(!el)return;const f=(ME.name||'').split(' ')[0],dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 el.innerHTML=`<div class=tl><img class=ml src="${WL}" alt="Orquestra Som do Céu"><span class=gr>Olá${f?', '+esc(f):''}</span><small>${dt}</small></div><div class=ac>${syncH()}<div class=acr>${notifH()}<button class=chip data-a=am aria-haspopup=menu aria-expanded=${AMO} aria-label="Menu da conta">${av({name:ME.name||'U',photo:ME.av},36)}<span class=cn><b>${esc(ME.name||'Minha conta')}</b><small>${RN[ROLE]}</small></span><i class=dot title="Sessão ativa"></i>${ic('chev')}</button></div>${AMO?menuH():''}</div>`}
 function countUp(){if(typeof performance=='undefined')return;document.querySelectorAll('#v .k b').forEach(b=>{const n=+b.textContent;if(!/^\d+$/.test(b.textContent)||n<2)return;const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
@@ -2491,7 +2529,7 @@ if(l>=1&&(!dis.ts||l>dis.lvl||Date.now()-dis.ts>864e5))h+=`<div class="card alb 
 CCS.splice(4,0,['st','Armazenamento','save',1]);
 async function loadUsers(){if(ROLE!='admin')return;try{const{data,error}=await sb.from('profiles').select('*').order('created_at');if(error)throw error;USERS=data;render()}catch(e){toast('Não foi possível carregar os usuários: '+errMsg(e),1)}}
 Object.assign(CCP,{
-mc(){const u=SESS&&SESS.user||{};return`<div class=card><div class=row>${av({name:ME.name},64)}<div><b>${esc(ME.name)}</b><br><small class=mu>${esc(ME.email||'')}</small></div></div><p>Usuário: <b>${esc(PROF.username)}</b> · Perfil: <span class=pill>${RN[ROLE]}</span> · Situação: <span class=pill>Ativa</span></p><p><small class=mu>Conta criada em ${PROF.created_at?dtm(Date.parse(PROF.created_at)):'—'} · Login por e-mail e senha · E-mail ${u.email_confirmed_at?'verificado':'não verificado'}${LAST?' · Acesso anterior: '+dtm(LAST):''}. Para mudar o perfil de acesso, fale com um administrador.</small></p></div>`},
+mc(){const u=SESS&&SESS.user||{};return`<div class=card><div class=row>${av({name:ME.name,photo:ME.av},64)}<div><b>${esc(ME.name)}</b><br><small class=mu>${esc(ME.email||'')}</small></div><button class=btn2 data-a=meFoto style="margin-left:auto">${ic('camera')} Alterar foto</button></div><p>Usuário: <b>${esc(PROF.username)}</b> · Perfil: <span class=pill>${RN[ROLE]}</span> · Situação: <span class=pill>Ativa</span></p><p><small class=mu>Conta criada em ${PROF.created_at?dtm(Date.parse(PROF.created_at)):'—'} · Login por e-mail e senha · E-mail ${u.email_confirmed_at?'verificado':'não verificado'}${LAST?' · Acesso anterior: '+dtm(LAST):''}. Para mudar o perfil de acesso, fale com um administrador.</small></p></div>`},
 us(){const rs=[['admin','Administrador'],['op','Responsável pela chamada'],['view','Consulta']],ss=[['pending','Aguardando'],['active','Ativo'],['suspended','Suspenso']],o=(a,v)=>a.map(([k,l])=>`<option value=${k} ${k==v?'selected':''}>${l}</option>`).join('');return`<div class=card><h3>Usuários e permissões</h3><p><small class=mu>Novas contas entram como “Aguardando”. Defina o perfil e ative. O banco recusa as operações de quem está suspenso ou sem perfil, mesmo com a sessão aberta. O último administrador ativo não pode ser removido.</small></p>${tb(['Nome','Usuário / e-mail','Pediu','Perfil','Situação','Último acesso',''],USERS.map(u=>`<tr><td>${esc(u.full_name)}${u.is_owner?ic('star'):''}<td><small>${esc(u.username)}<br>${esc(u.email||'')}</small><td>${RN[u.requested_role]||'—'}<td><select id=ro_${u.id}>${o(rs,u.role)}</select><td><select id=st_${u.id}>${o(ss,u.status)}</select><td>${u.last_seen?dtm(Date.parse(u.last_seen)):'—'}<td><button class=btn2 data-a=xus data-id=${u.id}>Salvar</button></tr>`).join('')||'<tr><td colspan=7>Nenhum usuário.</tr>')}</div><div class=card><h3>O que cada perfil pode fazer</h3>${tb(['Ação','Administrador','Resp. chamada','Consulta','Aplicação'],[['Ver painel, relatórios e histórico de chamadas',1,1,1,'banco de dados'],['Fazer e finalizar chamada, justificar faltas',1,1,0,'banco de dados'],['Corrigir chamada finalizada',1,0,0,'interface + auditoria'],['Cadastrar, editar e arquivar integrantes e fotos',1,0,0,'banco de dados'],['Criar e cancelar ensaios; configurações',1,0,0,'banco de dados'],['Usuários, backups, restauração e auditoria',1,0,0,'banco de dados'],['Exportar CSV',1,0,0,'interface']].map(r=>`<tr><td>${r[0]}<td>${r[1]?ic('check'):'—'}<td>${r[2]?ic('check'):'—'}<td>${r[3]?ic('check'):'—'}<td><small>${r[4]}</small></tr>`).join(''))}</div>`},
 sg(){return`<div class=card><h3>Sessão e senha</h3><p>Conectado como <b>${esc(ME.email||'')}</b> · Perfil: ${RN[ROLE]} · Nuvem: ${SYNC.off?'sem conexão':'conectada'}</p><div class=fg><label>Nova senha<input id=np1 type=password autocomplete=new-password></label><label>Confirmar nova senha<input id=np2 type=password autocomplete=new-password></label></div><div class=row style="margin-top:10px"><button class=btn data-a=xpw>Alterar senha</button><button class=btn2 data-a=xout>Sair deste aparelho</button><button class=btn2 data-a=xoutall>Sair de todos os aparelhos</button></div></div><div class=card><h3>Controles de segurança</h3>${tb(['Controle','Situação'],[['Login e senha','Supabase Auth (e-mail e senha)'],['Verificação de e-mail','Código enviado por e-mail no cadastro'],['Recuperação de senha','Link por e-mail (exige SMTP configurado no Supabase)'],['Permissões','RLS no banco: administrador, frequência e consulta'],['Histórico de auditoria','Tabela só de inclusão (sem alteração ou exclusão)'],['Autenticação multifator','Não implementada'],['Login com Google','Não implementado'],['Backup automático','Não configurado (o plano gratuito não inclui)'],['Registro de logins e falhas','Painel do Supabase: Authentication Logs']].map(r=>`<tr><td>${r[0]}<td>${r[1]}</tr>`).join(''))}</div><div class=card><h3>Privacidade e dados pessoais</h3><p><small class=mu>Os dados dos integrantes (nome, nascimento, foto, contatos e frequência) ficam no banco e no armazenamento privado do Supabase e só são lidos por contas ativas. Nada é público. Correção e remoção de dados são feitas por um administrador; este app não oferece exclusão de conta nem exportação pessoal automática.</small></p></div>${ROLE=='admin'?`<div class=card><h3>Configurações de segurança</h3><label>Lembrar de fazer backup depois de (dias)<input id=bkd type=number min=1 max=90 value=${S.set.bkDays||7} style="max-width:160px"></label><div style="margin-top:10px"><button class=btn data-a=sbk>Salvar</button></div></div>`:''}`},
 st(){const p=stPct(),l=LIM(),t=TH(),lv=stLvl(),lb=S.bk.find(x=>x.st=='concluido'),bar=(v,lim,pc,lab)=>pc==null?`<p>${lab}: <b>desconhecido</b></p>`:`<p><b>${lab}</b>: ${fmt(v)} de ${fmt(lim)} (${pc.toFixed(1)}%) · restam ${fmt(Math.max(0,lim-v))}</p><div class=tr style="height:16px"><i style="width:${Math.min(100,pc)}%;background:${pc>=t[2]?'var(--rd)':pc>=t[1]?'#e8812c':pc>=t[0]?'var(--yl)':'var(--gn)'}"></i></div>`;
@@ -2582,7 +2620,7 @@ const mkSb=st=>window.supabase.createClient(CFG.url,CFG.anonKey,{auth:{storage:s
 function hook(){sb.auth.onAuthStateChange(ev=>{if(AU.lock)return;if(ev=='PASSWORD_RECOVERY'){AU.v='reset';render()}if(ev=='SIGNED_OUT'&&db)location.reload()})}
 async function enter(s){AU.lock=false;UID=s.user.id;SESS=s;let p;try{const r=await sb.from('profiles').select('*').eq('id',UID).maybeSingle();if(r.error)throw r.error;p=r.data}catch(e){AU.v='neterr';AU.err=authErr(e);render();return}
 if(!p){AU.v='noprof';render();return}PROF=p;if(p.status!='active'){AU.v=p.status=='suspended'?'suspended':'pending';render();return}start()}
-function start(){db=DBS;asset=ASS;dl=DLS;UP=UPS;ME={name:PROF.full_name,email:PROF.email,av:''};ROLE=PROF.role;ADM=ROLE=='admin';RO=ROLE=='view';LAST=PROF.last_seen?Date.parse(PROF.last_seen):null;document.body.className=ADM?'adm':ROLE=='op'?'op':'vw';
+function start(){db=DBS;asset=ASS;dl=DLS;UP=UPS;ME={name:PROF.full_name,email:PROF.email,av:''};perfilFotoCarregar();ROLE=PROF.role;ADM=ROLE=='admin';RO=ROLE=='view';LAST=PROF.last_seen?Date.parse(PROF.last_seen):null;document.body.className=ADM?'adm':ROLE=='op'?'op':'vw';
 const st=document.createElement('style');st.textContent='body:not(.adm) :is('+[...ADMA].map(a=>`[data-a=${a}]`).join(',')+'){display:none!important}body.vw :is([data-a=fz],[data-a=allp],[data-a=jf]){display:none!important}';document.head.appendChild(st);
 render();sub();flush();send({k:'rpc',fn:'touch_me'},'Acesso').catch(()=>{});setInterval(()=>{PURL={};LOAD.members().then(()=>render()).catch(()=>{})},3e6);
 if(ADM){loadUsers();checkStorage(true);setInterval(()=>checkStorage(true),9e5);setInterval(loadUsers,3e5)}addEventListener('offline',()=>{SYNC.off=true;hdr()})}
