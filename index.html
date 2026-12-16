@@ -1016,6 +1016,67 @@ html:has(.au-page),body:has(.au-page){background:#050d2e!important;margin:0}
 :root[data-theme=dark] td,:root:not([data-theme=light]) td{border-color:var(--bd)}
 :root[data-theme=dark] .mu,:root:not([data-theme=light]) .mu,:root[data-theme=dark] small,:root:not([data-theme=light]) small{color:var(--mu)}
 :root[data-theme=dark] ::-webkit-scrollbar-thumb,:root:not([data-theme=light]) ::-webkit-scrollbar-thumb{background:#2a3b64;border-radius:10px}
+
+
+/* ══ Refinamento visual: ícones, navegação e gráficos ═══════════════════ */
+.ico, nav svg, .ml2 svg {
+  stroke-width: 2.35 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+nav button .ico, .ml2 button .ico {
+  width: 21px;
+  height: 21px;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s ease;
+}
+nav button:hover .ico, .ml2 button:hover .ico {
+  transform: translateY(-2px) scale(1.08);
+  filter: drop-shadow(0 2px 5px rgba(34,171,226,.28));
+}
+nav button.on .ico {
+  stroke-width: 2.65 !important;
+}
+.cv button {
+  padding: 8px 15px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(10,25,65,.05);
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), background .22s, box-shadow .22s;
+}
+.cv button:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(10,25,65,.10); }
+.cv button.on { box-shadow: 0 5px 14px rgba(20,55,130,.20); }
+.hb2 { gap: 10px; margin: 10px 0; }
+.hb2 i {
+  height: 13px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--bl), #22abe2 65%, #79d5ef);
+  box-shadow: 0 2px 7px rgba(34,171,226,.18);
+  transition: filter .25s, box-shadow .25s;
+}
+.hb2:hover i { filter: saturate(1.2); box-shadow: 0 3px 12px rgba(34,171,226,.28); }
+.vb { gap: 10px; padding: 16px 6px 4px; }
+.vb i {
+  max-width: 42px;
+  border-radius: 11px 11px 4px 4px;
+  background: linear-gradient(180deg, #65c9ed 0%, var(--bl) 100%);
+  box-shadow: 0 4px 12px rgba(34,100,190,.16);
+  transition: filter .25s, box-shadow .25s;
+}
+.vb div:hover i { filter: brightness(1.12); box-shadow: 0 7px 18px rgba(34,100,190,.25); }
+.chs { overflow: visible; }
+.chs .ln { stroke-width: 3.6; }
+.chs circle { stroke: var(--card); stroke-width: 2.5; transition: r .2s ease; }
+.chs circle:hover { r: 6; }
+.chs .dn { stroke-linecap: round; }
+.bdk, .sk-kpi, .card { transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease; }
+.bdk:hover, .sk-kpi:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(10,25,65,.13); }
+@keyframes chart-rise { from { opacity: 0; transform: translateY(10px) scaleY(.88); } to { opacity: 1; transform: translateY(0) scaleY(1); } }
+.vb div { animation: chart-rise .55s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .ico, nav button .ico, .ml2 button .ico, .cv button, .hb2 i, .vb i,
+  .bdk, .sk-kpi, .card, .vb div { transition: none !important; animation: none !important; }
+}
+
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
