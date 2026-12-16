@@ -1077,6 +1077,97 @@ nav button.on .ico {
   .bdk, .sk-kpi, .card, .vb div { transition: none !important; animation: none !important; }
 }
 
+
+/* ══ CORREÇÃO DOS GRÁFICOS (Relatórios) ══ */
+.vb{align-items:stretch;min-height:190px}
+.vb div{min-height:0;height:auto;align-self:stretch}
+.vb u{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:flex-end;justify-content:center;text-decoration:none}
+.vb u i{max-width:42px;width:100%;min-height:2px}
+.vb b,.vb span{flex:none}
+.lgd{margin-top:10px}
+.lgd .sqd,.sqd{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:2px;background:currentColor;vertical-align:-1px}
+.lgd>span{display:inline-flex;align-items:center;gap:4px;color:var(--tx)}
+.chs .dn{stroke-linecap:butt!important;animation:dnIn .8s ease both!important;transform:none!important}
+@keyframes dnIn{from{opacity:0}to{opacity:1}}
+
+/* ══ GRÁFICOS ANIMADOS (Relatórios) ══ */
+@keyframes cxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cxGrowX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cxGrowY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes cxDraw{to{stroke-dashoffset:0}}
+@keyframes cxFade{to{opacity:1}}
+@keyframes cxPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes cxRad{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes cxSeg{from{stroke-dasharray:0 1}to{stroke-dasharray:var(--f) calc(1 - var(--f))}}
+@keyframes cxGauge{from{stroke-dasharray:0 1}to{stroke-dasharray:var(--f) 1}}
+@keyframes cxGlow{0%,100%{filter:drop-shadow(0 0 3px rgba(34,171,226,.35))}50%{filter:drop-shadow(0 0 10px rgba(34,171,226,.7))}}
+.cvx{margin:4px 0 6px}
+.cxh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 2px}
+.cxa{font:700 34px Outfit,system-ui,sans-serif;background:linear-gradient(90deg,var(--bl),#22abe2 60%,#7fd8f7);-webkit-background-clip:text;background-clip:text;color:transparent;animation:cxIn .7s both;font-variant-numeric:tabular-nums}
+.cxs{display:block;width:100%;max-width:620px;margin:8px auto 0;overflow:visible}
+/* linha e área */
+.cxs .gl{stroke:var(--bd);stroke-dasharray:3 5;animation:cxFade .6s both}
+.cxs .gt,.cxs .gx{font-size:11px;fill:var(--mu)}
+.cxs .gx{animation:cxFade .6s .5s both}
+.cxs .ar,.cxs .ar2{opacity:0;animation:cxFade 1s .55s forwards}
+.cxs .ar{fill:url(#cga)}.cxs .ar2{fill:url(#cga);opacity:0}
+.cxs .ln{fill:none;stroke:var(--bl);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:cxDraw 1.5s .15s cubic-bezier(.6,.1,.2,1) forwards,cxGlow 3.5s 1.8s ease-in-out infinite}
+.cxs .pt{fill:var(--card);stroke:var(--bl);stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:cxPop .5s var(--d,.5s) cubic-bezier(.34,1.56,.64,1) forwards;transition:r .2s ease,filter .2s;cursor:pointer}
+.cxs .pt:hover{r:7;stroke:#22abe2;filter:drop-shadow(0 0 6px rgba(34,171,226,.8))}
+/* barras horizontais */
+.hbx{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.hbr{display:grid;grid-template-columns:minmax(90px,140px) 1fr 52px;align-items:center;gap:10px;font-size:13px;animation:cxIn .6s var(--d,0s) both}
+.hbn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbt{height:16px;border-radius:999px;background:var(--sb);overflow:hidden;position:relative;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.hbt i{position:absolute;inset:0;width:var(--w);border-radius:999px;background:linear-gradient(90deg,var(--bl),#22abe2 70%,#9ae6ff);transform-origin:left;animation:cxGrowX 1.1s var(--d,0s) cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 14px rgba(34,171,226,.35);transition:filter .25s}
+.hbr:hover .hbt i{filter:brightness(1.15) saturate(1.2)}
+.hbr b{text-align:right;font-variant-numeric:tabular-nums}
+/* colunas */
+.vbx{display:flex;align-items:stretch;gap:8px;height:230px;padding:6px 4px 0;margin-top:10px;overflow-x:auto}
+.vcol{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:cxIn .6s var(--d,0s) both}
+.vcol b{flex:none;font-size:11px;font-variant-numeric:tabular-nums}
+.vcol u{flex:1;min-height:0;width:100%;max-width:46px;display:flex;align-items:flex-end;text-decoration:none}
+.vcol u i{display:block;width:100%;height:var(--h);border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#8fdcf7,var(--bl) 70%,#10308f);box-shadow:0 6px 16px rgba(34,100,190,.25),inset 0 2px 0 rgba(255,255,255,.5);transform-origin:bottom;animation:cxGrowY 1s var(--d,0s) cubic-bezier(.2,.8,.2,1) both;transition:filter .25s,transform .25s}
+.vcol:hover u i{filter:brightness(1.15);transform:scaleX(1.06)}
+.vcol span{flex:none;font-size:11px;color:var(--mu);white-space:nowrap}
+/* radar */
+.cxr{max-width:340px}
+.cxr .rr{fill:none;stroke:var(--bd);stroke-width:1;animation:cxFade .6s both}
+.cxr .ra{stroke:var(--bd)}
+.cxr .rp{fill:url(#rg);stroke:var(--bl);stroke-width:2.5;stroke-linejoin:round;transform-box:view-box;transform-origin:130px 130px;animation:cxRad .9s .3s cubic-bezier(.2,.8,.2,1) both}
+.cxr .rd2{fill:var(--bl);stroke:var(--card);stroke-width:2;opacity:0;animation:cxPop .45s var(--d,1s) cubic-bezier(.34,1.56,.64,1) forwards;cursor:pointer;transition:r .2s}
+.cxr .rd2:hover{r:6.5}
+.cxr .rl{font-size:10.5px;fill:var(--tx);opacity:0;animation:cxFade .5s 1.1s forwards}
+/* rosca e pizza */
+.dnx{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px;margin-top:6px}
+.dnx>svg{width:220px;height:220px;flex:none;overflow:visible}
+.dnx .tk{fill:none;stroke:var(--sb);stroke-width:24;animation:cxFade .6s both}
+.dnt .sg{fill:none;stroke-width:24;animation:cxSeg 1s var(--d,0s) cubic-bezier(.2,.8,.2,1) both;transition:stroke-width .25s,opacity .25s;cursor:pointer}
+.pie .tk{fill:var(--sb);stroke:none}
+.pie .sg{fill:none;stroke-width:100;animation:cxSeg 1s var(--d,0s) cubic-bezier(.2,.8,.2,1) both;transition:opacity .25s;cursor:pointer}
+.dnx:hover .sg{opacity:.35}
+.dnx .sg:hover{opacity:1!important}
+.dnt .sg:hover{stroke-width:28}
+.dnx .cen{font:700 34px Outfit,system-ui,sans-serif;fill:var(--tx);animation:cxFade .6s .7s both}
+.dnx .cens{font-size:11px;fill:var(--mu);animation:cxFade .6s .8s both}
+.dnl{display:flex;flex-direction:column;gap:8px;min-width:170px}
+.dnl>div{display:flex;align-items:center;gap:8px;font-size:13px;padding:6px 10px;border-radius:12px;background:var(--sb);animation:cxIn .5s var(--d,0s) both;transition:transform .2s}
+.dnl>div:hover{transform:translateX(3px)}
+.dnl i{width:12px;height:12px;border-radius:4px;background:var(--c);box-shadow:0 2px 6px rgba(0,0,0,.15);flex:none}
+.dnl b{margin-left:auto;font-variant-numeric:tabular-nums}
+.dnl small{color:var(--mu);min-width:34px;text-align:right}
+/* medidor */
+.gax{display:flex;flex-direction:column;align-items:center;gap:8px}
+.gax .cxg{max-width:300px}
+.cxg .gtk{fill:none;stroke:var(--sb);stroke-width:22;stroke-linecap:round;animation:cxFade .6s both}
+.cxg .gv{fill:none;stroke-width:22;stroke-linecap:round;stroke-dasharray:0 1;animation:cxGauge 1.5s .2s cubic-bezier(.2,.8,.2,1) both,cxGlow 3.5s 1.8s ease-in-out infinite}
+.cxg .gn{font:700 38px Outfit,system-ui,sans-serif;fill:var(--tx);animation:cxIn .8s .5s both}
+.cxg .gsub{font-size:11px;fill:var(--mu);animation:cxFade .6s .7s both}
+.cxg .gt{font-size:11px;fill:var(--mu)}
+.cxst{font-size:12px;font-weight:700;padding:4px 14px;border-radius:999px;border:1.5px solid;animation:cxIn .6s .8s both}
+/* movimento reduzido */
+@media(prefers-reduced-motion:reduce){.cxs *,.cxs,.hbx *,.vbx *,.dnx *,.dnl *,.gax *,.cxh *{animation:none!important;transition:none!important}.cxs .ln{stroke-dashoffset:0!important}.cxs .pt,.cxs .ar,.cxs .ar2,.cxr .rl,.cxr .rd2{opacity:1!important}.dnt .sg,.pie .sg{stroke-dasharray:var(--f) 1}.cxg .gv{stroke-dasharray:var(--f) 1}}
+@media(max-width:560px){.dnx>svg{width:190px;height:190px}.vbx{height:200px}.hbr{grid-template-columns:90px 1fr 46px}.cxa{font-size:28px}}
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
@@ -1144,16 +1235,38 @@ function bdYear(y){const c=Array(12).fill(0);AM().forEach(m=>c[+m.birth.slice(5,
 function bdv(){const y=+F.by,mo=+F.bm,t=T(),first=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),by={},L=[];AM().forEach(m=>{if(+m.birth.slice(5,7)-1==mo){const d=bd(m,y);(by[d]=by[d]||[]).push(m);L.push({m,d})}});L.sort((a,b)=>a.d<b.d?-1:1);
 let cells=DW.map(x=>`<div class=wd>${x}</div>`).join('')+'<div></div>'.repeat(first);for(let i=1;i<=n;i++){const d=y+'-'+pad(mo+1)+'-'+pad(i),l=by[d]||[];cells+=`<button class="cd${l.length?' hb':''}${d==t?' td':''}${F.bd==d?' sel':''}" data-a=bday data-d=${d}><b>${i}</b>${l.slice(0,2).map(m=>`<span>${av(m,16)}${esc(m.name.split(' ')[0])}</span>`).join('')}${l.length>2?`<span>+${l.length-2}</span>`:''}</button>`}
 const sel=F.bd&&by[F.bd];return`<div class=bd-banner><div class=bd-banner-txt><h2>Aniversariantes ${ic('cake')}</h2><p>Celebre cada pessoa que faz parte da nossa história ${ic('heart')}</p></div></div><div class=bdp><h2 class=bdt><span class=bdi>${ic('cake')}</span> Aniversariantes</h2><div class=row><button class=btn2 data-a=bm data-n=-1 aria-label="Mês anterior">‹</button><select data-f=bm style="width:auto" data-num=1>${MN.map((x,i)=>`<option value=${i} ${i==mo?'selected':''}>${x}</option>`).join('')}</select><input type=number data-f=by value=${y} style="width:100px"><button class=btn2 data-a=bm data-n=1 aria-label="Próximo mês">›</button><button class=btn2 data-a=bt>Hoje</button></div><div class=bdh><div class=bdk><b>${L.length}</b><small>aniversariantes em ${MN[mo]}</small></div><div class=bdk><b>${L.filter(x=>dd(x.d,t)==0).length}</b><small>hoje ${ic('star')}</small></div><div class=bdk><b>${(L.filter(x=>dd(x.d,t)>0)[0]||{}).d?br(L.filter(x=>dd(x.d,t)>0)[0].d).slice(0,5):'—'}</b><small>próximo</small></div></div><div class=g style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:14px"><div class=card><div class=cal>${cells}</div>${sel?`<h4>${br(F.bd)}</h4>${sel.map(m=>`<div class=ab data-a=pf data-id=${m.id}>${av(m,36)}<b>${esc(m.name)}</b></div>`).join('')}`:''}</div><div class=card><h3>${MN[mo]} de ${y}</h3>${L.map(({m,d},i)=>{const k=dd(d,t);return`<div class="bdc${k==0?' hoje':''}" style="animation-delay:${i*.06}s">${av(m,44)}<div class=n><b>${esc(m.name)}</b><br><small>${br(d).slice(0,5)} · completa ${y-+m.birth.slice(0,4)} anos · ${k==0?'<b>Hoje é o aniversário! </b>':k>0?'faltam '+k+' dias':'há '+(-k)+' dias'}</small></div><div class=ag>${y-+m.birth.slice(0,4)}</div><button class=btn2 data-a=cp data-id=${m.id}>Parabéns</button></div>`}).join('')||'<p>Nenhum aniversariante neste mês.</p>'}</div></div>${bdYear(y)}</div>`}
-function chartV(rows){const v=F.rv||'t',R=rows.filter(r=>r.v!=null),T=[['t','Tabela'],['h','Barras'],['v','Colunas'],['l','Linha'],['a','Área'],['r','Radar'],['d','Rosca'],['p','Pizza'],['g','Medidor']],pct=x=>Math.round(x),col=['#22abe2','#3d5af1','#c7942b','#2e9e6b','#d9534f','#8e5bd6'];
-const bar='<div class=cv>'+T.map(([k,l])=>`<button data-a=cv data-v=${k} class="${v==k?'on':''}">${l}</button>`).join('')+'</div>';if(v=='t'||!R.length)return'<h3>Visualização</h3>'+bar+(R.length?'<small class=mu>Veja os detalhes na tabela abaixo.</small>':'<p>Sem dados no período.</p>');
-let b='';if(v=='h')b=R.map((r,i)=>`<div class=hb2><span>${esc(r.m.name)}</span><div><i style="width:${pct(r.v)}%;animation-delay:${i*.05}s"></i></div><b>${pc(r.v)}</b></div>`).join('');
-else if(v=='v')b='<div class=vb>'+R.map((r,i)=>`<div title="${esc(r.m.name)}"><b>${pct(r.v)}</b><i style="height:${pct(r.v)}%;animation-delay:${i*.05}s"></i><span>${esc(r.m.name.split(' ')[0])}</span></div>`).join('')+'</div>';
-else if(v=='l'){const n=R.length,W=480,H=180,pts=R.map((r,i)=>[20+(n>1?i*(W-40)/(n-1):(W-40)/2),H-20-(H-40)*r.v/100]);b=`<svg class=chs viewBox="0 0 ${W} ${H+20}" role=img aria-label="Frequência por integrante"><path class=ln d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}"/>${pts.map(p=>`<circle cx=${p[0].toFixed(1)} cy=${p[1].toFixed(1)} r=4 fill="var(--bl)"/>`).join('')}</svg><small class=mu>Integrantes na ordem da tabela · ${pct(Math.max(...R.map(r=>r.v)))}% máx / ${pct(Math.min(...R.map(r=>r.v)))}% mín</small>`}
-else if(v=='a'){const n=R.length,W=480,H=180,pts=R.map((r,i)=>[20+(n>1?i*(W-40)/(n-1):(W-40)/2),H-20-(H-40)*r.v/100]),d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');b=`<svg class=chs viewBox="0 0 ${W} ${H+20}" role=img aria-label="Área de frequência"><defs><linearGradient id=ag x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#22abe2" stop-opacity=.65 /><stop offset=1 stop-color="#22abe2" stop-opacity=0 /></linearGradient></defs><path d="${d} L${pts[n-1][0].toFixed(1)} ${H-20} L${pts[0][0].toFixed(1)} ${H-20} Z" fill="url(#ag)" style="animation:bdIn 1s both"/><path class=ln d="${d}"/></svg>`}
-else if(v=='r'){const Q=R.slice(0,8),n=Q.length;if(n<3)b='<p><small class=mu>O radar precisa de ao menos 3 integrantes.</small></p>';else{const xy=(i,k)=>[110+k*80*Math.sin(2*Math.PI*i/n),110-k*80*Math.cos(2*Math.PI*i/n)].map(z=>z.toFixed(1)).join(' ');b=`<svg class=chs viewBox="0 0 220 220" style="max-width:340px">${[.25,.5,.75,1].map(k=>`<polygon points="${Q.map((_,i)=>xy(i,k).replace(' ',',')).join(' ')}" fill=none stroke="var(--bd)"/>`).join('')}${Q.map((r,i)=>`<text x=${xy(i,1.2).split(' ')[0]} y=${xy(i,1.2).split(' ')[1]} font-size=8 text-anchor=middle fill="currentColor">${esc(r.m.name.split(' ')[0])}</text>`).join('')}<polygon points="${Q.map((r,i)=>xy(i,r.v/100).replace(' ',',')).join(' ')}" fill="rgba(34,171,226,.35)" stroke="var(--bl)" stroke-width=2 style="animation:bdIn 1s both;transform-origin:110px 110px"/></svg><small class=mu>Top ${n} integrantes por frequência</small>`}}
-else if(v=='g'){const av=R.reduce((s,r)=>s+r.v,0)/R.length,L=Math.PI*80;b=`<svg class=chs viewBox="0 0 200 120" style="max-width:320px"><path d="M20 100A80 80 0 0 1 180 100" fill=none stroke="var(--bd)" stroke-width=16 stroke-linecap=round /><path d="M20 100A80 80 0 0 1 180 100" fill=none stroke="${av>=70?'#2e9e6b':av>=50?'#c7942b':'#d9534f'}" stroke-width=16 stroke-linecap=round stroke-dasharray="${L}" stroke-dashoffset="${L*(1-av/100)}" style="transition:stroke-dashoffset 1s"/><text x=100 y=95 text-anchor=middle font-size=28 font-weight=700 fill="currentColor">${Math.round(av)}%</text><text x=100 y=114 text-anchor=middle font-size=10 fill="currentColor">frequência média</text></svg>`}
-else{const rr=v=='p'?30:60,sw=v=='p'?60:22,g=[['≥ 90%',r=>r.v>=90],['70–89%',r=>r.v>=70&&r.v<90],['50–69%',r=>r.v>=50&&r.v<70],['< 50%',r=>r.v<50]].map(([l,f])=>[l,R.filter(f).length]),tot=R.length,C=2*Math.PI*rr;let off=0;b=`<svg class=chs viewBox="0 0 200 200" style="max-width:240px"><g transform="rotate(-90 100 100)">${g.map(([l,c],i)=>{const L=C*c/tot,e=`<circle class=dn cx=100 cy=100 r=${rr} style="stroke-width:${sw};animation-delay:${i*.15}s" stroke="${col[i]}" stroke-dasharray="${L} ${C-L}" stroke-dashoffset=${-off} />`;off+=L;return e}).join('')}</g><text x=100 y=106 text-anchor=middle font-size=22 fill="currentColor"><tspan>${v=='p'?'':tot}</tspan></text></svg><div class=lgd>${g.map(([l,c],i)=>`<span><span style="color:${col[i]}"><i class="sqd rd"></i></span> ${l}: ${c}</span>`).join('')}</div>`}
-return'<h3>Visualização</h3>'+bar+b}
+function chartV(rows){const v=F.rv||'t',R=rows.filter(r=>r.v!=null),T=[['t','Tabela'],['h','Barras'],['v','Colunas'],['l','Linha'],['a','Área'],['r','Radar'],['d','Rosca'],['p','Pizza'],['g','Medidor']],col=['#22abe2','#3d5af1','#c7942b','#2e9e6b','#d9534f','#8e5bd6'],P=x=>Math.round(x),N=r=>esc(r.m.name),S1=r=>esc(r.m.name.split(' ')[0]);
+const bar='<div class="cv cvx">'+T.map(([k,l])=>`<button data-a=cv data-v=${k} class="${v==k?'on':''}">${l}</button>`).join('')+'</div>';
+if(v=='t'||!R.length)return '<h3>Visualização</h3>'+bar+(R.length?'<small class=mu>Veja os detalhes na tabela abaixo.</small>':'<p>Sem dados no período.</p>');
+const n=R.length,avg=R.reduce((s,r)=>s+r.v,0)/n,mx=Math.max(...R.map(r=>r.v)),mn=Math.min(...R.map(r=>r.v)),
+head=`<div class=cxh><span class=cxa>${P(avg)}%</span><small class=mu>frequência média · máx ${P(mx)}% · mín ${P(mn)}%</small></div>`;
+let b='';
+if(v=='h')b='<div class=hbx>'+R.map((r,i)=>`<div class=hbr style="--d:${(i*.06).toFixed(2)}s" title="${N(r)}: ${P(r.v)}%"><span class=hbn>${N(r)}</span><div class=hbt><i style="--w:${P(r.v)}%"></i></div><b>${pc(r.v)}</b></div>`).join('')+'</div>';
+else if(v=='v')b='<div class=vbx>'+R.map((r,i)=>`<div class=vcol style="--d:${(i*.07).toFixed(2)}s" title="${N(r)}: ${P(r.v)}%"><b>${pc(r.v)}</b><u><i style="--h:${P(r.v)}%"></i></u><span>${S1(r)}</span></div>`).join('')+'</div>';
+else if(v=='l'||v=='a'){const W=520,H=220,L=36,Bt=26,T0=14,X=i=>n>1?L+i*(W-L-16)/(n-1):(W+L)/2-8,Y=y=>H-Bt-(H-Bt-T0)*y/100,
+pts=R.map((r,i)=>[X(i),Y(r.v)]),d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '),base=H-Bt,
+area=d+` L${pts[n-1][0].toFixed(1)} ${base} L${pts[0][0].toFixed(1)} ${base} Z`;
+b=`<svg class="chs cxs" viewBox="0 0 ${W} ${H}" role=img aria-label="Frequência por integrante"><defs><linearGradient id=cga x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#22abe2" stop-opacity=".55"/><stop offset=1 stop-color="#22abe2" stop-opacity="0"/></linearGradient><filter id=cgl x=-20% y=-20% width=140% height=140%><feGaussianBlur stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`+
+[0,50,100].map(g=>`<line class=gl x1=${L} x2=${W-8} y1=${Y(g).toFixed(1)} y2=${Y(g).toFixed(1)}/><text class=gt x=${L-8} y=${(Y(g)+4).toFixed(1)} text-anchor=end>${g}%</text>`).join('')+
+`<path class=${v=='a'?'ar':'ar2'} d="${area}"/><path class=ln pathLength="1" d="${d}"/>`+
+pts.map((p,i)=>`<circle class=pt cx=${p[0].toFixed(1)} cy=${p[1].toFixed(1)} r=4.5 style="--d:${(0.45+i*.07).toFixed(2)}s"><title>${N(R[i])}: ${P(R[i].v)}%</title></circle>`).join('')+
+R.map((r,i)=>`<text class=gx x=${X(i).toFixed(1)} y=${H-6}>${S1(r)}</text>`).join('')+'</svg>';}
+else if(v=='r'){const Q=R.slice(0,8),k=Q.length;if(k<3)b='<p><small class=mu>O radar precisa de ao menos 3 integrantes.</small></p>';else{const C=130,Rr=96,ang=i=>-Math.PI/2+2*Math.PI*i/k,xy=(i,f)=>[C+Rr*f*Math.cos(ang(i)),C+Rr*f*Math.sin(ang(i))],
+poly=f=>Q.map((_,i)=>xy(i,f).map(z=>z.toFixed(1)).join(',')).join(' '),vals=Q.map((r,i)=>xy(i,r.v/100).map(z=>z.toFixed(1)).join(',')).join(' ');
+b=`<svg class="chs cxs cxr" viewBox="0 0 260 260" role=img aria-label="Radar de frequência"><defs><radialGradient id=rg cx=50% cy=50% r=50%><stop offset="0" stop-color="#22abe2" stop-opacity=".6"/><stop offset="1" stop-color="#3d5af1" stop-opacity=".14"/></radialGradient></defs>`+
+[.25,.5,.75,1].map(f=>`<polygon class=rr points="${poly(f)}"/>`).join('')+
+Q.map((_,i)=>{const p=xy(i,1);return `<line class=ra x1=${C} y1=${C} x2=${p[0].toFixed(1)} y2=${p[1].toFixed(1)}/>`}).join('')+
+`<polygon class=rp points="${vals}"/>`+
+Q.map((r,i)=>{const p=xy(i,r.v/100);return `<circle class=rd2 cx=${p[0].toFixed(1)} cy=${p[1].toFixed(1)} r=4.5 style="--d:${(.9+i*.07).toFixed(2)}s"><title>${N(r)}: ${P(r.v)}%</title></circle>`}).join('')+
+Q.map((r,i)=>{const p=xy(i,1.2);return `<text class=rl x=${p[0].toFixed(1)} y=${(p[1]+4).toFixed(1)} text-anchor=middle>${S1(r)}</text>`}).join('')+
+`</svg><small class=mu>Top ${k} integrantes por frequência</small>`;}}
+else if(v=='g'){const f=avg/100,lev=avg>=70?'#2e9e6b':avg>=50?'#c7942b':'#d9534f',stt=avg>=70?'Boa frequência':avg>=50?'Atenção':'Frequência baixa',ARC='M30 130 A100 100 0 0 1 230 130';
+b=`<div class=gax><svg class="cxs cxg" viewBox="0 0 260 160" role=img aria-label="Frequência média ${P(avg)}%"><defs><linearGradient id=gg x1=0 x2=1 y1=0 y2=0><stop offset="0" stop-color="#d9534f"/><stop offset=".5" stop-color="#c7942b"/><stop offset="1" stop-color="#2e9e6b"/></linearGradient></defs><path class=gtk pathLength="1" d="${ARC}"/><path class=gv pathLength="1" d="${ARC}" stroke="url(#gg)" style="--f:${f.toFixed(4)}"/><text class=gn x=130 y=112 text-anchor=middle>${P(avg)}%</text><text class=gsub x=130 y=136 text-anchor=middle>frequência média</text><text class=gt x=24 y=152 text-anchor=middle>0</text><text class=gt x=236 y=152 text-anchor=middle>100</text></svg><span class=cxst style="color:${lev};border-color:${lev}">${stt}</span></div>`;}
+else{const pie=v=='p',rr=pie?50:58,G=[['≥ 90%',r=>r.v>=90],['70–89%',r=>r.v>=70&&r.v<90],['50–69%',r=>r.v>=50&&r.v<70],['< 50%',r=>r.v<50]].map(([l,f],i)=>({l,list:R.filter(f),c:col[i]})),
+ARCS=(()=>{let o=0;return G.map((g,i)=>{const f=g.list.length/n,oo=o;o+=f;if(!f)return '';return `<circle class=sg pathLength="1" cx=100 cy=100 r=${rr} transform="rotate(-90 100 100)" stroke="${g.c}" stroke-dasharray="${f.toFixed(4)} ${(1-f).toFixed(4)}" stroke-dashoffset="${(-oo).toFixed(4)}" style="--f:${f.toFixed(4)};--d:${(.15+i*.18).toFixed(2)}s"><title>${g.l}: ${g.list.length} integrante(s)</title></circle>`}).join('')})(),
+leg=G.map((g,i)=>`<div style="--d:${(.3+i*.08).toFixed(2)}s;--c:${g.c}"><i></i><span>${g.l}</span><b>${g.list.length}</b><small>${P(g.list.length/n*100)}%</small></div>`).join('');
+b=`<div class="dnx ${pie?'pie':'dnt'}"><svg class=cxs viewBox="0 0 200 200" role=img aria-label="${pie?'Pizza':'Rosca'} de faixas de frequência">${pie?`<circle class=tk cx=100 cy=100 r=${rr}/>`:`<circle class=tk cx=100 cy=100 r=${rr}/>`}${ARCS}${pie?'':`<text class=cen x=100 y=102>${n}</text><text class=cens x=100 y=120>integrantes</text>`}</svg><div class=dnl>${leg}</div></div>`;}
+return '<h3>Visualização</h3>'+bar+(v=='h'||v=='v'||v=='l'||v=='a'||v=='r'?head:'')+b}
 function rp(){const[a,b]=rng(F.rp,F.ra,F.rb),ln=a&&b?dd(b,a)+1:0,pa=ln?add(a,-ln):'',pb=ln?add(a,-1):'',rows=ML().filter(m=>!F.rm||m.id==F.rm).map(m=>{const s=st(m,a,b),q=ln?st(m,pa,pb):null,v=F.ri=='p'?s.pc:s.aj,w=q?F.ri=='p'?q.pc:q.aj:null;return{m,s,v,w}}).sort((x,y)=>(y.v??-1)-(x.v??-1));RP={rows,a,b};
 const ne=HD().filter(d=>(!a||d>=a)&&(!b||d<=b)).length,top=[...rows].sort((x,y)=>y.s.f-x.s.f).filter(x=>x.s.f).slice(0,3),o=(v,l,c)=>`<option value=${v} ${c==v?'selected':''}>${l}</option>`;
 return`<h2>Relatórios</h2><div class=card><div class=fg><label>Período<select data-f=rp>${[['7','Semana (7 dias)'],['m','Mês atual'],['3','Trimestre (3 meses)'],['6','Semestre (6 meses)'],['y','Ano atual'],['c','Intervalo personalizado']].map(([v,l])=>o(v,l,F.rp)).join('')}</select></label>${F.rp=='c'?`<label>De<input type=date data-f=ra value="${F.ra}"></label><label>Até<input type=date data-f=rb value="${F.rb}"></label>`:''}<label>Integrante<select data-f=rm>${o('','Todos',F.rm)}${ML().map(m=>o(m.id,esc(m.name),F.rm)).join('')}</select></label><label>Indicador<select data-f=ri>${o('p','Frequência de comparecimento',F.ri)}${o('a','Ajustada por justificativas',F.ri)}</select></label></div><p><small>${a?br(a):'Início'} a ${b?br(b):'hoje'} · ${ne} ensaios realizados · ${F.ri=='p'?'presenças ÷ registros concluídos':'presenças ÷ (presenças + faltas não justificadas)'}</small></p><button class=btn data-a=csv>${ic('download')} Exportar CSV</button></div>
