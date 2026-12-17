@@ -1176,6 +1176,20 @@ nav button.on .ico {
 .dnx .sg{transform-box:view-box;transform-origin:100px 100px;animation:cxWedge .9s var(--d,0s) cubic-bezier(.2,.8,.2,1) backwards;transition:opacity .25s,transform .25s;cursor:pointer}
 .dnx .sg:hover{transform:scale(1.03)}
 .dnx .tk{fill:none;stroke:var(--sb);stroke-width:28;animation:cxFade .6s both}
+
+/* ══ CENTRALIZAÇÃO E LEITURA DOS GRÁFICOS ══ */
+.cxh{justify-content:center;text-align:center}
+.cvx{justify-content:center}
+.dnc{margin:6px 0 0;text-align:center;font-weight:600;color:var(--tx);font-size:14px}
+.dnx{flex-direction:column;align-items:center;gap:14px;width:100%}
+.dnx>svg{width:240px;height:240px}
+.dnl{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0;width:100%;max-width:560px}
+.dnl>div{flex:1 1 150px;min-width:150px;max-width:200px;justify-content:flex-start}
+.dnl b{margin-left:auto}
+.dnf{display:block;text-align:center;color:var(--mu);font-size:12px;max-width:460px;margin:2px auto 0;line-height:1.4}
+.sl{font:700 13px Outfit,system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:2.5px;animation:cxFade .6s .9s both}
+.pie .sl{font-size:14px}
+.dnx .cen{font-size:36px}
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
@@ -1277,9 +1291,10 @@ let d;
 if(f>=.9999){const C=(r)=>`M${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`;d=pie?C(Ro):C(Ro)+C(Ri);}
 else if(pie)d=`M${cx} ${cy}L${P(Ro,a0)}A${Ro} ${Ro} 0 ${big} 1 ${P(Ro,a1)}Z`;
 else d=`M${P(Ro,a0)}A${Ro} ${Ro} 0 ${big} 1 ${P(Ro,a1)}L${P(Ri,a1)}A${Ri} ${Ri} 0 ${big} 0 ${P(Ri,a0)}Z`;
-return `<path class=sg fill-rule="evenodd" d="${d}" fill="${g.c}" style="${dl}">${tt}</path>`}).join('')})(),
+const am=(a0+a1)/2,lr=pie?Ro*.62:(Ro+Ri)/2,lp=P(lr,am).split(' '),pc2=Math.round(f*100),lab=f>=.08?`<text class=sl x=${lp[0]} y=${lp[1]}>${pc2}%</text>`:'';
+return `<path class=sg fill-rule="evenodd" d="${d}" fill="${g.c}" style="${dl}">${tt}</path>${lab}`}).join('')})(),
 leg=G.map((g,i)=>`<div style="--d:${(.3+i*.08).toFixed(2)}s;--c:${g.c}"><i></i><span>${g.l}</span><b>${g.list.length}</b><small>${P(g.list.length/n*100)}%</small></div>`).join('');
-b=`<div class="dnx ${pie?'pie':'dnt'}"><svg class=cxs viewBox="0 0 200 200" role=img aria-label="${pie?'Pizza':'Rosca'} de faixas de frequência">${pie?'':`<circle class=tk cx=100 cy=100 r=76 />`}${ARCS}${pie?'':`<text class=cen x=100 y=102>${n}</text><text class=cens x=100 y=120>integrantes</text>`}</svg><div class=dnl>${leg}</div></div>`;}
+b=`<p class=dnc>Quantos integrantes estão em cada faixa de presença</p><div class="dnx ${pie?'pie':'dnt'}"><svg class=cxs viewBox="0 0 200 200" role=img aria-label="${pie?'Pizza':'Rosca'} de faixas de frequência">${pie?'':`<circle class=tk cx=100 cy=100 r=76 />`}${ARCS}${pie?'':`<text class=cen x=100 y=102>${n}</text><text class=cens x=100 y=120>integrantes</text>`}</svg><div class=dnl>${leg}</div></div><small class=dnf>Faixa = percentual de presença nos ensaios. Os rótulos mostram a parcela de cada faixa no total de ${n} integrantes.</small>`;}
 return '<h3>Visualização</h3>'+bar+(v=='h'||v=='v'||v=='l'||v=='a'||v=='r'?head:'')+b}
 function rp(){const[a,b]=rng(F.rp,F.ra,F.rb),ln=a&&b?dd(b,a)+1:0,pa=ln?add(a,-ln):'',pb=ln?add(a,-1):'',rows=ML().filter(m=>!F.rm||m.id==F.rm).map(m=>{const s=st(m,a,b),q=ln?st(m,pa,pb):null,v=F.ri=='p'?s.pc:s.aj,w=q?F.ri=='p'?q.pc:q.aj:null;return{m,s,v,w}}).sort((x,y)=>(y.v??-1)-(x.v??-1));RP={rows,a,b};
 const ne=HD().filter(d=>(!a||d>=a)&&(!b||d<=b)).length,top=[...rows].sort((x,y)=>y.s.f-x.s.f).filter(x=>x.s.f).slice(0,3),o=(v,l,c)=>`<option value=${v} ${c==v?'selected':''}>${l}</option>`;
