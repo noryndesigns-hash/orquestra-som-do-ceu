@@ -380,7 +380,7 @@ nav button{transition:transform .25s var(--spring,ease),background .25s}nav butt
 .ia-empty-ico::after{content:'';position:absolute;top:-8px;right:-10px;font-size:14px;color:#22abe2;animation:ia-pisca 2.4s ease-in-out infinite}
 .ia-empty-ico{font-size:0}
 .ia-empty-ico{font-size:28px}
-.ia-empty-ico>*{display:none}
+/* removido: escondia as partes do mascote (a classe fica no próprio svg) */
 /* Mascote nas mensagens da IA */
 .ia-av{animation:ia-respira 3.2s ease-in-out infinite}
 .ia-av-busy{animation:ia-brilho 1.1s ease-in-out infinite,ia-respira 1.1s ease-in-out infinite}
@@ -1193,18 +1193,18 @@ nav button.on .ico {
 
 /* ══ CARTÕES DE INTEGRANTES ══ */
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:18px;align-items:stretch}
-.mc{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px 18px 16px 22px;border-radius:22px;background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(255,255,255,.72));border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(11,25,86,.10);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;animation:cxIn .55s both;transform:none!important}
-.mc::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#22abe2,#1733ba)}
-.mc:hover{transform:translateY(-4px)!important;box-shadow:0 22px 46px rgba(11,25,86,.18)}
-.mc.inat{opacity:.62}
-.mc.inat::before{background:#9aa5c4}
+.mcard{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px 18px 16px 22px;border-radius:22px;background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(255,255,255,.72));border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(11,25,86,.10);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;animation:cxIn .55s both;transform:none!important}
+.mcard::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#22abe2,#1733ba)}
+.mcard:hover{transform:translateY(-4px)!important;box-shadow:0 22px 46px rgba(11,25,86,.18)}
+.mcard.inat{opacity:.62}
+.mcard.inat::before{background:#9aa5c4}
 .mc-top{display:flex;align-items:flex-start;gap:12px}
 .mc-top>.av,.mc-top>div:first-child{flex:none}
 .mc-id{flex:1;min-width:0}
 .mc-nome{margin:0;font-size:16px;font-weight:700;line-height:1.25;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .mc-meta{display:block;margin-top:4px;font-size:12.5px;color:var(--mu);line-height:1.35}
 .mc-st{flex:none;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;background:rgba(31,157,107,.13);color:#1b7a53}
-.mc.inat .mc-st{background:rgba(120,130,150,.16);color:var(--mu)}
+.mcard.inat .mc-st{background:rgba(120,130,150,.16);color:var(--mu)}
 .mc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mc-stat{padding:10px 6px;border-radius:14px;background:var(--sb);text-align:center;min-width:0}
 .mc-stat b{display:block;font-size:17px;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.2}
@@ -1222,8 +1222,8 @@ nav button.on .ico {
 @media(max-width:560px){.mgrid{grid-template-columns:1fr;gap:14px}}
 
 /* ══ CARTÕES DE INTEGRANTES — MODO ESCURO ══ */
-:root[data-theme=dark] .mc,:root:not([data-theme=light]) .mc{background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid rgba(190,220,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
-:root[data-theme=dark] .mc:hover,:root:not([data-theme=light]) .mc:hover{box-shadow:0 22px 46px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+:root[data-theme=dark] .mcard,:root:not([data-theme=light]) .mcard{background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid rgba(190,220,255,.14);box-shadow:0 14px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+:root[data-theme=dark] .mcard:hover,:root:not([data-theme=light]) .mcard:hover{box-shadow:0 22px 46px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
 :root[data-theme=dark] .mc-nome,:root:not([data-theme=light]) .mc-nome{color:#eef4ff}
 :root[data-theme=dark] .mc-meta,:root:not([data-theme=light]) .mc-meta{color:#a9bbe0}
 :root[data-theme=dark] .mc-stat,:root:not([data-theme=light]) .mc-stat{background:rgba(255,255,255,.06)}
@@ -1231,8 +1231,8 @@ nav button.on .ico {
 :root[data-theme=dark] .mc-stat small,:root:not([data-theme=light]) .mc-stat small{color:#a9bbe0}
 :root[data-theme=dark] .mc-bar,:root:not([data-theme=light]) .mc-bar{background:rgba(255,255,255,.08)}
 :root[data-theme=dark] .mc-st,:root:not([data-theme=light]) .mc-st{background:rgba(52,211,153,.16);color:#6ee7b7}
-:root[data-theme=dark] .mc.inat .mc-st,:root:not([data-theme=light]) .mc.inat .mc-st{background:rgba(160,170,190,.14);color:#b9c3dc}
-:root[data-theme=dark] .mc.inat,:root:not([data-theme=light]) .mc.inat{opacity:.55}
+:root[data-theme=dark] .mcard.inat .mc-st,:root:not([data-theme=light]) .mcard.inat .mc-st{background:rgba(160,170,190,.14);color:#b9c3dc}
+:root[data-theme=dark] .mcard.inat,:root:not([data-theme=light]) .mcard.inat{opacity:.55}
 :root[data-theme=dark] .mc-acoes .btn2,:root:not([data-theme=light]) .mc-acoes .btn2{background:rgba(255,255,255,.07);color:#eef4ff;border:1px solid rgba(190,220,255,.18);box-shadow:none}
 :root[data-theme=dark] .mc-acoes .mc-pri,:root:not([data-theme=light]) .mc-acoes .mc-pri{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:0;box-shadow:0 8px 20px rgba(37,99,235,.4)}
 :root[data-theme=dark] .mc-acoes .mc-dng,:root:not([data-theme=light]) .mc-acoes .mc-dng{color:#ff8a8a;border-color:rgba(255,120,120,.35)}
@@ -1252,6 +1252,24 @@ nav button.on .ico {
 :root[data-theme=dark] .pill.l2,:root:not([data-theme=light]) .pill.l2{color:#ffd58a;background:rgba(255,190,80,.14);border-color:rgba(255,200,100,.35)}
 :root[data-theme=dark] .pill.l1,:root:not([data-theme=light]) .pill.l1{color:#fff0a6;background:rgba(255,230,100,.14);border-color:rgba(255,230,120,.35)}
 :root[data-theme=dark] .lnk,:root:not([data-theme=light]) .lnk{color:#9cc4ff}
+
+/* ══ MASCOTE — INTERAÇÕES E ANIMAÇÕES ══ */
+@property --px{syntax:'<length>';inherits:true;initial-value:0px}
+@property --py{syntax:'<length>';inherits:true;initial-value:0px}
+@property --lk{syntax:'<length>';inherits:true;initial-value:0px}
+svg.mc{overflow:visible}
+svg.mc .mc-rosto{translate:calc(var(--px,0px)*.35) calc(var(--py,0px)*.25);transition:translate .4s cubic-bezier(.2,.8,.2,1)}
+svg.mc .mc-olho{translate:calc(var(--px,0px)*.7 + var(--lk,0px)) calc(var(--py,0px)*.45);transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+svg.mc .mc-nuvem-corpo{rotate:var(--rz,0deg);transform-box:fill-box;transform-origin:center;transition:rotate .6s cubic-bezier(.2,.8,.2,1)}
+svg.mc .mc-arcos,svg.mc .mc-sorriso,svg.mc .mc-oh{translate:calc(var(--px,0px)*.5) 0;transition:translate .4s ease}
+.mc-brilhos path{transform-box:fill-box;transform-origin:center;opacity:.9}
+.mc-brilho{animation:mc-brilha 2.8s ease-in-out infinite}
+.mc-brilho.b2{animation-delay:.6s}.mc-brilho.b3{animation-delay:1.2s}.mc-brilho.b4{animation-delay:1.8s}.mc-brilho.b5{animation-delay:2.3s}
+svg.mc:hover .mc-brilho{animation-duration:1.1s}
+svg.mc:hover .mc-bochecha{opacity:.95}
+@keyframes mc-brilha{0%,100%{transform:scale(.2) rotate(0deg);opacity:0}45%{transform:scale(1) rotate(45deg);opacity:1}70%{transform:scale(.5) rotate(90deg);opacity:.4}}
+.mc-coracao{position:fixed;z-index:9999;pointer-events:none;font-size:18px;color:#ff6b9a;text-shadow:0 2px 8px rgba(255,80,130,.45);will-change:transform,opacity;user-select:none}
+@media(prefers-reduced-motion:reduce){.mc-brilho{animation:none!important;opacity:.6}svg.mc .mc-rosto,svg.mc .mc-olho,svg.mc .mc-nuvem-corpo,svg.mc .mc-arcos,svg.mc .mc-sorriso,svg.mc .mc-oh{transition:none!important}}
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
@@ -1298,7 +1316,7 @@ return`<h2>Início</h2>${hero(nx,t)}<div class=g>${C('Integrantes',M.length,'cad
 <div class=g style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"><div class=card><h3>Presença × ausência</h3>${g.t?`<div class=tr style="height:22px"><i style="width:${g.p/tot*100}%;background:var(--gn)"></i><i style="width:${g.f/tot*100}%;background:var(--rd)"></i><i style="width:${g.j/tot*100}%;background:var(--yl)"></i></div><p><i class="sqd" style="background:var(--gn)"></i> Presenças ${g.p} (${Math.round(g.p/tot*100)}%) · <i class="sqd" style="background:var(--rd)"></i> Faltas ${g.f} · <i class="sqd" style="background:var(--yl)"></i> Justificadas ${g.j}</p>`:'<p>Sem dados suficientes.</p>'}</div><div class=card><h3>Participação por ensaio</h3>${la.map(x=>bar(DW[P(x.d).getDay()]+' '+br(x.d).slice(0,5),x.n/mx*100,x.n+' presentes','var(--bl)')).join('')||'<p>Nenhum ensaio registrado.</p>'}</div><div class=card><h3>Evolução mensal</h3>${ms.map(x=>bar(x.k.slice(5)+'/'+x.k.slice(2,4),x.v,pc(x.v),'var(--gn)')).join('')||'<p>Sem dados.</p>'}</div></div>`}
 function mlst(){const q=F.q.toLowerCase(),t=T(),f=F.f;let L=ML().map(m=>({m,s:st(m)})).filter(x=>x.m.name.toLowerCase().includes(q)&&(f=='all'||f=='hi'||f=='lo'||(f=='on'&&x.m.active!==false)||(f=='off'&&x.m.active===false)||(f=='bm'&&x.m.birth.slice(5,7)==t.slice(5,7))||(f=='al'&&(x.s.lvl||x.s.low))));
 if(f=='hi')L.sort((a,b)=>(b.s.pc??-1)-(a.s.pc??-1));if(f=='lo')L.sort((a,b)=>(a.s.pc??101)-(b.s.pc??101));
-return L.length?`<div class="g mgrid">${L.map(({m,s})=>`<article class="mc${m.active===false?' inat':''}"><header class=mc-top>${av(m,52)}<div class=mc-id><h4 class=mc-nome>${esc(m.name)}</h4><span class=mc-meta>${br(m.birth)} · ${cur(m,t)} anos</span></div><span class=mc-st>${m.active===false?'Inativo':'Ativo'}</span></header><div class=mc-stats><div class=mc-stat><b>${s.pc==null?'—':Math.round(s.pc)+'%'}</b><small>Frequência</small></div><div class=mc-stat><b>${s.p}</b><small>Presenças</small></div><div class=mc-stat><b>${s.f+s.j}</b><small>Faltas</small></div></div><div class=mc-bar title="Frequência"><i style="--w:${s.pc??0}%"></i></div><div class=mc-tags>${pl(s)}</div><footer class=mc-acoes><button class="btn2 mc-pri" data-a=pf data-id=${m.id}>Ver perfil</button><button class=btn2 data-a=em data-id=${m.id}>Editar</button><button class=btn2 data-a=ar data-id=${m.id}>${m.active===false?'Reativar':'Arquivar'}</button>${ADM?`<button class="btn2 mc-dng" data-a=dm data-id=${m.id}>Excluir</button>`:''}</footer></article>`).join('')}</div>`:'<div class=card><p>Nenhum integrante encontrado. Cadastre alguém ou ajuste os filtros.</p></div>'}
+return L.length?`<div class="g mgrid">${L.map(({m,s})=>`<article class="mcard${m.active===false?' inat':''}"><header class=mc-top>${av(m,52)}<div class=mc-id><h4 class=mc-nome>${esc(m.name)}</h4><span class=mc-meta>${br(m.birth)} · ${cur(m,t)} anos</span></div><span class=mc-st>${m.active===false?'Inativo':'Ativo'}</span></header><div class=mc-stats><div class=mc-stat><b>${s.pc==null?'—':Math.round(s.pc)+'%'}</b><small>Frequência</small></div><div class=mc-stat><b>${s.p}</b><small>Presenças</small></div><div class=mc-stat><b>${s.f+s.j}</b><small>Faltas</small></div></div><div class=mc-bar title="Frequência"><i style="--w:${s.pc??0}%"></i></div><div class=mc-tags>${pl(s)}</div><footer class=mc-acoes><button class="btn2 mc-pri" data-a=pf data-id=${m.id}>Ver perfil</button><button class=btn2 data-a=em data-id=${m.id}>Editar</button><button class=btn2 data-a=ar data-id=${m.id}>${m.active===false?'Reativar':'Arquivar'}</button>${ADM?`<button class="btn2 mc-dng" data-a=dm data-id=${m.id}>Excluir</button>`:''}</footer></article>`).join('')}</div>`:'<div class=card><p>Nenhum integrante encontrado. Cadastre alguém ou ajuste os filtros.</p></div>'}
 const mem=()=>`<div class=row><h2 style="flex:1">Integrantes</h2><button class=btn data-a=nm>+ Novo integrante</button></div><div class=row><input data-s placeholder="Pesquisar por nome" value="${esc(F.q)}" style="flex:2;min-width:160px"><select data-f=f style="flex:1">${[['all','Todos'],['on','Ativos'],['off','Inativos'],['hi','Maior frequência'],['lo','Menor frequência'],['bm','Aniversariantes do mês'],['al','Com alertas de ausência']].map(([v,l])=>`<option value=${v} ${F.f==v?'selected':''}>${l}</option>`).join('')}</select></div><div id=lst style="margin-top:14px">${mlst()}</div>`;
 function mform(id){const m=S.mem[id]||{joined:'',active:true};EDIT={id,del:false,blob:null,oid:m.photoId||''};openD(`<h3>${id?'Editar':'Novo'} integrante</h3><div class=row><div class=pv>${av(m,88)}</div><div><input type=file id=ph accept="image/jpeg,image/png,image/webp"><button class=btn2 data-a=rph>Remover foto</button></div></div><div class=fg style="margin-top:10px"><label>Nome completo*<input id=fn value="${esc(m.name)}"></label><label>Data de nascimento*<input type=date id=fb value="${m.birth||''}"></label><label>Telefone<input id=ft type=tel inputmode=tel autocomplete=tel value="${esc(m.phone)}"></label><label>E-mail<input id=fe type=email value="${esc(m.email)}"></label><label>Entrada no grupo (opcional)<input type=date id=fj value="${m.joined||''}"></label><label>Situação<select id=fa><option value=1>Ativo<option value=0 ${m.active===false?'selected':''}>Inativo</select></label></div><label style="margin-top:10px">Observações<textarea id=fo>${esc(m.notes)}</textarea></label><p id=er class=er></p><div class=row><button class=btn data-a=sm>Salvar</button><button class=btn2 data-a=cd>Cancelar</button>${id?`<button class=btn2 data-a=dm data-id=${id}>Excluir…</button>`:''}</div>`)}
 async function sm(){const g=i=>$('#'+i).value.trim(),n=g('fn'),b=g('fb'),j=g('fj'),e=g('fe'),er=x=>$('#er').textContent=x,old=S.mem[EDIT.id]||{};
@@ -1888,6 +1906,7 @@ const NUVEM=(c='')=>{
     <ellipse class="mc-sorriso" cx="51" cy="68" rx="3.6" ry="2" fill="#ff7aa6"/>
     <ellipse class="mc-oh" cx="51" cy="65" rx="3.4" ry="4" fill="#0b1956"/>
   </g>
+  <g class="mc-brilhos" fill="#7fd8f7"><path class="mc-brilho b1" d="M13 24.6 L13.85 27.15 L16.4 28 L13.85 28.85 L13 31.4 L12.15 28.85 L9.6 28 L12.15 27.15Z"/><path class="mc-brilho b2" d="M90 15.4 L90.65 17.35 L92.6 18 L90.65 18.65 L90 20.6 L89.35 18.65 L87.4 18 L89.35 17.35Z"/><path class="mc-brilho b3" d="M98 59 L98.75 61.25 L101 62 L98.75 62.75 L98 65 L97.25 62.75 L95 62 L97.25 61.25Z"/><path class="mc-brilho b4" d="M6 63.8 L6.55 65.45 L8.2 66 L6.55 66.55 L6 68.2 L5.45 66.55 L3.8 66 L5.45 65.45Z"/><path class="mc-brilho b5" d="M84 93.6 L84.60 95.40 L86.4 96 L84.60 96.60 L84 98.4 L83.40 96.60 L81.6 96 L83.40 95.40Z"/></g>
   ${mascAccUnico(MASC_ACC[MASC.acc].svg)}
 </svg>`;
 };
@@ -3014,4 +3033,34 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&!db&&e.target.dataset
 boot();
 /* mouse-motion */
 (()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||matchMedia('(pointer:coarse)').matches)return;const r=document.documentElement;let q=0,e;addEventListener('pointermove',ev=>{e=ev;if(q)return;q=requestAnimationFrame(()=>{q=0;const x=e.clientX,y=e.clientY,w=innerWidth,h=innerHeight;r.style.setProperty('--px',(x/w-.5).toFixed(3));r.style.setProperty('--py',(y/h-.5).toFixed(3));document.body.style.setProperty('--mx',x+'px');document.body.style.setProperty('--my',y+'px');const c=e.target.closest&&e.target.closest('.card,.au-glass-card');if(c){const b=c.getBoundingClientRect(),px=(x-b.left)/b.width,py=(y-b.top)/b.height,k=c.offsetHeight>420?2:5;c.style.setProperty('--ry',((px-.5)*k).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-py)*k).toFixed(2)+'deg');c.style.setProperty('--cx',(x-b.left)+'px');c.style.setProperty('--cy',(y-b.top)+'px')}const p=e.target.closest&&e.target.closest('.bdp');if(p){const b=p.getBoundingClientRect();p.style.setProperty('--mx2',(x-b.left)+'px');p.style.setProperty('--my2',(y-b.top)+'px')}})},{passive:true});addEventListener('pointerout',ev=>{const c=ev.target.closest&&ev.target.closest('.card,.au-glass-card');if(c&&!c.contains(ev.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}})})();
-</script></body></html>
+</script>
+<script>
+/* Mascote: olhar que segue o cursor, olhadelas, pulinho e corações */
+(()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)'),PODE=()=>!RM.matches;
+const reset=s=>{s.style.setProperty('--px','0px');s.style.setProperty('--py','0px');s.style.setProperty('--rz','0deg')};
+document.addEventListener('pointermove',e=>{const alvo=e.target.closest&&e.target.closest('svg.mc');
+  document.querySelectorAll('svg.mc').forEach(s=>{if(!PODE())return reset(s);
+    if(!alvo&&!s.matches(':hover')){reset(s);return}
+    const r=s.getBoundingClientRect();if(!r.width)return;
+    const dx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*1.5)));
+    const dy=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height*1.5)));
+    s.style.setProperty('--px',(dx*4).toFixed(2)+'px');s.style.setProperty('--py',(dy*3).toFixed(2)+'px');s.style.setProperty('--rz',(dx*6).toFixed(2)+'deg');});
+},{passive:true});
+document.addEventListener('pointerleave',()=>document.querySelectorAll('svg.mc').forEach(reset),{capture:true,passive:true});
+/* olhadelas aleatórias quando parado */
+setInterval(()=>{if(!PODE())return;const vs=[...document.querySelectorAll('svg.mc')].filter(s=>s.getBoundingClientRect().width&&!s.classList.contains('mc-busy'));
+  if(!vs.length)return;const s=vs[Math.floor(Math.random()*vs.length)],d=(Math.random()<.5?-1:1)*(1.6+Math.random()*1.2);
+  s.style.setProperty('--lk',d.toFixed(2)+'px');setTimeout(()=>s.style.setProperty('--lk','0px'),1100);},4200);
+/* pulinho ao clicar (sem atrapalhar o balanço existente) */
+document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('svg.mc');if(!s||!PODE()||s.getAnimations&&s.getAnimations().length>1)return;
+  s.animate([{translate:'0 0'},{translate:'0 -18px',offset:.35},{translate:'0 0',offset:.6},{translate:'0 -6px',offset:.8},{translate:'0 0'}],{duration:720,easing:'ease-out'});});
+/* corações ao dar duplo clique */
+document.addEventListener('dblclick',e=>{const s=e.target.closest&&e.target.closest('svg.mc');if(!s||!PODE())return;
+  for(let i=0;i<7;i++){const h=document.createElement('span');h.className='mc-coracao';h.textContent=i%2?'♥':'♡';
+    const x=e.clientX+(Math.random()*60-30),y=e.clientY;h.style.left=x+'px';h.style.top=y+'px';document.body.appendChild(h);
+    const dx=(Math.random()*40-20);const a=h.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{opacity:1,offset:.2},{transform:`translate(calc(-50% + ${dx}px),calc(-50% - ${70+Math.random()*50}px)) scale(1.1)`,opacity:0}],{duration:1100+Math.random()*500,delay:i*60,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'});
+    a.onfinish=()=>h.remove();}
+});
+})();
+</script>
+</body></html>
