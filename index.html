@@ -1190,6 +1190,36 @@ nav button.on .ico {
 .sl{font:700 13px Outfit,system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:2.5px;animation:cxFade .6s .9s both}
 .pie .sl{font-size:14px}
 .dnx .cen{font-size:36px}
+
+/* ══ CARTÕES DE INTEGRANTES ══ */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:18px;align-items:stretch}
+.mc{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px 18px 16px 22px;border-radius:22px;background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(255,255,255,.72));border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 28px rgba(11,25,86,.10);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;animation:cxIn .55s both;transform:none!important}
+.mc::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#22abe2,#1733ba)}
+.mc:hover{transform:translateY(-4px)!important;box-shadow:0 22px 46px rgba(11,25,86,.18)}
+.mc.inat{opacity:.62}
+.mc.inat::before{background:#9aa5c4}
+.mc-top{display:flex;align-items:flex-start;gap:12px}
+.mc-top>.av,.mc-top>div:first-child{flex:none}
+.mc-id{flex:1;min-width:0}
+.mc-nome{margin:0;font-size:16px;font-weight:700;line-height:1.25;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.mc-meta{display:block;margin-top:4px;font-size:12.5px;color:var(--mu);line-height:1.35}
+.mc-st{flex:none;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;background:rgba(31,157,107,.13);color:#1b7a53}
+.mc.inat .mc-st{background:rgba(120,130,150,.16);color:#55618a}
+.mc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mc-stat{padding:10px 6px;border-radius:14px;background:var(--sb);text-align:center;min-width:0}
+.mc-stat b{display:block;font-size:17px;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums;line-height:1.2}
+.mc-stat small{display:block;margin-top:2px;font-size:11px;color:var(--mu);white-space:nowrap}
+.mc-bar{height:7px;border-radius:999px;background:var(--sb);overflow:hidden;margin-top:-4px}
+.mc-bar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,#22abe2,#1733ba);transform-origin:left;animation:cxGrowX 1s .25s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 0 10px rgba(34,171,226,.35)}
+.mc-tags{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;min-height:0}
+.mc-tags:empty{display:none}
+.mc-tags .pill{margin:0;font-size:11.5px;line-height:1.3;padding:4px 9px;white-space:normal}
+.mc-acoes{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mc-acoes .btn2{width:100%;min-height:40px;justify-content:center;border-radius:12px;font-size:14px;padding:8px 10px;white-space:nowrap}
+.mc-acoes .mc-pri{grid-column:1/-1;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:0;box-shadow:0 8px 18px rgba(37,99,235,.28)}
+.mc-acoes .mc-dng{color:#b42323;grid-column:1/-1}
+.mc-acoes .btn2:hover{transform:translateY(-1px)}
+@media(max-width:560px){.mgrid{grid-template-columns:1fr;gap:14px}}
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
@@ -1236,7 +1266,7 @@ return`<h2>Início</h2>${hero(nx,t)}<div class=g>${C('Integrantes',M.length,'cad
 <div class=g style="grid-template-columns:repeat(auto-fit,minmax(290px,1fr))"><div class=card><h3>Presença × ausência</h3>${g.t?`<div class=tr style="height:22px"><i style="width:${g.p/tot*100}%;background:var(--gn)"></i><i style="width:${g.f/tot*100}%;background:var(--rd)"></i><i style="width:${g.j/tot*100}%;background:var(--yl)"></i></div><p><i class="sqd" style="background:var(--gn)"></i> Presenças ${g.p} (${Math.round(g.p/tot*100)}%) · <i class="sqd" style="background:var(--rd)"></i> Faltas ${g.f} · <i class="sqd" style="background:var(--yl)"></i> Justificadas ${g.j}</p>`:'<p>Sem dados suficientes.</p>'}</div><div class=card><h3>Participação por ensaio</h3>${la.map(x=>bar(DW[P(x.d).getDay()]+' '+br(x.d).slice(0,5),x.n/mx*100,x.n+' presentes','var(--bl)')).join('')||'<p>Nenhum ensaio registrado.</p>'}</div><div class=card><h3>Evolução mensal</h3>${ms.map(x=>bar(x.k.slice(5)+'/'+x.k.slice(2,4),x.v,pc(x.v),'var(--gn)')).join('')||'<p>Sem dados.</p>'}</div></div>`}
 function mlst(){const q=F.q.toLowerCase(),t=T(),f=F.f;let L=ML().map(m=>({m,s:st(m)})).filter(x=>x.m.name.toLowerCase().includes(q)&&(f=='all'||f=='hi'||f=='lo'||(f=='on'&&x.m.active!==false)||(f=='off'&&x.m.active===false)||(f=='bm'&&x.m.birth.slice(5,7)==t.slice(5,7))||(f=='al'&&(x.s.lvl||x.s.low))));
 if(f=='hi')L.sort((a,b)=>(b.s.pc??-1)-(a.s.pc??-1));if(f=='lo')L.sort((a,b)=>(a.s.pc??101)-(b.s.pc??101));
-return L.length?`<div class=g>${L.map(({m,s})=>`<div class=card><div class=row>${av(m,56)}<div style="flex:1;min-width:0"><b>${esc(m.name)}</b><br><small>${br(m.birth)} · ${cur(m,t)} anos</small></div></div><p>${pc(s.pc)} · ${s.p} presenças · ${s.f+s.j} faltas <span class=pill>${m.active===false?'Inativo':'Ativo'}</span> ${pl(s)}</p><div class=row><button class=btn2 data-a=pf data-id=${m.id}>Perfil</button><button class=btn2 data-a=em data-id=${m.id}>Editar</button><button class=btn2 data-a=ar data-id=${m.id}>${m.active===false?'Reativar':'Arquivar'}</button>${ADM?`<button class=btn2 data-a=dm data-id=${m.id} style="color:#b42323">Excluir</button>`:''}</div></div>`).join('')}</div>`:'<div class=card><p>Nenhum integrante encontrado. Cadastre alguém ou ajuste os filtros.</p></div>'}
+return L.length?`<div class="g mgrid">${L.map(({m,s})=>`<article class="mc${m.active===false?' inat':''}"><header class=mc-top>${av(m,52)}<div class=mc-id><h4 class=mc-nome>${esc(m.name)}</h4><span class=mc-meta>${br(m.birth)} · ${cur(m,t)} anos</span></div><span class=mc-st>${m.active===false?'Inativo':'Ativo'}</span></header><div class=mc-stats><div class=mc-stat><b>${s.pc==null?'—':Math.round(s.pc)+'%'}</b><small>Frequência</small></div><div class=mc-stat><b>${s.p}</b><small>Presenças</small></div><div class=mc-stat><b>${s.f+s.j}</b><small>Faltas</small></div></div><div class=mc-bar title="Frequência"><i style="--w:${s.pc??0}%"></i></div><div class=mc-tags>${pl(s)}</div><footer class=mc-acoes><button class="btn2 mc-pri" data-a=pf data-id=${m.id}>Ver perfil</button><button class=btn2 data-a=em data-id=${m.id}>Editar</button><button class=btn2 data-a=ar data-id=${m.id}>${m.active===false?'Reativar':'Arquivar'}</button>${ADM?`<button class="btn2 mc-dng" data-a=dm data-id=${m.id}>Excluir</button>`:''}</footer></article>`).join('')}</div>`:'<div class=card><p>Nenhum integrante encontrado. Cadastre alguém ou ajuste os filtros.</p></div>'}
 const mem=()=>`<div class=row><h2 style="flex:1">Integrantes</h2><button class=btn data-a=nm>+ Novo integrante</button></div><div class=row><input data-s placeholder="Pesquisar por nome" value="${esc(F.q)}" style="flex:2;min-width:160px"><select data-f=f style="flex:1">${[['all','Todos'],['on','Ativos'],['off','Inativos'],['hi','Maior frequência'],['lo','Menor frequência'],['bm','Aniversariantes do mês'],['al','Com alertas de ausência']].map(([v,l])=>`<option value=${v} ${F.f==v?'selected':''}>${l}</option>`).join('')}</select></div><div id=lst style="margin-top:14px">${mlst()}</div>`;
 function mform(id){const m=S.mem[id]||{joined:'',active:true};EDIT={id,del:false,blob:null,oid:m.photoId||''};openD(`<h3>${id?'Editar':'Novo'} integrante</h3><div class=row><div class=pv>${av(m,88)}</div><div><input type=file id=ph accept="image/jpeg,image/png,image/webp"><button class=btn2 data-a=rph>Remover foto</button></div></div><div class=fg style="margin-top:10px"><label>Nome completo*<input id=fn value="${esc(m.name)}"></label><label>Data de nascimento*<input type=date id=fb value="${m.birth||''}"></label><label>Telefone<input id=ft type=tel inputmode=tel autocomplete=tel value="${esc(m.phone)}"></label><label>E-mail<input id=fe type=email value="${esc(m.email)}"></label><label>Entrada no grupo (opcional)<input type=date id=fj value="${m.joined||''}"></label><label>Situação<select id=fa><option value=1>Ativo<option value=0 ${m.active===false?'selected':''}>Inativo</select></label></div><label style="margin-top:10px">Observações<textarea id=fo>${esc(m.notes)}</textarea></label><p id=er class=er></p><div class=row><button class=btn data-a=sm>Salvar</button><button class=btn2 data-a=cd>Cancelar</button>${id?`<button class=btn2 data-a=dm data-id=${id}>Excluir…</button>`:''}</div>`)}
 async function sm(){const g=i=>$('#'+i).value.trim(),n=g('fn'),b=g('fb'),j=g('fj'),e=g('fe'),er=x=>$('#er').textContent=x,old=S.mem[EDIT.id]||{};
