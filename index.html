@@ -2834,7 +2834,7 @@ function skH(){
   return tabs[tab]||tabs.home;
 }
 /* ══ NAIPES: organização dos integrantes por naipe ══ */
-const MUSICOS=['Violinos','Violas','Violoncelos','Contrabaixos','Flauta','Oboé','Clarinete','Sax alto','Sax tenor','Trompete','Trompa','Trombone','Tuba','Percussão','Piano','Canto'];
+const MUSICOS=['Violinos','Violas','Violoncelos','Contrabaixos','Flauta','Oboé','Clarinete','Sax alto','Sax tenor','Trompete','Trompa','Trombone','Tuba','Percussão','Carrilhão','Piano','Guitarra','Canto'];
 const naipeDe=m=>MUSICOS.includes(m.naipe)?m.naipe:'Sem naipe';
 function nvView(){const L=ML(),ord=[...MUSICOS,'Sem naipe'],grp=ord.map(n=>({n,ms:L.filter(m=>naipeDe(m)==n)})),com=grp.filter(g=>g.ms.length),ativos=L.filter(m=>m.active!==false).length,max=Math.max(1,...grp.map(g=>g.ms.length)),
  musicos=com.filter(g=>g.n!='Sem naipe').length;
