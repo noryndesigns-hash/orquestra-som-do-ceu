@@ -1374,6 +1374,20 @@ svg.mc:hover .mc-bochecha{opacity:.95}
 .nv-gc h4{font-size:16px}
 @media(max-width:560px){.nv-kpi{grid-template-columns:repeat(2,1fr)}.nv-big{font-size:42px}.nv-hs>div{min-width:0;flex:1}.nv-g{grid-template-columns:1fr}}
 .nv-tit .nv-dot{width:12px;height:12px}
+
+/* ══ BARRAS DE NAIPES COMPACTAS ══ */
+.nv-barcard{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:18px 20px;margin-top:18px;box-shadow:0 12px 30px rgba(11,25,86,.09);animation:cxIn .6s both}
+.nv-bh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.nv-bh b{font:700 18px 'Outfit',system-ui,sans-serif;color:var(--tx)}
+.nv-bh span{font-size:13px;color:var(--mu)}
+.nv-bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px 26px}
+.nv-br{display:grid;grid-template-columns:12px minmax(96px,132px) 1fr 30px;align-items:center;gap:10px;animation:cxIn .5s var(--d,0s) both}
+.nv-br .nv-dot{width:12px;height:12px;background:var(--c)}
+.nv-bn{font-size:14px;font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nv-tr{height:9px;border-radius:999px;background:var(--sb);overflow:hidden}
+.nv-tr i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 65%,#fff));transform-origin:left;animation:cxGrowX .9s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
+.nv-br>b{font-size:15px;font-weight:800;color:var(--tx);text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.nv-bg{grid-template-columns:1fr}}
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
@@ -2929,7 +2943,9 @@ const ncor=n=>n=='Sem naipe'?'#8a97b8':NCOR[Math.max(0,MUSICOS.indexOf(n))%NCOR.
 function nvView(){const L=ML(),ord=[...MUSICOS,'Sem naipe'],grp=ord.map(n=>({n,ms:L.filter(m=>naipeDe(m)==n)})),com=grp.filter(g=>g.ms.length),ativos=L.filter(m=>m.active!==false).length,max=Math.max(1,...grp.map(g=>g.ms.length)),
  musicos=com.filter(g=>g.n!='Sem naipe').length,semN=(grp.find(g=>g.n=='Sem naipe')||{ms:[]}).ms.length;
  const hero=`<div class=nv-hero><div class=nv-hb><b class=nv-big>${L.length}</b><span>integrantes cadastrados</span></div><div class=nv-hs><div><b>${musicos}</b><span>naipes com músicos</span></div><div><b>${ativos}</b><span>ativos</span></div><div><b>${semN}</b><span>sem naipe</span></div></div></div>`;
- const bars=com.length?`<div class=hbx>${com.map((g,i)=>`<div class=hbr style="--d:${(i*.05).toFixed(2)}s"><span class=hbn><i class=nv-dot style="--c:${ncor(g.n)}"></i>${esc(g.n)}</span><div class=hbt><i style="--w:${(g.ms.length/max*100).toFixed(1)}%;background:linear-gradient(90deg,${ncor(g.n)},${ncor(g.n)}cc)"></i></div><b>${g.ms.length}</b></div>`).join('')}</div>`:'<p class=mu>Nenhum integrante cadastrado.</p>';
+ const ord2=[...com].sort((x,y)=>y.ms.length-x.ms.length);
+ const bars=com.length?`<section class=nv-barcard><div class=nv-bh><b>Integrantes por naipe</b><span>${com.length} naipes · do maior para o menor</span></div><div class=nv-bg>${ord2.map((g,i)=>`<div class=nv-br style="--c:${ncor(g.n)};--d:${(i*.04).toFixed(2)}s"><i class=nv-dot></i><span class=nv-bn title="${esc(g.n)}">${esc(g.n)}</span><div class=nv-tr><i style="--w:${(g.ms.length/max*100).toFixed(1)}%"></i></div><b>${g.ms.length}</b></div>`).join('')}</div></section>`:'<p class=mu>Nenhum integrante cadastrado.</p>';
+
  const cards=com.map((g,i)=>`<section class=nv-sec style="--d:${(i*.08).toFixed(2)}s;--c:${ncor(g.n)}"><header class=nv-h><div class=nv-tit><span class=nv-dot></span><b>${esc(g.n)}</b></div><span class=nv-n>${g.ms.length} ${g.ms.length==1?'integrante':'integrantes'}</span></header><div class=nv-l>${g.ms.map(m=>{const x=st(m),pc=x.pc==null?null:Math.round(x.pc);return `<button class=nv-m data-a=pf data-id=${m.id}>${av(m,42)}<div class=nv-mi><span>${esc(m.name)}${m.active===false?' <em class=nv-inat>inativo</em>':''}</span><div class=nv-fq><i style="--w:${pc??0}%"></i></div></div><small>${pc==null?'—':pc+'%'}</small></button>`}).join('')}</div></section>`).join('');
  return `<h3 class=nv-title>Naipes</h3><p class=mu>Organização dos integrantes por naipe. Clique em um integrante para ver o perfil.</p>${hero}${bars}<div class=nv-g>${cards}</div>${nvRelatorio()}`}
 /* ══ RELATÓRIO DE PRESENÇA POR NAIPE ══ */
@@ -2949,7 +2965,7 @@ function nvRelatorio(){const L=ML(),ord=[...MUSICOS,'Sem naipe'],ds=nvDatas(),V=
  const lst=baixos.length?`<div class=nv-baixo><b>Frequência abaixo de ${V.minPct}% (mín. ${V.minN} registros)</b><ul>${baixos.map(x=>`<li><button class=nv-lk data-a=pf data-id=${x.m.id}>${esc(x.m.name)}</button> <small class=mu>${esc(x.n)} · ${Math.round(x.g.p/x.g.t*100)}% (${x.g.p}/${x.g.t})</small></li>`).join('')}</ul></div>`:'<p class=mu>Nenhum integrante abaixo do limite de frequência neste período.</p>';
  return `<section class=nv-rel><div class=nv-rh><h3>Relatório de presença por naipe</h3><button class=btn2 data-a=nvCsv>Exportar CSV</button></div><p class=mu>${nvLabel()} · ${ds.length} ensaio(s) considerados</p>${per}${kpi}${dest}${bars}${nvGraficos(rows)}${tab}${lst}</section>`}
 /* ══ GRÁFICOS MÚLTIPLOS DO RELATÓRIO DE NAIPES ══ */
-const NCOR=['#22abe2','#3d5af1','#c7942b','#2e9e6b','#d9534f','#8e5bd6','#00a6a6','#e0708a','#6b7fd7','#b5892b'];
+const NCOR=['#22abe2','#3d5af1','#c7942b','#2e9e6b','#d9534f','#8e5bd6','#00a6a6','#e0708a','#6b7fd7','#b5892b','#7cb342','#ff7043','#5c6bc0','#26a69a','#ab47bc','#8d6e63','#42a5f5','#ec407a'];
 function nvGraficos(rows){
  const tot=rows.reduce((x,r)=>x+r.ms.length,0)||1,cx=100,cy=100,Ro=90,Ri=62,P=(r,a)=>(cx+r*Math.cos(a)).toFixed(2)+' '+(cy+r*Math.sin(a)).toFixed(2);
  let o=0;
