@@ -1310,6 +1310,18 @@ svg.mc:hover .mc-bochecha{opacity:.95}
 .nv-kpi .mc-stat small{color:var(--mu)}
 :root:not([data-theme=light]) .nv-kpi .mc-stat b,:root[data-theme=dark] .nv-kpi .mc-stat b,.nv-rel .nv-kpi .mc-stat b{color:var(--tx)!important}
 :root:not([data-theme=light]) .nv-kpi .mc-stat small,:root[data-theme=dark] .nv-kpi .mc-stat small{color:var(--mu)}
+
+/* ══ GRÁFICOS MÚLTIPLOS DE NAIPES ══ */
+.nv-graf{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:18px 0 6px}
+.nv-gc{background:var(--sb);border-radius:18px;padding:14px 12px;text-align:center;animation:cxIn .6s both}
+.nv-gc h4{margin:0 0 8px;font-size:14px;color:var(--tx)}
+.nv-gc .dnx{gap:10px}
+.nv-gc .dnx>svg{width:170px;height:170px}
+.nv-gc .dnl{min-width:0;max-width:100%}
+.nv-gc .dnl>div{flex:1 1 130px;min-width:120px}
+.nv-gc .cxr{max-width:240px}
+.nv-gc .vbx{height:190px}
+.nv-gc .sl{font-size:11px}
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
@@ -2882,7 +2894,30 @@ function nvRelatorio(){const L=ML(),ord=[...MUSICOS,'Sem naipe'],ds=nvDatas(),V=
  const tab=`<div class=nv-tw><table class=nv-t><thead><tr><th>Naipe<th>Integrantes<th>Ativos<th>Presenças<th>Faltas<th>Justif.<th>Frequência</tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.n)}</b><td>${r.ms.length}<td>${r.ativos}<td>${r.g.p}<td>${r.g.f}<td>${r.g.j}<td>${r.pc==null?'<span class=mu>sem registros</span>':`<span class=nv-pc>${Math.round(r.pc)}%</span>`}`).join('')}</tbody></table></div>`;
  const bars=comD.length?`<div class=hbx>${comD.map((r,i)=>`<div class=hbr style="--d:${(i*.05).toFixed(2)}s"><span class=hbn>${esc(r.n)}</span><div class=hbt><i style="--w:${r.pc.toFixed(1)}%"></i></div><b>${Math.round(r.pc)}%</b></div>`).join('')}</div>`:'<p class=mu>Sem registros de chamada neste período.</p>';
  const lst=baixos.length?`<div class=nv-baixo><b>Frequência abaixo de ${V.minPct}% (mín. ${V.minN} registros)</b><ul>${baixos.map(x=>`<li><button class=nv-lk data-a=pf data-id=${x.m.id}>${esc(x.m.name)}</button> <small class=mu>${esc(x.n)} · ${Math.round(x.g.p/x.g.t*100)}% (${x.g.p}/${x.g.t})</small></li>`).join('')}</ul></div>`:'<p class=mu>Nenhum integrante abaixo do limite de frequência neste período.</p>';
- return `<section class=nv-rel><div class=nv-rh><h3>Relatório de presença por naipe</h3><button class=btn2 data-a=nvCsv>Exportar CSV</button></div><p class=mu>${nvLabel()} · ${ds.length} ensaio(s) considerados</p>${per}${kpi}${dest}${bars}${tab}${lst}</section>`}
+ return `<section class=nv-rel><div class=nv-rh><h3>Relatório de presença por naipe</h3><button class=btn2 data-a=nvCsv>Exportar CSV</button></div><p class=mu>${nvLabel()} · ${ds.length} ensaio(s) considerados</p>${per}${kpi}${dest}${bars}${nvGraficos(rows)}${tab}${lst}</section>`}
+/* ══ GRÁFICOS MÚLTIPLOS DO RELATÓRIO DE NAIPES ══ */
+const NCOR=['#22abe2','#3d5af1','#c7942b','#2e9e6b','#d9534f','#8e5bd6','#00a6a6','#e0708a','#6b7fd7','#b5892b'];
+function nvGraficos(rows){
+ const tot=rows.reduce((x,r)=>x+r.ms.length,0)||1,cx=100,cy=100,Ro=90,Ri=62,P=(r,a)=>(cx+r*Math.cos(a)).toFixed(2)+' '+(cy+r*Math.sin(a)).toFixed(2);
+ let o=0;
+ const segs=rows.map((r,i)=>{const f=r.ms.length/tot,a0=-Math.PI/2+2*Math.PI*o;o+=f;const a1=a0+2*Math.PI*f,c=NCOR[i%NCOR.length];
+   const d=f>=.9999?`M${cx-Ro} ${cy}a${Ro} ${Ro} 0 1 0 ${2*Ro} 0a${Ro} ${Ro} 0 1 0 ${-2*Ro} 0M${cx-Ri} ${cy}a${Ri} ${Ri} 0 1 0 ${2*Ri} 0a${Ri} ${Ri} 0 1 0 ${-2*Ri} 0`:`M${P(Ro,a0)}A${Ro} ${Ro} 0 ${f>.5?1:0} 1 ${P(Ro,a1)}L${P(Ri,a1)}A${Ri} ${Ri} 0 ${f>.5?1:0} 0 ${P(Ri,a0)}Z`;
+   const lp=P((Ro+Ri)/2,(a0+a1)/2).split(' ');
+   return `<path class=sg fill-rule=evenodd d="${d}" fill="${c}" style="--d:${(.15+i*.12).toFixed(2)}s"><title>${esc(r.n)}: ${r.ms.length} integrante(s)</title></path>`+(f>=.08?`<text class=sl x=${lp[0]} y=${lp[1]}>${Math.round(f*100)}%</text>`:'')}).join('');
+ const leg=rows.map((r,i)=>`<div style="--d:${(.3+i*.06).toFixed(2)}s;--c:${NCOR[i%NCOR.length]}"><i></i><span>${esc(r.n)}</span><b>${r.ms.length}</b></div>`).join('');
+ const donut=`<div class="dnx dnt"><svg class=cxs viewBox="0 0 200 200" role=img aria-label="Integrantes por naipe">${segs}<text class=cen x=100 y=102>${tot}</text><text class=cens x=100 y=120>integrantes</text></svg><div class=dnl>${leg}</div></div>`;
+ const Q=rows.filter(r=>r.pc!=null),k=Q.length;
+ let radar='<p class=mu>O radar precisa de pelo menos 3 naipes com registros.</p>';
+ if(k>=3){const C=130,Rr=96,ang=i=>-Math.PI/2+2*Math.PI*i/k,xy=(i,f)=>[C+Rr*f*Math.cos(ang(i)),C+Rr*f*Math.sin(ang(i))],poly=f=>Q.map((_,i)=>xy(i,f).map(z=>z.toFixed(1)).join(',')).join(' '),vals=Q.map((r,i)=>xy(i,r.pc/100).map(z=>z.toFixed(1)).join(',')).join(' ');
+  radar=`<svg class="cxs cxr" viewBox="0 0 260 260" role=img aria-label="Frequência por naipe"><defs><radialGradient id=nvrg cx=50% cy=50% r=50%><stop offset="0" stop-color="#22abe2" stop-opacity=".6"/><stop offset="1" stop-color="#3d5af1" stop-opacity=".14"/></radialGradient></defs>${[.25,.5,.75,1].map(f=>`<polygon class=rr points="${poly(f)}" />`).join('')}${Q.map((_,i)=>{const p=xy(i,1);return `<line class=ra x1=${C} y1=${C} x2=${p[0].toFixed(1)} y2=${p[1].toFixed(1)} />`}).join('')}<polygon class=rp points="${vals}" style="fill:url(#nvrg)" />${Q.map((r,i)=>{const p=xy(i,r.pc/100);return `<circle class=rd2 cx=${p[0].toFixed(1)} cy=${p[1].toFixed(1)} r=4.5 style="--d:${(.9+i*.07).toFixed(2)}s"><title>${esc(r.n)}: ${Math.round(r.pc)}%</title></circle>`}).join('')}${Q.map((r,i)=>{const p=xy(i,1.2);return `<text class=rl x=${p[0].toFixed(1)} y=${(p[1]+4).toFixed(1)} text-anchor=middle>${esc(r.n.split(' ')[0])}</text>`}).join('')}</svg>`}
+ const colsH=Q.length?`<div class=vbx>${Q.map((r,i)=>`<div class=vcol style="--d:${(i*.07).toFixed(2)}s" title="${esc(r.n)}: ${Math.round(r.pc)}%"><b>${Math.round(r.pc)}%</b><u><i style="--h:${r.pc.toFixed(1)}%"></i></u><span>${esc(r.n.split(' ')[0])}</span></div>`).join('')}</div>`:'<p class=mu>Sem registros.</p>';
+ let pz='',oz=0;const Rp=90;
+ pz=rows.map((r,i)=>{const f=r.ms.length/tot,a0=-Math.PI/2+2*Math.PI*oz;oz+=f;const a1=a0+2*Math.PI*f,c=NCOR[i%NCOR.length];
+   const d=f>=.9999?`M${cx-Rp} ${cy}a${Rp} ${Rp} 0 1 0 ${2*Rp} 0a${Rp} ${Rp} 0 1 0 ${-2*Rp} 0`:`M${cx} ${cy}L${P(Rp,a0)}A${Rp} ${Rp} 0 ${f>.5?1:0} 1 ${P(Rp,a1)}Z`;
+   const lp=P(Rp*.6,(a0+a1)/2).split(' ');
+   return `<path class=sg fill-rule=evenodd d="${d}" fill="${c}" style="--d:${(.15+i*.12).toFixed(2)}s"><title>${esc(r.n)}: ${r.ms.length} integrante(s)</title></path>`+(f>=.08?`<text class=sl x=${lp[0]} y=${lp[1]}>${Math.round(f*100)}%</text>`:'')}).join('');
+ const pie=`<div class="dnx pie"><svg class=cxs viewBox="0 0 200 200" role=img aria-label="Integrantes por naipe em pizza">${pz}</svg><div class=dnl>${leg}</div></div>`;
+ return `<div class=nv-graf><div class=nv-gc><h4>Distribuição de integrantes</h4>${donut}</div><div class=nv-gc><h4>Distribuição (pizza)</h4>${pie}</div><div class=nv-gc><h4>Frequência por naipe (radar)</h4>${radar}</div><div class=nv-gc><h4>Frequência por naipe (colunas)</h4>${colsH}</div></div>`}
 var VW={home,mem,nv:nvView,fr,bd:bdv,rp,cfg,cc,ia:iaV,pt:ptV,alb:albV};
 function render(){const r=document.documentElement,u=PREF.theme!='auto'?PREF.theme:(S.set.theme=='light'||S.set.theme=='dark'?S.set.theme:'');r.dataset.theme=u;document.title=S.set.appName;document.body.classList.toggle('gt',!db);applyPrefs();
 document.querySelector('.lg')&&document.querySelector('.lg').classList.toggle('sk-pulse',!S.ok);if(!db){$('#v').innerHTML=gate();return}
