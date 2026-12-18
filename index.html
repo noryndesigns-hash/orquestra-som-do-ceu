@@ -1322,6 +1322,58 @@ svg.mc:hover .mc-bochecha{opacity:.95}
 .nv-gc .cxr{max-width:240px}
 .nv-gc .vbx{height:190px}
 .nv-gc .sl{font-size:11px}
+
+/* ══ ABA NAIPES — DESIGN REFORMULADO ══ */
+.nv-title{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4vw,36px);margin:0 0 4px}
+.nv-hero{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;padding:22px 24px;margin:14px 0 6px;border-radius:24px;background:linear-gradient(135deg,#1733ba 0%,#1d4ed8 55%,#22abe2 130%);color:#fff;box-shadow:0 18px 40px rgba(23,51,186,.35);position:relative;overflow:hidden;animation:cxIn .6s both}
+.nv-hero::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
+.nv-hb{display:flex;flex-direction:column;position:relative;z-index:1}
+.nv-big{font:700 54px/1 'Outfit',system-ui,sans-serif;letter-spacing:-.5px}
+.nv-hb span,.nv-hs span{font-size:13px;opacity:.85}
+.nv-hs{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.nv-hs>div{display:flex;flex-direction:column;min-width:104px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22)}
+.nv-hs b{font:700 26px/1.1 'Outfit',system-ui,sans-serif}
+.nv-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c,#22abe2);box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#22abe2) 22%,transparent);flex:none}
+.hbx .hbn{display:flex;align-items:center;gap:9px;min-width:0}
+.hbx .hbn .nv-dot{flex:none}
+.hbx .hbr{grid-template-columns:minmax(120px,170px) 1fr 40px;font-size:14px}
+.hbx .hbr b{font-size:15px}
+.hbx .hbt{height:18px}
+.nv-g{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;margin-top:22px}
+.nv-sec{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:18px 16px 14px 20px;box-shadow:0 12px 30px rgba(11,25,86,.1);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.nv-sec::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#22abe2)}
+.nv-sec:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(11,25,86,.16)}
+.nv-h{margin-bottom:12px}
+.nv-tit{display:flex;align-items:center;gap:10px}
+.nv-tit b{font-size:18px;color:var(--tx);font-family:'Outfit',system-ui,sans-serif}
+.nv-n{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--c,#22abe2) 16%,transparent);color:var(--c,#22abe2);white-space:nowrap}
+.nv-l{gap:6px}
+.nv-m{padding:9px 10px;border-radius:16px;gap:12px;align-items:center}
+.nv-m:hover{background:color-mix(in srgb,var(--c,#22abe2) 10%,transparent);transform:translateX(4px)}
+.nv-m .av{box-shadow:0 0 0 2px color-mix(in srgb,var(--c,#22abe2) 45%,transparent)}
+.nv-mi{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.nv-mi>span{font-size:15px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx)}
+.nv-inat{font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sb);color:var(--mu);margin-left:4px;vertical-align:2px}
+.nv-fq{height:7px;border-radius:999px;background:var(--sb);overflow:hidden}
+.nv-fq i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--c,#22abe2),color-mix(in srgb,var(--c,#22abe2) 60%,#fff));transform-origin:left;animation:cxGrowX .9s .2s cubic-bezier(.2,.8,.2,1) both}
+.nv-m small{font-size:15px;font-weight:800;color:var(--tx);min-width:44px;text-align:right}
+.nv-rel{background:var(--card);border-radius:26px;padding:22px;margin-top:28px;border:1px solid var(--bd);box-shadow:0 14px 34px rgba(11,25,86,.1)}
+.nv-rh h3{font-family:'Playfair Display',Georgia,serif;font-size:26px;margin:0}
+.nv-per{margin:14px 0 4px}
+.nv-kpi{grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 8px}
+.nv-kpi .mc-stat{padding:16px 10px;border-radius:18px}
+.nv-kpi .mc-stat b{font-size:26px}
+.nv-dest{font-size:15px}
+.nv-dest>span{padding:8px 14px;border-radius:999px;background:var(--sb)}
+.nv-t th{font-size:13px}
+.nv-t td{font-size:15px;padding:12px 12px}
+.nv-t tr:nth-child(even) td{background:color-mix(in srgb,var(--sb) 60%,transparent)}
+.nv-pc{padding:4px 10px;border-radius:999px;background:var(--sb)}
+.nv-baixo{border-left:4px solid #d9534f;background:color-mix(in srgb,#d9534f 10%,transparent)}
+.nv-gc{border-radius:22px;padding:18px 14px}
+.nv-gc h4{font-size:16px}
+@media(max-width:560px){.nv-kpi{grid-template-columns:repeat(2,1fr)}.nv-big{font-size:42px}.nv-hs>div{min-width:0;flex:1}.nv-g{grid-template-columns:1fr}}
+.nv-tit .nv-dot{width:12px;height:12px}
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
@@ -2873,12 +2925,13 @@ function skH(){
 /* ══ NAIPES: organização dos integrantes por naipe ══ */
 const MUSICOS=['Violinos','Violas','Violoncelos','Contrabaixos','Flauta','Oboé','Clarinete','Sax alto','Sax tenor','Trompete','Trompa','Trombone','Tuba','Percussão','Carrilhão','Piano','Guitarra','Canto'];
 const naipeDe=m=>MUSICOS.includes(m.naipe)?m.naipe:'Sem naipe';
+const ncor=n=>n=='Sem naipe'?'#8a97b8':NCOR[Math.max(0,MUSICOS.indexOf(n))%NCOR.length];
 function nvView(){const L=ML(),ord=[...MUSICOS,'Sem naipe'],grp=ord.map(n=>({n,ms:L.filter(m=>naipeDe(m)==n)})),com=grp.filter(g=>g.ms.length),ativos=L.filter(m=>m.active!==false).length,max=Math.max(1,...grp.map(g=>g.ms.length)),
- musicos=com.filter(g=>g.n!='Sem naipe').length;
- const top=`<div class=cxh><span class=cxa>${L.length}</span><small class=mu>integrantes · ${musicos} naipe(s) com músicos · ${ativos} ativos</small></div>`;
- const bars=com.length?`<div class=hbx>${com.map((g,i)=>`<div class=hbr style="--d:${(i*.05).toFixed(2)}s"><span class=hbn>${esc(g.n)}</span><div class=hbt><i style="--w:${(g.ms.length/max*100).toFixed(1)}%"></i></div><b>${g.ms.length}</b></div>`).join('')}</div>`:'<p class=mu>Nenhum integrante cadastrado.</p>';
- const cards=com.map((g,i)=>`<section class=nv-sec style="--d:${(i*.08).toFixed(2)}s"><header class=nv-h><b>${esc(g.n)}</b><span class=nv-n>${g.ms.length} ${g.ms.length==1?'integrante':'integrantes'}</span></header><div class=nv-l>${g.ms.map(m=>{const x=st(m);return `<button class=nv-m data-a=pf data-id=${m.id}>${av(m,36)}<span>${esc(m.name)}</span><small>${x.pc==null?'—':Math.round(x.pc)+'%'}</small></button>`}).join('')}</div></section>`).join('');
- return `<h3>Naipes</h3><p class=mu>Organização dos integrantes por naipe. Clique em um integrante para ver o perfil.</p>${top}${bars}<div class=nv-g>${cards}</div>${nvRelatorio()}`}
+ musicos=com.filter(g=>g.n!='Sem naipe').length,semN=(grp.find(g=>g.n=='Sem naipe')||{ms:[]}).ms.length;
+ const hero=`<div class=nv-hero><div class=nv-hb><b class=nv-big>${L.length}</b><span>integrantes cadastrados</span></div><div class=nv-hs><div><b>${musicos}</b><span>naipes com músicos</span></div><div><b>${ativos}</b><span>ativos</span></div><div><b>${semN}</b><span>sem naipe</span></div></div></div>`;
+ const bars=com.length?`<div class=hbx>${com.map((g,i)=>`<div class=hbr style="--d:${(i*.05).toFixed(2)}s"><span class=hbn><i class=nv-dot style="--c:${ncor(g.n)}"></i>${esc(g.n)}</span><div class=hbt><i style="--w:${(g.ms.length/max*100).toFixed(1)}%;background:linear-gradient(90deg,${ncor(g.n)},${ncor(g.n)}cc)"></i></div><b>${g.ms.length}</b></div>`).join('')}</div>`:'<p class=mu>Nenhum integrante cadastrado.</p>';
+ const cards=com.map((g,i)=>`<section class=nv-sec style="--d:${(i*.08).toFixed(2)}s;--c:${ncor(g.n)}"><header class=nv-h><div class=nv-tit><span class=nv-dot></span><b>${esc(g.n)}</b></div><span class=nv-n>${g.ms.length} ${g.ms.length==1?'integrante':'integrantes'}</span></header><div class=nv-l>${g.ms.map(m=>{const x=st(m),pc=x.pc==null?null:Math.round(x.pc);return `<button class=nv-m data-a=pf data-id=${m.id}>${av(m,42)}<div class=nv-mi><span>${esc(m.name)}${m.active===false?' <em class=nv-inat>inativo</em>':''}</span><div class=nv-fq><i style="--w:${pc??0}%"></i></div></div><small>${pc==null?'—':pc+'%'}</small></button>`}).join('')}</div></section>`).join('');
+ return `<h3 class=nv-title>Naipes</h3><p class=mu>Organização dos integrantes por naipe. Clique em um integrante para ver o perfil.</p>${hero}${bars}<div class=nv-g>${cards}</div>${nvRelatorio()}`}
 /* ══ RELATÓRIO DE PRESENÇA POR NAIPE ══ */
 const NVP={per:'todo'};
 const nvLabel=()=>({todo:'Todo o período',m3:'Últimos 3 meses',ano:'Ano atual'})[NVP.per];
@@ -2900,11 +2953,11 @@ const NCOR=['#22abe2','#3d5af1','#c7942b','#2e9e6b','#d9534f','#8e5bd6','#00a6a6
 function nvGraficos(rows){
  const tot=rows.reduce((x,r)=>x+r.ms.length,0)||1,cx=100,cy=100,Ro=90,Ri=62,P=(r,a)=>(cx+r*Math.cos(a)).toFixed(2)+' '+(cy+r*Math.sin(a)).toFixed(2);
  let o=0;
- const segs=rows.map((r,i)=>{const f=r.ms.length/tot,a0=-Math.PI/2+2*Math.PI*o;o+=f;const a1=a0+2*Math.PI*f,c=NCOR[i%NCOR.length];
+ const segs=rows.map((r,i)=>{const f=r.ms.length/tot,a0=-Math.PI/2+2*Math.PI*o;o+=f;const a1=a0+2*Math.PI*f,c=ncor(r.n);
    const d=f>=.9999?`M${cx-Ro} ${cy}a${Ro} ${Ro} 0 1 0 ${2*Ro} 0a${Ro} ${Ro} 0 1 0 ${-2*Ro} 0M${cx-Ri} ${cy}a${Ri} ${Ri} 0 1 0 ${2*Ri} 0a${Ri} ${Ri} 0 1 0 ${-2*Ri} 0`:`M${P(Ro,a0)}A${Ro} ${Ro} 0 ${f>.5?1:0} 1 ${P(Ro,a1)}L${P(Ri,a1)}A${Ri} ${Ri} 0 ${f>.5?1:0} 0 ${P(Ri,a0)}Z`;
    const lp=P((Ro+Ri)/2,(a0+a1)/2).split(' ');
    return `<path class=sg fill-rule=evenodd d="${d}" fill="${c}" style="--d:${(.15+i*.12).toFixed(2)}s"><title>${esc(r.n)}: ${r.ms.length} integrante(s)</title></path>`+(f>=.08?`<text class=sl x=${lp[0]} y=${lp[1]}>${Math.round(f*100)}%</text>`:'')}).join('');
- const leg=rows.map((r,i)=>`<div style="--d:${(.3+i*.06).toFixed(2)}s;--c:${NCOR[i%NCOR.length]}"><i></i><span>${esc(r.n)}</span><b>${r.ms.length}</b></div>`).join('');
+ const leg=rows.map((r,i)=>`<div style="--d:${(.3+i*.06).toFixed(2)}s;--c:${ncor(r.n)}"><i></i><span>${esc(r.n)}</span><b>${r.ms.length}</b></div>`).join('');
  const donut=`<div class="dnx dnt"><svg class=cxs viewBox="0 0 200 200" role=img aria-label="Integrantes por naipe">${segs}<text class=cen x=100 y=102>${tot}</text><text class=cens x=100 y=120>integrantes</text></svg><div class=dnl>${leg}</div></div>`;
  const Q=rows.filter(r=>r.pc!=null),k=Q.length;
  let radar='<p class=mu>O radar precisa de pelo menos 3 naipes com registros.</p>';
@@ -2912,7 +2965,7 @@ function nvGraficos(rows){
   radar=`<svg class="cxs cxr" viewBox="0 0 260 260" role=img aria-label="Frequência por naipe"><defs><radialGradient id=nvrg cx=50% cy=50% r=50%><stop offset="0" stop-color="#22abe2" stop-opacity=".6"/><stop offset="1" stop-color="#3d5af1" stop-opacity=".14"/></radialGradient></defs>${[.25,.5,.75,1].map(f=>`<polygon class=rr points="${poly(f)}" />`).join('')}${Q.map((_,i)=>{const p=xy(i,1);return `<line class=ra x1=${C} y1=${C} x2=${p[0].toFixed(1)} y2=${p[1].toFixed(1)} />`}).join('')}<polygon class=rp points="${vals}" style="fill:url(#nvrg)" />${Q.map((r,i)=>{const p=xy(i,r.pc/100);return `<circle class=rd2 cx=${p[0].toFixed(1)} cy=${p[1].toFixed(1)} r=4.5 style="--d:${(.9+i*.07).toFixed(2)}s"><title>${esc(r.n)}: ${Math.round(r.pc)}%</title></circle>`}).join('')}${Q.map((r,i)=>{const p=xy(i,1.2);return `<text class=rl x=${p[0].toFixed(1)} y=${(p[1]+4).toFixed(1)} text-anchor=middle>${esc(r.n.split(' ')[0])}</text>`}).join('')}</svg>`}
  const colsH=Q.length?`<div class=vbx>${Q.map((r,i)=>`<div class=vcol style="--d:${(i*.07).toFixed(2)}s" title="${esc(r.n)}: ${Math.round(r.pc)}%"><b>${Math.round(r.pc)}%</b><u><i style="--h:${r.pc.toFixed(1)}%"></i></u><span>${esc(r.n.split(' ')[0])}</span></div>`).join('')}</div>`:'<p class=mu>Sem registros.</p>';
  let pz='',oz=0;const Rp=90;
- pz=rows.map((r,i)=>{const f=r.ms.length/tot,a0=-Math.PI/2+2*Math.PI*oz;oz+=f;const a1=a0+2*Math.PI*f,c=NCOR[i%NCOR.length];
+ pz=rows.map((r,i)=>{const f=r.ms.length/tot,a0=-Math.PI/2+2*Math.PI*oz;oz+=f;const a1=a0+2*Math.PI*f,c=ncor(r.n);
    const d=f>=.9999?`M${cx-Rp} ${cy}a${Rp} ${Rp} 0 1 0 ${2*Rp} 0a${Rp} ${Rp} 0 1 0 ${-2*Rp} 0`:`M${cx} ${cy}L${P(Rp,a0)}A${Rp} ${Rp} 0 ${f>.5?1:0} 1 ${P(Rp,a1)}Z`;
    const lp=P(Rp*.6,(a0+a1)/2).split(' ');
    return `<path class=sg fill-rule=evenodd d="${d}" fill="${c}" style="--d:${(.15+i*.12).toFixed(2)}s"><title>${esc(r.n)}: ${r.ms.length} integrante(s)</title></path>`+(f>=.08?`<text class=sl x=${lp[0]} y=${lp[1]}>${Math.round(f*100)}%</text>`:'')}).join('');
