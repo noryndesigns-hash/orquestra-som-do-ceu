@@ -1388,6 +1388,22 @@ svg.mc:hover .mc-bochecha{opacity:.95}
 .nv-tr i{display:block;height:100%;width:var(--w);border-radius:inherit;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 65%,#fff));transform-origin:left;animation:cxGrowX .9s var(--d,0s) cubic-bezier(.2,.8,.2,1) both}
 .nv-br>b{font-size:15px;font-weight:800;color:var(--tx);text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:560px){.nv-bg{grid-template-columns:1fr}}
+</style><style>
+.fm-pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cv-b{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.cv-b:hover{background:var(--sb)}
+.fm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:12px 0}
+.fm-it{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;border:1px solid var(--bd);background:var(--sb);color:var(--tx);font:inherit;text-align:left;cursor:pointer;transition:transform .2s,border-color .2s}
+.fm-it:hover{transform:translateY(-2px)}
+.fm-it.on{border-color:#c0392b;box-shadow:0 0 0 2px rgba(192,57,43,.2)}
+.fm-ck{width:22px;height:22px;border-radius:7px;border:2px solid var(--bd);display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.fm-it.on .fm-ck{background:#c0392b;border-color:#c0392b}
+.fm-tx{display:flex;flex-direction:column;gap:2px}
+.fm-tx small{color:var(--mu)}
+.fm-bk,.fm-go{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--bd)}
+.fm-bk small,.fm-go small{display:block;margin-top:2px}
+.fm-row{display:flex;gap:8px;flex-wrap:wrap}
+#fmC{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;letter-spacing:.08em;text-transform:uppercase}
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
@@ -1570,9 +1586,9 @@ let v=0;for(const k of['members','rehearsals','att']){if(!d[k])continue;const q=
 ok=!cnt.f&&!v;await db.doc('restores/'+id).set({at:t0,uid:UID,from:R.o.id,mode:m,cnt,st:ok?'concluída e verificada':cnt.f?'parcial (houve falhas)':'concluída com divergências',ver:1});
 await au('restauracao','restore.apply','restores',id,`Restauração (${m}) do backup ${R.o.id}: ${cnt.n} novos, ${cnt.u} atualizados, ${cnt.k} mantidos, ${cnt.x} removidos, ${cnt.f} falhas`,{ok})});
 toast(ok?'Restauração concluída e verificada.':'Restauração NÃO concluída com sucesso'+(errs[0]?' ('+errs[0]+')':'')+'. Veja “Restaurações realizadas”; se preciso, restaure o backup de segurança.',!ok);RSF=null;RST=false;render();checkStorage(true)}
-const CCS=[['pn','Painel','grid'],['mc','Minha conta','user'],['pf','Preferências','sliders'],['us','Usuários e permissões','users',1],['sg','Segurança e privacidade','lock'],['at','Histórico de atividades','log',1],['bk','Backup e exportação','save',1],['rs','Restaurar dados','undo',1]],
+const CCS=[['pn','Painel','grid'],['mc','Minha conta','user'],['pf','Preferências','sliders'],['us','Usuários e permissões','users',1],['sg','Segurança e privacidade','lock'],['at','Histórico de atividades','log',1],['bk','Backup e exportação','save',1],['rs','Restaurar dados','undo',1],['fm','Formatar sistema','trash',1]],
 tb=(h,rows)=>`<div class=tw><table><tr>${h.map(x=>`<th>${x}`).join('')}</tr>${rows}</table></div>`,
-CCP={
+CCP={fm(){return FMV()},
 pn(){const ad=ROLE=='admin',lb=S.bk.filter(x=>x.st=='concluido')[0],lr=S.rs[0],lim=S.set.bkDays||7,late=!lb||(Date.now()-lb.at)/864e5>lim;return`<div class=g>${C('Seu perfil',RN[ROLE],'definido por um administrador')}${LAST?C('Acesso anterior',dtm(LAST)):''}${ad?C('Usuários registrados',S.us.length,'com acesso de escrita já usado')+C('Último backup concluído',lb?dtm(lb.at):'Nunca',lb?fmt(lb.size):'')+C('Backup automático','Não configurado','exige agendador de servidor')+C('Última restauração',lr?dtm(lr.at):'Nenhuma',lr?esc(lr.st):'')+C('Eventos de auditoria (30 dias)',AUD?AUD.filter(e=>e.ts>Date.now()-2592e6).length:'—',AUD?'':'abra o Histórico para carregar'):''}</div>${ad&&late?`<div class="card er" style="margin-top:16px">${ic('alertT')}${ic('star')} ${lb?'O último backup tem mais de '+lim+' dias.':'Nenhum backup foi criado ainda.'} <button class=btn2 data-a=ccs data-p=bk>Criar backup</button></div>`:''}`},
 mc(){return`<div class=card><div class=row>${ME.av?`<img class=av src="${esc(ME.av)}" style="width:64px;height:64px" alt="">`:''}<div><b>${esc(ME.name||'Usuário')}</b><br><small class=mu>${esc(ME.email||'e-mail não disponível para este app')}</small></div></div><p>Perfil: <span class=pill>${RN[ROLE]}</span> · Situação: <span class=pill>Ativa</span>${LAST?' · Acesso anterior: '+dtm(LAST):''}</p><p><small class=mu>Nome, foto, e-mail, senha e sessões pertencem à sua conta do claude.ai e são alterados lá; este app não guarda senhas. Seu perfil é definido por quem administra o compartilhamento do app e não pode ser alterado por aqui.</small></p></div>`},
 us(){const rows=[...S.us].sort((a,b)=>(b.seen||0)-(a.seen||0)).map(u=>`<tr><td data-u="${esc(u.id)}">…<td>${RN[u.role]||'—'}<td>${u.seen?dtm(u.seen):'—'}</tr>`).join('')||'<tr><td colspan=3>Ninguém registrado ainda.</tr>',ok=r=>r?ic('check'):'—';return`<div class=card><h3>Pessoas com acesso de escrita já utilizado</h3>${tb(['Usuário','Perfil (último acesso)','Último acesso'],rows)}<p><small class=mu>Pessoas só de consulta não aparecem (não gravam dados). Para convidar, alterar ou retirar acesso use o botão Compartilhar do app: Editor/Owner = Administrador · Contributor = Responsável pela chamada · Viewer/Commenter = Consulta. Suspender uma conta = retirar a pessoa do compartilhamento. Não há convite por e-mail nem redefinição de senha dentro do app.</small></p></div><div class=card><h3>O que cada perfil pode fazer</h3>${tb(['Ação','Admin','Resp. chamada','Consulta','Aplicação'],[['Ver painel, relatórios, calendário e histórico de chamadas',1,1,1,'leitura'],['Fazer e finalizar chamada, justificar faltas',1,1,0,'banco de dados'],['Corrigir chamada finalizada',1,0,0,'interface + auditoria'],['Cadastrar, editar e arquivar integrantes',1,0,0,'banco de dados'],['Criar e cancelar ensaios',1,0,0,'banco de dados'],['Configurações, backups e restauração',1,0,0,'banco de dados'],['Histórico de auditoria',1,0,0,'banco de dados'],['Exportar CSV e dados',1,0,0,'interface']].map(r=>`<tr><td>${r[0]}<td>${ok(r[1])}<td>${ok(r[2])}<td>${ok(r[3])}<td><small>${r[4]}</small></tr>`).join(''))}<p><small class=mu>“Banco de dados” = a plataforma recusa a gravação de quem não tem o nível. “Interface” = a opção só é oferecida ao perfil, mas a plataforma não permite regra mais fina (quem lê os dados consegue exportá-los).</small></p></div>`},
@@ -1947,7 +1963,7 @@ const MOB=()=>typeof matchMedia=='function'&&matchMedia('(max-width:760px)').mat
 navH=()=>{const L=TB.filter(t=>(t[0]!='cfg'||ROLE=='admin')&&(t[0]!='ia'||ROLE=='admin'||ROLE=='op')&&(t[0]!='pt'||ROLE=='admin')),b=([k,l,i],on)=>`<button class="${on?'on':''}" data-a=go data-t=${k} aria-label="${l}"><span>${ic(i)}</span><em>${l}</em></button>`;if(!MOB())return L.map(t=>b(t,t[0]==tab)).join('');const mo=L.filter(t=>!PRI.includes(t[0]));return L.filter(t=>PRI.includes(t[0])).map(t=>b(t,t[0]==tab)).join('')+`<button class="${mo.some(t=>t[0]==tab)?'on':''}" data-a=more aria-label="Mais opções" aria-haspopup=dialog><span>${ic('grid')}</span><em>Mais</em></button>`},
 cS=d=>{const c=cn(d);return`${ic('checkC')} ${c.P}  ${ic('xC')} ${c.F}  <i class="sqd" style="background:var(--yl)"></i> ${c.J}`},
 isStd=()=>typeof matchMedia=='function'&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone),
-moreH=()=>`<h3>Mais opções</h3><div class=ml2>${[['pt','','note','Partituras',1],['alb','','camera','Álbuns',0],['ia','','sparkles','Assistente IA',0,1],['rp','','chart','Relatórios'],['cc','pn','shield','Centro de Contas'],['cc','pf','sliders','Preferências'],['cfg','','sliders','Ajustes do grupo',1],['cc','sg','lock','Segurança e privacidade']].filter(x=>(!x[4]||ROLE=='admin')&&(!x[5]||ROLE=='admin'||ROLE=='op')).map(x=>`<button data-a=mi data-t=${x[0]} data-p=${x[1]}>${ic(x[2])}${x[3]}</button>`).join('')}${PWA&&!isStd()?`<button data-a=inst>${ic('grid')}Instalar no celular</button>`:''}<button data-a=hp>${ic('help')}Ajuda e suporte</button></div>`;
+moreH=()=>`<h3>Mais opções</h3><div class=ml2>${[['pt','','note','Partituras',1],['alb','','camera','Álbuns',0],['ia','','sparkles','Assistente IA',0,1],['rp','','chart','Relatórios'],['nv','','grupo','Naipes'],['cc','pn','shield','Centro de Contas'],['cc','pf','sliders','Preferências'],['cfg','','sliders','Ajustes do grupo',1],['cc','sg','lock','Segurança e privacidade']].filter(x=>(!x[4]||ROLE=='admin')&&(!x[5]||ROLE=='admin'||ROLE=='op')).map(x=>`<button data-a=mi data-t=${x[0]} data-p=${x[1]}>${ic(x[2])}${x[3]}</button>`).join('')}${PWA&&!isStd()?`<button data-a=inst>${ic('grid')}Instalar no celular</button>`:''}<button data-a=hp>${ic('help')}Ajuda e suporte</button></div>`;
 Object.assign(AC,{more:()=>openD(moreH()),inst:()=>{closeD();if(IP){IP.prompt();IP.userChoice.then(()=>{IP=null})}else openD('<h3>Instalar no celular</h3><p><b>iPhone/iPad (Safari):</b> toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p><p><b>Android (Chrome):</b> abra o menu ⋮ e toque em “Instalar app” ou “Adicionar à tela inicial”.</p><div class=row><button class=btn data-a=cd>Entendi</button></div>')}});
 if(typeof addEventListener=='function'){addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e})}
 try{matchMedia('(max-width:760px)').addEventListener('change',()=>{if(db)render()})}catch(e){}
@@ -3246,4 +3262,50 @@ Object.assign(AC,{
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+txt],{type:'text/csv;charset=utf-8'}));a.download='relatorio_naipes_'+NVP.per+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);}
 });
 </script>
+
+<script>
+/* ===== Formatar sistema (somente administrador) ===== */
+const FMS={a:'Chamadas e frequência',r:'Ensaios',m:'Integrantes (com todo o histórico)',u:'Histórico de auditoria'};
+const FMP={a:['a'],ra:['a','r'],ma:['m','a','r'],lim:['m','a','r','u']};
+const FMPN={a:'Só chamadas',ra:'Ensaios e chamadas',ma:'Integrantes e presença',lim:'Sistema limpo'};
+let FM={sc:{},bk:false};
+const FMN=()=>Object.keys(FM.sc).filter(k=>FM.sc[k]);
+function FMC(){const L=ML();return{a:S.att?Object.keys(S.att).length:0,r:S.reh?Object.keys(S.reh).length:0,m:L.length,u:(typeof AUD!=='undefined'&&Array.isArray(AUD))?AUD.length:null}}
+function FMV(){if(ROLE!='admin')return '<div class=card><p class=mu>Apenas administradores podem formatar o sistema.</p></div>';
+ const c=FMC(),sel=FMN(),tot=sel.length;
+ const linhas=Object.keys(FMS).map(k=>{const on=!!FM.sc[k];const n=c[k];return `<button class="fm-it${on?' on':''}" data-a=fmT data-v=${k}><span class=fm-ck>${on?'✓':''}</span><span class=fm-tx><b>${FMS[k]}</b><small>${n==null?'quantidade indisponível':n+(k=='a'?' dia(s) de chamada':k=='r'?' ensaio(s)':k=='m'?' integrante(s)':' evento(s)')}</small></span></button>`}).join('');
+ const preset=Object.keys(FMP).map(k=>`<button class=cv-b data-a=fmP data-v=${k}>${FMPN[k]}</button>`).join('');
+ const mantidos='Contas de usuário, configurações, partituras, álbuns, fotos e mensagens da IA são preservados.';
+ return `<div class=card><h3>Formatar sistema</h3><p><small class=mu>Apaga dados para deixar o sistema limpo. Escolha o que apagar. Só são apagados dados cobertos pelo backup. ${mantidos}</small></p>
+ <div class=fm-pre>${preset}</div>
+ <div class=fm-list>${linhas}</div>
+ <div class=fm-bk><div><b>1. Backup obrigatório</b><small class=mu>${tot?'Cria e baixa um backup restaurável dos dados selecionados.':'Selecione ao menos um conjunto de dados.'}</small></div><button class=btn2 data-a=fmB ${tot?'':'disabled'}>${FM.bk?'Backup feito ✓':'Criar backup'}</button></div>
+ <div class=fm-go><div><b>2. Confirmação</b><small class=mu>${FM.bk?'Digite FORMATAR para liberar.':'Crie o backup antes de confirmar.'}</small></div><div class=fm-row><input id=fmC placeholder="FORMATAR" autocomplete=off ${FM.bk?'':'disabled'}><button class=btn data-a=fmGo ${FM.bk&&tot?'':'disabled'} style="background:#c0392b">Formatar</button></div></div>
+ <p><small class=mu>Esta ação não pode ser desfeita. Sem o backup, os dados apagados não podem ser recuperados.</small></p></div>`}
+Object.assign(AC,{
+ fmT:({v})=>{FM.sc[v]=!FM.sc[v];FM.bk=false;render()},
+ fmP:({v})=>{FM.sc={};FMP[v].forEach(k=>FM.sc[k]=1);FM.bk=false;render()},
+ fmB:()=>{const sc={};FMN().forEach(k=>sc[k]=1);
+   if(!Object.keys(sc).length)return toast('Selecione ao menos um conjunto de dados.',1);
+   const mapa={a:'a',r:'r',m:'m',u:'u'},bkSc={};Object.keys(sc).forEach(k=>bkSc[mapa[k]]=1);
+   W(async()=>{const r=await mkBackup(bkSc);FM.bk=!!r.ok;toast(r.ok?'Backup concluído e verificado. Agora confirme a formatação.':'Backup NÃO concluído: '+r.err,!r.ok);render();return r.ok});},
+ fmGo:()=>{const sel=FMN(),c=FMC(),v=(document.getElementById('fmC')||{}).value||'';
+   if(!sel.length)return toast('Selecione o que será apagado.',1);
+   if(!FM.bk)return toast('Crie o backup antes de formatar.',1);
+   if(v.trim()!=='FORMATAR')return toast('Digite FORMATAR para confirmar.',1);
+   const resumo=sel.map(k=>`${FMS[k]}${c[k]!=null?' ('+c[k]+')':''}`).join('<br>');
+   ask(`Formatar o sistema apagando:<br>${resumo}<br><small>Esta ação é definitiva. Confirma?</small>`,()=>W(async()=>{
+     const cnt={},err=[];const run=async(k,fn)=>{cnt[k]={ok:0,falha:0};try{await fn(k)}catch(e){err.push(k+': '+(e.message||e.code||'erro'))}};
+     if(FM.sc.a)await run('a',async k=>{for(const d of Object.keys(S.att||{})){try{await db.doc('att/'+d).delete();cnt[k].ok++}catch(e){cnt[k].falha++}}});
+     if(FM.sc.r)await run('r',async k=>{for(const d of Object.keys(S.reh||{})){try{await db.doc('rehearsals/'+d).delete();cnt[k].ok++}catch(e){cnt[k].falha++}}});
+     if(FM.sc.m)await run('m',async k=>{for(const m of ML()){const r=await sb.rpc('member_excluir',{p_id:m.id});if(r.error)cnt[k].falha++;else cnt[k].ok++}});
+     if(FM.sc.u)await run('u',async k=>{const us=await db.collection('audit').get();for(const u of us.docs){const ev=await db.collection('audit/'+u.id+'/ev').get();for(const e of ev.docs){try{await db.doc('audit/'+u.id+'/ev/'+e.id).delete();cnt[k].ok++}catch(x){cnt[k].falha++}}}});
+     const txt=Object.keys(cnt).map(k=>`${FMS[k]}: ${cnt[k].ok} apagado(s)${cnt[k].falha?', '+cnt[k].falha+' falha(s)':''}`).join('; ');
+     await au('sistema','system.format','sistema','',`Formatou o sistema: ${txt}`,{ok:!Object.values(cnt).some(x=>x.falha)});
+     FM={sc:{},bk:false};
+     toast(err.length||Object.values(cnt).some(x=>x.falha)?'Formatação concluída com falhas: '+(err.concat(Object.keys(cnt).filter(k=>cnt[k].falha).map(k=>FMS[k]+' ('+cnt[k].falha+')'))).join('; '):'Sistema formatado. '+txt,!!(err.length));
+     render();return true}))}
+});
+</script>
+
 </body></html>
