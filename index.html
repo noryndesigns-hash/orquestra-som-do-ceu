@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#b9dcf5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#060d36" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Som do Céu"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Orquestra Som do Céu — Gestão de Presença</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><style>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#b9dcf5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#060d36" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Som do Céu"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Orquestra Som do Céu — Gestão de Presença</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap"><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><style>
 :root{--bg:#f2f6fd;--card:#fff;--tx:#0b1956;--mu:#55618a;--nv:#0b1956;--bl:#1733ba;--sb:#e4ecfb;--bd:#d9e2f5;--gd:#c9a227;--gn:#1f9d6b;--rd:#d64545;--yl:#e8b923;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root[data-theme=dark]{--bg:#0d1424;--card:#16213a;--tx:#eef2fb;--mu:#9fb0d0;--nv:#08104a;--bl:#8aa4f5;--sb:#1f2f52;--bd:#2b3b60;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0d1424;--card:#16213a;--tx:#eef2fb;--mu:#9fb0d0;--nv:#08104a;--bl:#8aa4f5;--sb:#1f2f52;--bd:#2b3b60;color-scheme:dark}
@@ -1721,7 +1721,70 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px color-
 .fm-bk small,.fm-go small{display:block;margin-top:2px}
 .fm-row{display:flex;gap:8px;flex-wrap:wrap}
 #fmC{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;letter-spacing:.08em;text-transform:uppercase}
-</style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
+</style>
+<style id="visual-refinement-2026">
+:root{--font-ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--font-display:"Plus Jakarta Sans","Manrope",sans-serif}
+html,body,button,input,select,textarea{font-family:var(--font-ui)}
+body{font-size:15px;line-height:1.58;letter-spacing:-.012em;font-optical-sizing:auto;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,h5,.tl .gr,.hero h3,.bd-banner-txt h2{font-family:var(--font-display);letter-spacing:-.035em;font-weight:750}
+h2{font-size:clamp(24px,2.3vw,30px);line-height:1.2}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.025em}
+p{line-height:1.65}
+small,.mu,label,.k small{letter-spacing:0}
+button,input,select,textarea{font-size:14px;font-weight:600}
+input,select,textarea{font-weight:500}
+table{font-variant-numeric:tabular-nums}
+.k b,.hero .big span,.bdk b{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.ico,.nv-i{width:22px;height:22px;flex:0 0 22px;stroke-width:2.1}
+.nv-i .nf{opacity:.18;transition:opacity .22s,fill .22s}
+#nv button{position:relative;min-height:48px;border-radius:16px;padding:10px 13px;gap:12px;font-weight:700;letter-spacing:-.01em}
+#nv button span{width:28px;height:28px;display:grid;place-items:center;flex:none}
+#nv button .nv-i{width:23px;height:23px;color:currentColor;transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .25s}
+#nv button:hover .nv-i{transform:scale(1.08)}
+#nv button.on{background:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 5px 16px rgba(0,0,0,.12)}
+#nv button.on .nv-i{transform:scale(1.06);filter:drop-shadow(0 2px 5px rgba(255,255,255,.18))}
+#nv button.on .nv-i .nf{opacity:.32}
+nav button:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:2px}
+@media(max-width:760px){
+ nav button{gap:4px!important}
+ #nv button span{width:28px;height:28px}
+ #nv button .nv-i{width:24px;height:24px}
+ #nv button.on{background:rgba(255,255,255,.15)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important}
+}
+#tp{border-radius:22px}
+.card{border-radius:22px;box-shadow:0 8px 28px rgba(11,25,86,.075),inset 0 1px 0 rgba(255,255,255,.45)}
+.card h3{font-weight:750}
+.btn,.btn2{font-family:var(--font-ui);font-weight:750;letter-spacing:-.01em}
+.btn{box-shadow:0 7px 18px rgba(23,51,186,.23),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn2{border-color:var(--ln)}
+:where(button,a,input,select,textarea):focus-visible{outline:3px solid color-mix(in srgb,var(--sk) 75%,white);outline-offset:3px}
+::selection{background:color-mix(in srgb,var(--sk) 30%,transparent)}
+@keyframes sk-sweep-refined{0%{background-position:140% 0}100%{background-position:-60% 0}}
+.sk-root{display:block;min-height:45vh;contain:layout paint}
+.sk-root .sk{background-color:color-mix(in srgb,var(--sb) 88%,var(--card));background-image:linear-gradient(100deg,transparent 18%,rgba(255,255,255,.58) 44%,rgba(255,255,255,.18) 52%,transparent 78%);background-size:230% 100%;background-repeat:no-repeat;animation:sk-sweep-refined 1.75s cubic-bezier(.4,0,.2,1) infinite;border-radius:9px}
+:root[data-theme=dark] .sk-root .sk{background-color:color-mix(in srgb,var(--sb) 82%,var(--card));background-image:linear-gradient(100deg,transparent 18%,rgba(170,195,255,.12) 44%,rgba(170,195,255,.045) 52%,transparent 78%)}
+.sk-root .sk-hero,.sk-root .sk-banner,.sk-root .sk-card,.sk-root .sk-kpi,.sk-root .sk-mcard{border:1px solid var(--bd);border-radius:22px;box-shadow:0 7px 24px rgba(11,25,86,.055),inset 0 1px 0 rgba(255,255,255,.38)}
+.sk-root .sk-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--bl) 90%,#173b82),color-mix(in srgb,var(--sk) 72%,var(--bl)));border-color:rgba(255,255,255,.2)}
+.sk-root .sk-kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}
+.sk-root .sk-two{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.sk-root .sk-row{gap:14px}
+.sk-root .sk-av{width:46px;height:46px}
+.sk-root .sk-hd{display:flex;flex-direction:column;gap:9px}
+.sk-root .sk-card{padding:20px}
+@media(max-width:560px){
+ .sk-root .sk-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .sk-root .sk-kpi{min-width:0;padding:13px;border-radius:17px}
+ .sk-root .sk-two{grid-template-columns:minmax(0,1fr);gap:10px}
+ .sk-root .sk-card,.sk-root .sk-mcard{padding:15px;border-radius:18px}
+ .sk-root .sk-mgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sk-root .sk{animation:none;background-image:none;opacity:.72}
+ #nv button .nv-i{transition:none}
+}
+</style>
+
+</head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">
@@ -3353,7 +3416,7 @@ const NAVD={
  note:'<ellipse class=nf cx="6.5" cy="17.5" rx="2.6" ry="2.4"/><ellipse class=nf cx="16.5" cy="15.2" rx="2.6" ry="2.4"/><path d="M9 17.5V6l10-2.2v11.4"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.2" r="2.5"/>',
  sliders:'<circle class=nf cx="15" cy="6" r="2.4"/><circle class=nf cx="9" cy="12" r="2.4"/><circle class=nf cx="17" cy="18" r="2.4"/><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'
 };
-function icNav(i){const d=NAVD[i];return d?`<svg viewBox="0 0 24 24" width=20 height=20 class="ico nv-i" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round aria-hidden=true>${d}</svg>`:ic(i)}
+function icNav(i){const d=NAVD[i];return d?`<svg viewBox="0 0 24 24" width=20 height=20 class="ico nv-i" fill=none stroke=currentColor stroke-width=2.15 stroke-linecap=round stroke-linejoin=round aria-hidden=true>${d}</svg>`:ic(i)}
 
 function render(){const r=document.documentElement,u=PREF.theme!='auto'?PREF.theme:(S.set.theme=='light'||S.set.theme=='dark'?S.set.theme:'');r.dataset.theme=u;document.title=S.set.appName;document.body.classList.toggle('gt',!db);applyPrefs();
 document.querySelector('.lg')&&document.querySelector('.lg').classList.toggle('sk-pulse',!S.ok);if(!db){$('#v').innerHTML=gate();return}
