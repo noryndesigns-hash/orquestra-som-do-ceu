@@ -43,7 +43,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:var(--sk)}.bg i:nth-child(2){width:38vmax;height:38vmax;right:-10vmax;top:20vh;background:#1f52a1;animation-duration:30s}.bg i:nth-child(3){width:30vmax;height:30vmax;left:32vw;bottom:-14vmax;background:#e3b650;opacity:calc(var(--bo)*.6);animation-duration:36s}
 @keyframes fl{to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
 .col{flex:1;min-width:0;max-width:1180px;margin:0 auto;width:100%}
-nav{margin:14px 0 14px 14px;top:14px;height:calc(100vh - 28px);border-radius:28px;background:linear-gradient(165deg,rgba(11,25,86,.82),rgba(31,82,161,.66));backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);border:1px solid rgba(255,255,255,.28);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.4)}
+nav{margin:14px 0 14px 14px;top:14px;height:calc(100vh - 28px);overflow-y:auto;scrollbar-width:none;border-radius:28px;background:linear-gradient(165deg,rgba(11,25,86,.82),rgba(31,82,161,.66));backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);border:1px solid rgba(255,255,255,.28);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.4)}
 nav button{border-radius:16px;transition:background .25s,transform .3s var(--spring),box-shadow .25s}nav button span{display:grid;place-items:center}nav em{font-style:normal}nav button:hover{transform:translateX(3px)}
 nav button.on{background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.2)}
 #tp{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 22px 0;padding:8px 10px 8px 20px;border-radius:24px;background:var(--gl);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border:1px solid var(--ln);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.6)}
@@ -3422,7 +3422,7 @@ function nvGraficos(rows){
    return `<path class=sg fill-rule=evenodd d="${d}" fill="${c}" style="--d:${(.15+i*.12).toFixed(2)}s"><title>${esc(r.n)}: ${r.ms.length} integrante(s)</title></path>`+(f>=.08?`<text class=sl x=${lp[0]} y=${lp[1]}>${Math.round(f*100)}%</text>`:'')}).join('');
  const pie=`<div class="dnx pie"><svg class=cxs viewBox="0 0 200 200" role=img aria-label="Integrantes por naipe em pizza">${pz}</svg><div class=dnl>${leg}</div></div>`;
  return `<div class=nv-graf><div class=nv-gc><h4>Distribuição de integrantes</h4>${donut}</div><div class=nv-gc><h4>Distribuição (pizza)</h4>${pie}</div><div class=nv-gc><h4>Frequência por naipe (radar)</h4>${radar}</div><div class=nv-gc><h4>Frequência por naipe (colunas)</h4>${colsH}</div></div>`}
-var VW={home,mem,nv:nvView,fr,bd:bdv,rp,cfg,cc,ia:iaV,pt:ptV,cm:()=>window.cmV?window.cmV():'<div class=card>Carregando…</div>',alb:albV};
+var VW={home,mem,nv:nvView,fr,bd:bdv,rp,cfg,cc,ia:iaV,pt:ptV,cm:()=>window.cmV?window.cmV():(window.cmFalhou?'<div class=card><h3>Central Musical indisponível</h3><p class=mu>Não foi possível carregar o editor. Recarregue a página (Ctrl+Shift+R). Se continuar, avise o suporte.</p></div>':'<div class=card>Carregando…</div>'),alb:albV};
 /* ══ ÍCONES DO MENU: duotom arredondado (contorno + preenchimento suave) ══ */
 const NAVD={
  home:'<path class=nf d="M3.5 10.5L12 4l8.5 6.5V19a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19z"/><path d="M3.5 10.5L12 4l8.5 6.5V19a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19z"/><path d="M9.5 20.5v-4.5a1.5 1.5 0 013 0v4.5"/>',
@@ -3743,5 +3743,226 @@ Object.assign(AC,{
 });
 </script>
 
-<script src="central-musical.js"></script>
+<script>
+/* Central Musical (alphaTab) */
+/* ===== Central Musical — prova de conceito (alphaTab) =====
+   alphaTab 1.9.0 · MPL-2.0 (© Daniel Kuschny / CoderLine) · alphatab.net
+   Escopo: criar/editar notas em alphaTex, renderizar, tocar,
+   rascunho local (IndexedDB), PDF pela impressão do navegador,
+   sincronização manual com Supabase (tabelas composicoes e composicao_versoes). */
+(function(){
+  const AT_VER='1.9.0';
+  const AT_BASE='https://cdn.jsdelivr.net/npm/@coderline/alphatab@'+AT_VER+'/dist/';
+  const DB_NAME='central-musical', STORE='rascunhos', KEY='rascunho-atual';
+  const DUR={'1':'semibreve','2':'mínima','4':'semínima','8':'colcheia','16':'semicolcheia'};
+  const NOTAS=['c','d','e','f','g','a','b'];
+  const PADRAO='\\title "Nova composição"\n\\tempo 100\n.\nc4 d4 e4 f4 |\ng4 a4 b4 c5 |';
+
+  const CM={text:PADRAO,id:null,api:null,at:null,status:'',renderOk:false,syncedText:null,versao:0};
+
+  /* ---------- alphaTab (carregado ao abrir a aba) ---------- */
+  async function atCarregar(){ if(!CM.at) CM.at=await import(AT_BASE+'alphaTab.mjs'); return CM.at; }
+
+  /* ---------- rascunho local (IndexedDB) ---------- */
+  function dbAbrir(){return new Promise((ok,no)=>{const r=indexedDB.open(DB_NAME,1);
+    r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+  async function rascunhoSalvar(d){const db=await dbAbrir();return new Promise((ok,no)=>{
+    const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(d,KEY);
+    t.oncomplete=()=>{db.close();ok(true)};t.onerror=()=>{db.close();no(t.error)}})}
+  async function rascunhoCarregar(){const db=await dbAbrir();return new Promise((ok,no)=>{
+    const q=db.transaction(STORE,'readonly').objectStore(STORE).get(KEY);
+    q.onsuccess=()=>{db.close();ok(q.result||null)};q.onerror=()=>{db.close();no(q.error)}})}
+
+  /* ---------- modelo: compassos ---------- */
+  const cabecalho=()=>CM.text.split('\n').filter(l=>l.startsWith('\\')).join('\n');
+  function compassos(){return CM.text.split('\n').filter(l=>!l.startsWith('\\')&&l.trim()!=='.')
+    .join(' ').split('|').map(s=>s.trim()).filter(s=>s.length)}
+  function montar(l){return cabecalho()+'\n.\n'+l.map(c=>c+' |').join('\n')}
+  function inserirNota(n,d){const l=compassos();if(!l.length)l.push('');
+    l[l.length-1]=(l[l.length-1]+' '+n+d).trim();CM.text=montar(l)}
+  function apagarUltimaNota(){const l=compassos();const t=(l[l.length-1]||'').split(/\s+/).filter(Boolean);
+    if(!t.length)return false;t.pop();l[l.length-1]=t.join(' ');CM.text=montar(l);return true}
+  function novoCompasso(){const l=compassos();l.push('');CM.text=montar(l)}
+  const tituloDaPartitura=()=>{const m=CM.text.match(/\\title\s+"([^"]*)"/);return m?m[1].trim():''};
+  const sincronizado=()=>CM.syncedText===CM.text;
+
+  /* ---------- tela ---------- */
+  const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function cmV(){
+    const opcN=NOTAS.map(n=>`<option value=${n}>${n.toUpperCase()}</option>`).join('');
+    const opcD=Object.keys(DUR).map(d=>`<option value=${d}${d==='4'?' selected':''}>${DUR[d]}</option>`).join('');
+    setTimeout(cmMontar,0);
+    const aviso=CM.id?(sincronizado()?'<span class=mu>Sincronizado (versão '+CM.versao+').</span>':'<span style="color:var(--rd)">Alterações não sincronizadas.</span>'):'<span style="color:var(--rd)">Ainda não sincronizada.</span>';
+    return `<div class=card>
+      <h2>Central Musical <small class=mu>· prova de conceito</small></h2>
+      <p><small>${aviso}</small></p>
+      <div class=row>
+        <button class=btn2 data-a=cmNovo>Novo compasso</button>
+        <select id=cmnota aria-label="Nota">${opcN}</select>
+        <select id=cmdur aria-label="Duração">${opcD}</select>
+        <button class=btn data-a=cmInserir>Inserir nota</button>
+        <button class=btn2 data-a=cmApagar>Apagar última nota</button>
+      </div>
+      <div class=row style="margin-top:10px">
+        <button class=btn data-a=cmRender>Renderizar</button>
+        <button class=btn2 data-a=cmTocar>Tocar</button>
+        <button class=btn2 data-a=cmParar>Parar</button>
+        <button class=btn2 data-a=cmSalvar>Salvar rascunho</button>
+        <button class=btn2 data-a=cmPDF>Gerar PDF</button>
+        <button class=btn2 data-a=cmExportar>Exportar texto (.txt)</button>
+        <button class=btn data-a=cmSync>Sincronizar com o sistema</button>
+        <button class=btn2 data-a=cmListar>Abrir composição</button>
+      </div>
+      <label style="margin-top:12px">alphaTex (modelo da partitura)
+        <textarea id=cmtex rows=6 spellcheck=false>${esc2(CM.text)}</textarea></label>
+      <p><small id=cmst class=mu>${esc2(CM.status)}</small></p>
+      <div id=cmscore style="background:#fff;border-radius:14px;padding:8px;min-height:160px;overflow-x:auto"></div>
+      <p><small class=mu>Partitura gerada com alphaTab (MPL-2.0, <a href="https://www.alphatab.net" target="_blank" rel="noopener">alphatab.net</a>).</small></p>
+    </div>`;
+  }
+  window.cmV=cmV;
+  function cmStatus(t,err){CM.status=t;const e=document.getElementById('cmst');if(e){e.textContent=t;e.style.color=err?'var(--rd)':''}}
+  function lerTextarea(){const t=document.getElementById('cmtex');if(t)CM.text=t.value}
+
+  async function cmMontar(){
+    const el=document.getElementById('cmscore');if(!el)return;
+    if(!CM.api){
+      try{const at=await atCarregar();
+        CM.api=new at.AlphaTabApi(el,{core:{fontDirectory:AT_BASE+'font/',useWorkers:false,tex:true},
+          display:{layoutMode:'page'},player:{enablePlayer:true,soundFont:AT_BASE+'soundfont/sonivox.sf2'}});
+        CM.api.error.on(e=>{CM.renderOk=false;cmStatus('Erro na partitura: '+(e.message||e),true)});
+        CM.api.renderFinished.on(()=>{CM.renderOk=true});
+      }catch(e){cmStatus('Não foi possível carregar o alphaTab (verifique a conexão).',true);return}
+    }
+    cmRenderizar();
+  }
+  function cmRenderizar(){if(!CM.api)return;CM.renderOk=false;
+    try{CM.api.tex(CM.text);cmStatus('Partitura renderizada.')}catch(e){cmStatus('Erro no alphaTex: '+(e.message||e),true)}}
+
+  /* ---------- PDF pela impressão do navegador ---------- */
+  function cmPDF(){
+    lerTextarea();cmRenderizar();
+    setTimeout(()=>{
+      const svg=document.getElementById('cmscore')?.innerHTML||'';
+      if(!svg.includes('<svg'))return toast('Nada para imprimir. Renderize a partitura antes.',1);
+      const titulo=tituloDaPartitura()||'Partitura';
+      const doc=`<!doctype html><html><head><meta charset=utf-8><title>${esc2(titulo)}</title>
+        <style>@page{size:A4;margin:12mm}body{margin:0;font-family:sans-serif}
+        h1{font-size:16px;margin:0 0 8px}svg{width:100%;height:auto}</style></head>
+        <body><h1>${esc2(titulo)}</h1>${svg}</body></html>`;
+      const f=document.createElement('iframe');
+      f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+      f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Não foi possível abrir a impressão.',1)}
+        setTimeout(()=>f.remove(),60000)};
+      document.body.appendChild(f);f.srcdoc=doc;
+    },150);
+  }
+
+  function erroAmigavel(e){
+    const m=String((e&&e.message)||e||'');
+    if(!navigator.onLine||/fetch|network|failed|timeout|Load failed/i.test(m))
+      return 'Sem conexão com o sistema. Sua partitura continua salva no navegador; tente sincronizar de novo quando a internet voltar.';
+    return 'Não foi possível sincronizar: '+(m||'erro desconhecido')+'. Sua partitura continua salva no navegador.';
+  }
+  /* ---------- sincronização com Supabase ---------- */
+  async function cmSync(){
+    lerTextarea();
+    const titulo=tituloDaPartitura();
+    if(!titulo)return toast('Informe o título com \\title "..." no alphaTex.',1);
+    cmRenderizar();
+    await new Promise(r=>setTimeout(r,400));
+    if(!CM.renderOk)return toast('A partitura não renderizou. Corrija o alphaTex antes de sincronizar.',1);
+    const versaoNova=(CM.versao||0)+1;
+    const msg=`Sincronizar "${titulo}" como versão ${versaoNova}?<br><small>O texto atual será guardado no histórico. Versões anteriores não são apagadas.</small>`;
+    ask(msg,()=>W(async()=>{
+      await rascunhoSalvar({texto:CM.text,id:CM.id,versao:CM.versao,syncedText:CM.syncedText});
+      try{
+      const {data:{user}}=await sb.auth.getUser();
+      if(!CM.id){CM.id=crypto.randomUUID();
+        const ins=await sb.from('composicoes').insert({id:CM.id,titulo,criado_por:user.id,versao:0});
+        if(ins.error)throw ins.error;}
+      const v=await sb.from('composicao_versoes').insert({composicao_id:CM.id,versao:versaoNova,titulo,alphatex:CM.text,criado_por:user.id});
+      if(v.error)throw v.error;
+      const up=await sb.from('composicoes').update({titulo,versao:versaoNova,atualizado_em:new Date().toISOString()}).eq('id',CM.id);
+      if(up.error)throw up.error;
+      CM.versao=versaoNova;CM.syncedText=CM.text;
+      await rascunhoSalvar({texto:CM.text,id:CM.id,versao:CM.versao,syncedText:CM.syncedText});
+      }catch(e){throw new Error(erroAmigavel(e))}
+      render();return true;
+    },`Versão ${versaoNova} sincronizada.`));
+  }
+
+  /* ---------- reabrir composição sincronizada ---------- */
+  async function cmListar(){
+    if(CM.id&&!sincronizado())
+      return ask('Há alterações não sincronizadas. Abrir outra composição descarta essas alterações. Continuar?',()=>cmMostrarLista());
+    cmMostrarLista();
+  }
+  async function cmMostrarLista(){
+    const {data,error}=await sb.from('composicoes').select('id,titulo,versao,atualizado_em').order('atualizado_em',{ascending:false,nullsFirst:false});
+    if(error)return toast('Não foi possível listar as composições: '+(error.message||'erro'),1);
+    if(!data||!data.length)return openD('<h3>Abrir composição</h3><p class=mu>Nenhuma composição sincronizada ainda.</p><div class=row><button class=btn2 data-a=cd>Fechar</button></div>');
+    const itens=data.map(c=>`<button class=btn2 data-a=cmAbrir data-id="${c.id}" style="width:100%;justify-content:space-between;margin-bottom:6px"><span>${esc2(c.titulo)}</span><small class=mu>versão ${c.versao}</small></button>`).join('');
+    openD(`<h3>Abrir composição</h3><p><small class=mu>Carrega a última versão sincronizada.</small></p>${itens}<div class=row><button class=btn2 data-a=cd>Cancelar</button></div>`);
+  }
+  async function cmAbrir({id}){
+    const {data:c,error:e1}=await sb.from('composicoes').select('id,titulo,versao').eq('id',id).maybeSingle();
+    if(e1||!c)return toast('Composição não encontrada.',1);
+    const {data:vs,error:e2}=await sb.from('composicao_versoes').select('versao,titulo,criado_em').eq('composicao_id',id).order('versao',{ascending:false});
+    if(e2||!vs||!vs.length)return toast('Não foi possível carregar as versões.',1);
+    const linhas=vs.map(v=>`<button class=btn2 data-a=cmAbrirV data-id="${c.id}" data-v="${v.versao}" style="width:100%;justify-content:space-between;margin-bottom:6px"><span>Versão ${v.versao}${v.versao==c.versao?' (atual)':''}</span><small class=mu>${v.criado_em?new Date(v.criado_em).toLocaleString('pt-BR'):''}</small></button>`).join('');
+    openD(`<h3>${esc2(c.titulo)}</h3><p><small class=mu>Escolha a versão para abrir. As versões anteriores não são apagadas.</small></p>${linhas}<div class=row><button class=btn2 data-a=cmListar2>Voltar</button><button class=btn2 data-a=cd>Cancelar</button></div>`);
+  }
+  async function cmAbrirV({id,v}){
+    const {data:x,error}=await sb.from('composicao_versoes').select('versao,alphatex').eq('composicao_id',id).eq('versao',Number(v)).maybeSingle();
+    if(error||!x)return toast('Não foi possível carregar a versão.',1);
+    CM.id=id;CM.text=x.alphatex;CM.versao=x.versao;
+    // a partitura só fica "sincronizada" se for a versão mais recente
+    const {data:c}=await sb.from('composicoes').select('versao').eq('id',id).maybeSingle();
+    CM.syncedText=(c&&c.versao===x.versao)?x.alphatex:null;
+    await rascunhoSalvar({texto:CM.text,id:CM.id,versao:CM.versao,syncedText:CM.syncedText});
+    closeD();toast('Versão '+x.versao+' aberta.'+(CM.syncedText?'':' Esta não é a versão atual: sincronizar cria uma nova versão.'));render();
+  }
+
+  /* ---------- backup do texto (.txt) ---------- */
+  function cmExportarTxt(){
+    lerTextarea();
+    const nome=(tituloDaPartitura()||'partitura').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'partitura';
+    const blob=new Blob([CM.text],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=nome+'.alphatex.txt';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast('Texto da partitura exportado.');
+  }
+
+  /* ---------- ações ---------- */
+  Object.assign(AC,{
+    cmNovo:()=>{lerTextarea();novoCompasso();render()},
+    cmInserir:()=>{lerTextarea();inserirNota(document.getElementById('cmnota')?.value||'c',document.getElementById('cmdur')?.value||'4');render()},
+    cmApagar:()=>{lerTextarea();if(!apagarUltimaNota())return toast('Não há notas para apagar.',1);render()},
+    cmRender:()=>{lerTextarea();cmRenderizar()},
+    cmTocar:()=>{lerTextarea();if(!CM.api)return;cmRenderizar();try{CM.api.play()}catch(e){cmStatus('Não foi possível tocar.',true)}},
+    cmParar:()=>{try{CM.api&&CM.api.stop()}catch(e){}},
+    cmSalvar:()=>{lerTextarea();rascunhoSalvar({texto:CM.text,id:CM.id,versao:CM.versao,syncedText:CM.syncedText})
+      .then(()=>toast('Rascunho salvo no navegador.')).catch(()=>toast('Falha ao salvar o rascunho local.',1))},
+    cmPDF:()=>cmPDF(),
+    cmSync:()=>cmSync(),
+    cmListar:()=>cmListar(),
+    cmAbrir:(d)=>cmAbrir(d),
+    cmAbrirV:(d)=>cmAbrirV(d),
+    cmListar2:()=>cmMostrarLista(),
+    cmExportar:()=>cmExportarTxt()
+  });
+
+  /* ---------- carregamento inicial ---------- */
+  rascunhoCarregar().then(async r=>{if(!r)return;
+    CM.text=r.texto||PADRAO;CM.id=r.id||null;CM.versao=r.versao||0;CM.syncedText=r.syncedText||null;
+    if(tab==='cm')render();
+  }).catch(()=>{});
+})();
+
+</script>
+<script>setTimeout(function(){if(!window.cmV){window.cmFalhou=1;if(typeof tab!=="undefined"&&tab==="cm")render()}},6000)</script>
+
 </body></html>
