@@ -3866,7 +3866,7 @@ Object.assign(AC,{
 
   /* ---------- alphaTab oculto (reprodução e PDF) ---------- */
   function hiddenEl(){let h=document.getElementById('cmhid');
-    if(!h){h=document.createElement('div');h.id='cmhid';h.style.cssText='position:fixed;left:-10000px;top:0;width:900px;height:10px;overflow:hidden';document.body.appendChild(h)}
+    if(!h){h=document.createElement('div');h.id='cmhid';h.style.cssText='position:fixed;left:-10000px;top:0;width:900px;height:700px;overflow:hidden;pointer-events:none';document.body.appendChild(h)}
     return h}
   async function atCarregar(){if(!CM.at)CM.at=await import(AT_BASE+'alphaTab.mjs');return CM.at}
   async function garantirApi(){
@@ -3874,15 +3874,23 @@ Object.assign(AC,{
     const at=await atCarregar();
     CM.api=new at.AlphaTabApi(hiddenEl(),{core:{fontDirectory:AT_BASE+'font/',useWorkers:false,tex:true},
       display:{layoutMode:'page'},player:{enablePlayer:true,soundFont:AT_BASE+'soundfont/sonivox.sf2'}});
-    CM.api.error.on(e=>{CM.renderOk=false});
+    CM.api.error.on(e=>{CM.renderOk=false;CM.lastErr=(e&&e.message)||String(e);cmStatus('Erro do alphaTab: '+CM.lastErr,true)});
     CM.api.renderFinished.on(()=>{CM.renderOk=true});
+    CM.api.playerReady.on(()=>{CM.soundOk=true;cmStatus('Som pronto.')});
     return CM.api;
   }
   async function renderizarOculto(){
-    const api=await garantirApi(); CM.renderOk=false;
+    const api=await garantirApi(); CM.renderOk=false; CM.lastErr=null;
     api.tex(alphaTexDe());
-    for(let i=0;i<60&&!CM.renderOk;i++) await new Promise(r=>setTimeout(r,50));
+    for(let i=0;i<120&&!CM.renderOk&&!CM.lastErr;i++) await new Promise(r=>setTimeout(r,50));
     return CM.renderOk;
+  }
+  async function esperarSom(){
+    const api=await garantirApi();
+    if(api.isReadyForPlayback||CM.soundOk) return true;
+    cmStatus('Carregando o som… (primeira vez pode demorar)');
+    for(let i=0;i<300&&!CM.soundOk&&!api.isReadyForPlayback;i++) await new Promise(r=>setTimeout(r,50));
+    return !!(CM.soundOk||api.isReadyForPlayback);
   }
 
   async function cmMontar(){
@@ -3923,7 +3931,7 @@ Object.assign(AC,{
   async function cmPDF(){
     lerCampos();
     try{
-      if(!await renderizarOculto()) return toast('A partitura não renderizou. Revise as notas antes de imprimir.',1);
+      if(!await renderizarOculto()) return toast(CM.lastErr?'alphaTab: '+CM.lastErr:'A partitura não renderizou. Revise as notas antes de imprimir.',1);
       await new Promise(r=>setTimeout(r,200));
       const svg=hiddenEl().innerHTML;
       if(!svg.includes('<svg')) return toast('Nada para imprimir.',1);
@@ -3941,8 +3949,9 @@ Object.assign(AC,{
   async function cmTocar(){
     lerCampos();
     try{
-      if(!await renderizarOculto()) return toast('Revise as notas antes de tocar.',1);
-      CM.api.play();
+      if(!await renderizarOculto()) return toast(CM.lastErr?'alphaTab: '+CM.lastErr:'A partitura não renderizou. Revise as notas.',1);
+      if(!await esperarSom()) return toast('O som não carregou. Verifique a conexão e tente de novo.',1);
+      CM.api.play(); cmStatus('Tocando…');
     }catch(e){toast('Não foi possível tocar: '+(e.message||'erro'),1)}
   }
 
@@ -3956,7 +3965,7 @@ Object.assign(AC,{
   async function cmSync(){
     lerCampos();
     if(!CM.title||CM.title==='Sem título') return toast('Dê um título à composição antes de sincronizar.',1);
-    if(!await renderizarOculto()) return toast('A partitura não renderizou. Revise as notas antes de sincronizar.',1);
+    if(!await renderizarOculto()) return toast(CM.lastErr?'alphaTab: '+CM.lastErr:'A partitura não renderizou. Revise as notas antes de sincronizar.',1);
     const nova=(CM.versao||0)+1;
     ask(`Sincronizar "${esc2(CM.title)}" como versão ${nova}?<br><small>A versão anterior fica guardada no histórico.</small>`,()=>W(async()=>{
       await guardarRascunho();
