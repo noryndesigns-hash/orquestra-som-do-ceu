@@ -3745,25 +3745,52 @@ Object.assign(AC,{
 
 <script>
 /* Central Musical (alphaTab) */
-/* ===== Central Musical — prova de conceito (alphaTab) =====
-   alphaTab 1.9.0 · MPL-2.0 (© Daniel Kuschny / CoderLine) · alphatab.net
-   Escopo: criar/editar notas em alphaTex, renderizar, tocar,
-   rascunho local (IndexedDB), PDF pela impressão do navegador,
-   sincronização manual com Supabase (tabelas composicoes e composicao_versoes). */
+/* ===== Central Musical — editor visual (prova de conceito) =====
+   Pauta desenhada: clique no compasso para adicionar nota; ferramenta Apagar remove.
+   alphaTab 1.9.0 (MPL-2.0, alphatab.net): reprodução e PDF a partir de alphaTex.
+   Sincronização com Supabase: tabelas composicoes e composicao_versoes. */
 (function(){
-  const AT_VER='1.9.0';
-  const AT_BASE='https://cdn.jsdelivr.net/npm/@coderline/alphatab@'+AT_VER+'/dist/';
+  const AT_BASE='https://cdn.jsdelivr.net/npm/@coderline/alphatab@1.9.0/dist/';
   const DB_NAME='central-musical', STORE='rascunhos', KEY='rascunho-atual';
-  const DUR={'1':'semibreve','2':'mínima','4':'semínima','8':'colcheia','16':'semicolcheia'};
-  const NOTAS=['c','d','e','f','g','a','b'];
-  const PADRAO='\\title "Nova composição"\n\\tempo 100\n.\nc4 d4 e4 f4 |\ng4 a4 b4 c5 |';
+  const LETRAS='cdefgab', BEATS={1:4,2:2,4:1,8:0.5,16:0.25};
+  const DUR_NOMES={1:'Semibreve',2:'Mínima',4:'Semínima',8:'Colcheia',16:'Semicolcheia'};
+  // Pauta: 5 linhas. Passo n: E4 = 30 (linha de baixo). Cada meio espaço = 1 passo.
+  const X0=74, MW=190, Y_TOP=60, SP=12, Y_BASE=Y_TOP+4*SP, MIN_N=14, MAX_N=56;
 
-  const CM={text:PADRAO,id:null,api:null,at:null,status:'',renderOk:false,syncedText:null,versao:0};
+  const CM={title:'Nova composição',tempo:100,measures:[[],[]],dur:4,tool:'nota',
+    id:null,versao:0,syncedKey:null,api:null,at:null,renderOk:false,status:''};
 
-  /* ---------- alphaTab (carregado ao abrir a aba) ---------- */
-  async function atCarregar(){ if(!CM.at) CM.at=await import(AT_BASE+'alphaTab.mjs'); return CM.at; }
+  const chaveAtual=()=>JSON.stringify({t:CM.title,b:CM.tempo,m:CM.measures});
+  const sincronizado=()=>CM.syncedKey===chaveAtual();
+  const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const beatsDe=m=>m.reduce((s,n)=>s+BEATS[n.d],0);
+  const nomeNota=p=>LETRAS[((p%7)+7)%7]+Math.floor(p/7);
 
-  /* ---------- rascunho local (IndexedDB) ---------- */
+  /* ---------- alphaTex: gerar e ler ---------- */
+  function alphaTexDe(){
+    const cab='\\title "'+CM.title.replace(/"/g,"'")+'"\n\\tempo '+CM.tempo+'\n\\tuning piano\n.\n';
+    const corpo=CM.measures.map(m=>m.length?m.map(n=>':'+n.d+' '+nomeNota(n.p)).join(' ')+' |':':1 r |').join('\n');
+    return cab+corpo;
+  }
+  function alphaTexLer(texto){
+    const t=(texto.match(/\\title\s+"([^"]*)"/)||[])[1]; const b=(texto.match(/\\tempo\s+(\d+)/)||[])[1];
+    const corpo=texto.split('\n').filter(l=>!l.startsWith('\\')&&l.trim()!=='.').join(' ');
+    let partes=corpo.split('|').map(s=>s.trim());
+    if(partes.length&&partes[partes.length-1]==='') partes.pop();
+    let dur=4;
+    const medidas=partes.map(p=>{
+      const notas=[];
+      p.split(/\s+/).filter(Boolean).forEach(tok=>{
+        if(tok[0]===':'){dur=parseInt(tok.slice(1))||4;return}
+        const m=tok.match(/^([a-g])(\d)$/); if(!m) return;
+        notas.push({p:parseInt(m[2])*7+LETRAS.indexOf(m[1]),d:dur});
+      });
+      return notas;
+    });
+    return {title:t||'Composição',tempo:b?parseInt(b):100,measures:medidas.length?medidas:[[]]};
+  }
+
+  /* ---------- IndexedDB (rascunho local) ---------- */
   function dbAbrir(){return new Promise((ok,no)=>{const r=indexedDB.open(DB_NAME,1);
     r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
   async function rascunhoSalvar(d){const db=await dbAbrir();return new Promise((ok,no)=>{
@@ -3772,193 +3799,238 @@ Object.assign(AC,{
   async function rascunhoCarregar(){const db=await dbAbrir();return new Promise((ok,no)=>{
     const q=db.transaction(STORE,'readonly').objectStore(STORE).get(KEY);
     q.onsuccess=()=>{db.close();ok(q.result||null)};q.onerror=()=>{db.close();no(q.error)}})}
+  const guardarRascunho=()=>rascunhoSalvar({title:CM.title,tempo:CM.tempo,measures:CM.measures,id:CM.id,versao:CM.versao,syncedKey:CM.syncedKey});
 
-  /* ---------- modelo: compassos ---------- */
-  const cabecalho=()=>CM.text.split('\n').filter(l=>l.startsWith('\\')).join('\n');
-  function compassos(){return CM.text.split('\n').filter(l=>!l.startsWith('\\')&&l.trim()!=='.')
-    .join(' ').split('|').map(s=>s.trim()).filter(s=>s.length)}
-  function montar(l){return cabecalho()+'\n.\n'+l.map(c=>c+' |').join('\n')}
-  function inserirNota(n,d){const l=compassos();if(!l.length)l.push('');
-    l[l.length-1]=(l[l.length-1]+' '+n+d).trim();CM.text=montar(l)}
-  function apagarUltimaNota(){const l=compassos();const t=(l[l.length-1]||'').split(/\s+/).filter(Boolean);
-    if(!t.length)return false;t.pop();l[l.length-1]=t.join(' ');CM.text=montar(l);return true}
-  function novoCompasso(){const l=compassos();l.push('');CM.text=montar(l)}
-  const tituloDaPartitura=()=>{const m=CM.text.match(/\\title\s+"([^"]*)"/);return m?m[1].trim():''};
-  const sincronizado=()=>CM.syncedText===CM.text;
+  /* ---------- desenho da pauta (SVG) ---------- */
+  function pautaSVG(){
+    const M=CM.measures.length, W=X0+M*MW+30, H=Y_BASE+90;
+    let s=`<svg id=cmpauta viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;cursor:${CM.tool==='apagar'?'not-allowed':'copy'}" xmlns="http://www.w3.org/2000/svg">`;
+    for(let i=0;i<5;i++) s+=`<line x1=${X0} x2=${W-20} y1=${Y_TOP+i*SP} y2=${Y_TOP+i*SP} stroke="#222" stroke-width="1.4"/>`;
+    s+=`<text x=8 y=${Y_TOP+3*SP+14} font-size=58 font-family="serif" fill="#222">𝄞</text>`;
+    s+=`<text x=${X0-22} y=${Y_TOP+SP+4} font-size=20 font-weight=700 font-family="serif" fill="#222">4</text>`;
+    s+=`<text x=${X0-22} y=${Y_TOP+3*SP+4} font-size=20 font-weight=700 font-family="serif" fill="#222">4</text>`;
+    for(let m=0;m<=M;m++){const x=X0+m*MW;s+=`<line x1=${x} x2=${x} y1=${Y_TOP} y2=${Y_TOP+4*SP} stroke="#222" stroke-width="${m===M?3:1.2}"/>`}
+    CM.measures.forEach((med,mi)=>{
+      const cnt=med.length, slot=(MW-40)/Math.max(4,cnt);
+      med.forEach((n,i)=>{
+        const x=X0+mi*MW+20+slot*(i+0.5), y=yDoPasso(n.p);
+        let extra='';
+        for(let k=28;k>=n.p;k-=2) if(n.p<=28) extra+=`<line x1=${x-10} x2=${x+10} y1=${yDoPasso(k)} y2=${yDoPasso(k)} stroke="#222"/>`;
+        for(let k=40;k<=n.p;k+=2) if(n.p>=40) extra+=`<line x1=${x-10} x2=${x+10} y1=${yDoPasso(k)} y2=${yDoPasso(k)} stroke="#222"/>`;
+        const cheia=n.d>=4;
+        const haste=n.d>=2?(n.p<34?`<line x1=${x+6} x2=${x+6} y1=${y} y2=${y-32} stroke="#222" stroke-width="1.4"/>`:`<line x1=${x-6} x2=${x-6} y1=${y} y2=${y+32} stroke="#222" stroke-width="1.4"/>`):'';
+        s+=`<g data-m=${mi} data-i=${i} style="cursor:pointer">${extra}${haste}<ellipse cx=${x} cy=${y} rx=7 ry=5 transform="rotate(-18 ${x} ${y})" fill="${cheia?'#222':'#fff'}" stroke="#222" stroke-width="1.4"/><ellipse cx=${x} cy=${y} rx=14 ry=12 fill="transparent"/></g>`;
+      });
+    });
+    return s+'</svg>';
+  }
+  const yDoPasso=n=>Y_BASE-(n-30)*(SP/2);
 
   /* ---------- tela ---------- */
-  const esc2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function cmV(){
-    const opcN=NOTAS.map(n=>`<option value=${n}>${n.toUpperCase()}</option>`).join('');
-    const opcD=Object.keys(DUR).map(d=>`<option value=${d}${d==='4'?' selected':''}>${DUR[d]}</option>`).join('');
     setTimeout(cmMontar,0);
-    const aviso=CM.id?(sincronizado()?'<span class=mu>Sincronizado (versão '+CM.versao+').</span>':'<span style="color:var(--rd)">Alterações não sincronizadas.</span>'):'<span style="color:var(--rd)">Ainda não sincronizada.</span>';
+    const dur=[1,2,4,8,16].map(d=>`<button class="cm-dur${CM.dur===d?' on':''}" data-a=cmDur data-d=${d} title="${DUR_NOMES[d]}" aria-label="${DUR_NOMES[d]}">${DUR_NOMES[d]}</button>`).join('');
+    const aviso=!CM.id?'<span style="color:var(--rd)">Ainda não sincronizada</span>':(sincronizado()?`<span class=mu>Sincronizada · versão ${CM.versao}</span>`:'<span style="color:var(--rd)">Alterações não sincronizadas</span>');
     return `<div class=card>
-      <h2>Central Musical <small class=mu>· prova de conceito</small></h2>
-      <p><small>${aviso}</small></p>
-      <div class=row>
-        <button class=btn2 data-a=cmNovo>Novo compasso</button>
-        <select id=cmnota aria-label="Nota">${opcN}</select>
-        <select id=cmdur aria-label="Duração">${opcD}</select>
-        <button class=btn data-a=cmInserir>Inserir nota</button>
-        <button class=btn2 data-a=cmApagar>Apagar última nota</button>
+      <div class=row style="justify-content:space-between">
+        <input id=cmtit value="${esc2(CM.title)}" aria-label="Título" style="font-weight:700;font-size:18px;max-width:340px">
+        <small>${aviso}</small>
       </div>
-      <div class=row style="margin-top:10px">
-        <button class=btn data-a=cmRender>Renderizar</button>
-        <button class=btn2 data-a=cmTocar>Tocar</button>
-        <button class=btn2 data-a=cmParar>Parar</button>
+      <div class=row style="margin:12px 0">
+        ${dur}
+        <button class="cm-dur${CM.tool==='apagar'?' on':''}" data-a=cmTool>Apagar nota</button>
+        <button class=cm-dur data-a=cmNovo>+ Compasso</button>
+      </div>
+      <p><small class=mu>${CM.tool==='apagar'?'Toque em uma nota para apagá-la.':'Toque em um compasso, na altura desejada, para colocar a nota.'}</small></p>
+      <div style="background:#fff;border-radius:14px;padding:6px;overflow-x:auto"><div id=cmpautawrap>${pautaSVG()}</div></div>
+      <div class=row style="margin-top:12px">
+        <button class=btn data-a=cmTocar>▶ Tocar</button>
+        <button class=btn2 data-a=cmParar>■ Parar</button>
+        <label style="width:auto">BPM <input id=cmbpm type=number min=40 max=240 value="${CM.tempo}" style="width:90px"></label>
+      </div>
+      <div class=row style="margin-top:12px">
         <button class=btn2 data-a=cmSalvar>Salvar rascunho</button>
-        <button class=btn2 data-a=cmPDF>Gerar PDF</button>
-        <button class=btn2 data-a=cmExportar>Exportar texto (.txt)</button>
-        <button class=btn data-a=cmSync>Sincronizar com o sistema</button>
         <button class=btn2 data-a=cmListar>Abrir composição</button>
+        <button class=btn2 data-a=cmPDF>Gerar PDF</button>
+        <button class=btn2 data-a=cmExportar>Baixar texto</button>
+        <button class=btn data-a=cmSync>Sincronizar com o sistema</button>
       </div>
-      <label style="margin-top:12px">alphaTex (modelo da partitura)
-        <textarea id=cmtex rows=6 spellcheck=false>${esc2(CM.text)}</textarea></label>
       <p><small id=cmst class=mu>${esc2(CM.status)}</small></p>
-      <div id=cmscore style="background:#fff;border-radius:14px;padding:8px;min-height:160px;overflow-x:auto"></div>
-      <p><small class=mu>Partitura gerada com alphaTab (MPL-2.0, <a href="https://www.alphatab.net" target="_blank" rel="noopener">alphatab.net</a>).</small></p>
+      <p><small class=mu>Partitura com alphaTab (MPL-2.0, <a href="https://www.alphatab.net" target="_blank" rel="noopener">alphatab.net</a>).</small></p>
     </div>`;
   }
   window.cmV=cmV;
   function cmStatus(t,err){CM.status=t;const e=document.getElementById('cmst');if(e){e.textContent=t;e.style.color=err?'var(--rd)':''}}
-  function lerTextarea(){const t=document.getElementById('cmtex');if(t)CM.text=t.value}
+  function lerCampos(){const t=document.getElementById('cmtit');if(t)CM.title=t.value.trim()||'Sem título';
+    const b=document.getElementById('cmbpm');if(b){const v=parseInt(b.value);if(v>=40&&v<=240)CM.tempo=v}}
+
+  /* ---------- alphaTab oculto (reprodução e PDF) ---------- */
+  function hiddenEl(){let h=document.getElementById('cmhid');
+    if(!h){h=document.createElement('div');h.id='cmhid';h.style.cssText='position:fixed;left:-10000px;top:0;width:900px;height:10px;overflow:hidden';document.body.appendChild(h)}
+    return h}
+  async function atCarregar(){if(!CM.at)CM.at=await import(AT_BASE+'alphaTab.mjs');return CM.at}
+  async function garantirApi(){
+    if(CM.api) return CM.api;
+    const at=await atCarregar();
+    CM.api=new at.AlphaTabApi(hiddenEl(),{core:{fontDirectory:AT_BASE+'font/',useWorkers:false,tex:true},
+      display:{layoutMode:'page'},player:{enablePlayer:true,soundFont:AT_BASE+'soundfont/sonivox.sf2'}});
+    CM.api.error.on(e=>{CM.renderOk=false});
+    CM.api.renderFinished.on(()=>{CM.renderOk=true});
+    return CM.api;
+  }
+  async function renderizarOculto(){
+    const api=await garantirApi(); CM.renderOk=false;
+    api.tex(alphaTexDe());
+    for(let i=0;i<60&&!CM.renderOk;i++) await new Promise(r=>setTimeout(r,50));
+    return CM.renderOk;
+  }
 
   async function cmMontar(){
-    const el=document.getElementById('cmscore');if(!el)return;
-    if(!CM.api){
-      try{const at=await atCarregar();
-        CM.api=new at.AlphaTabApi(el,{core:{fontDirectory:AT_BASE+'font/',useWorkers:false,tex:true},
-          display:{layoutMode:'page'},player:{enablePlayer:true,soundFont:AT_BASE+'soundfont/sonivox.sf2'}});
-        CM.api.error.on(e=>{CM.renderOk=false;cmStatus('Erro na partitura: '+(e.message||e),true)});
-        CM.api.renderFinished.on(()=>{CM.renderOk=true});
-      }catch(e){cmStatus('Não foi possível carregar o alphaTab (verifique a conexão).',true);return}
-    }
-    cmRenderizar();
+    const w=document.getElementById('cmpautawrap'); const svg=document.getElementById('cmpauta');
+    if(svg) svg.addEventListener('click',cliquePauta);
   }
-  function cmRenderizar(){if(!CM.api)return;CM.renderOk=false;
-    try{CM.api.tex(CM.text);cmStatus('Partitura renderizada.')}catch(e){cmStatus('Erro no alphaTex: '+(e.message||e),true)}}
 
-  /* ---------- PDF pela impressão do navegador ---------- */
-  function cmPDF(){
-    lerTextarea();cmRenderizar();
-    setTimeout(()=>{
-      const svg=document.getElementById('cmscore')?.innerHTML||'';
-      if(!svg.includes('<svg'))return toast('Nada para imprimir. Renderize a partitura antes.',1);
-      const titulo=tituloDaPartitura()||'Partitura';
-      const doc=`<!doctype html><html><head><meta charset=utf-8><title>${esc2(titulo)}</title>
-        <style>@page{size:A4;margin:12mm}body{margin:0;font-family:sans-serif}
-        h1{font-size:16px;margin:0 0 8px}svg{width:100%;height:auto}</style></head>
-        <body><h1>${esc2(titulo)}</h1>${svg}</body></html>`;
+  /* ---------- edição ---------- */
+  function cliquePauta(e){
+    const g=e.target.closest&&e.target.closest('g[data-m]');
+    if(CM.tool==='apagar'){
+      if(g) apagarNota(+g.dataset.m,+g.dataset.i);
+      return;
+    }
+    const svg=e.currentTarget, r=svg.getBoundingClientRect();
+    const vb=svg.viewBox.baseVal;
+    const x=(e.clientX-r.left)*vb.width/r.width, y=(e.clientY-r.top)*vb.height/r.height;
+    const m=Math.floor((x-X0)/MW);
+    if(x<X0||m<0||m>=CM.measures.length) return;
+    let n=30+Math.round((Y_BASE-y)/(SP/2)); n=Math.max(MIN_N,Math.min(MAX_N,n));
+    adicionarNota(m,n);
+  }
+  function adicionarNota(m,p){
+    const med=CM.measures[m];
+    if(beatsDe(med)+BEATS[CM.dur]>4+1e-9) return toast('Compasso cheio. Adicione outro compasso ou apague uma nota.',1);
+    med.push({p,d:CM.dur}); redesenhar();
+  }
+  function apagarNota(m,i){CM.measures[m].splice(i,1);redesenhar()}
+  function redesenhar(){
+    const w=document.getElementById('cmpautawrap');
+    if(w){w.innerHTML=pautaSVG();document.getElementById('cmpauta').addEventListener('click',cliquePauta)}
+    const st=document.getElementById('cmst');
+    cmStatus('');
+    render();
+  }
+
+  /* ---------- PDF ---------- */
+  async function cmPDF(){
+    lerCampos();
+    try{
+      if(!await renderizarOculto()) return toast('A partitura não renderizou. Revise as notas antes de imprimir.',1);
+      await new Promise(r=>setTimeout(r,200));
+      const svg=hiddenEl().innerHTML;
+      if(!svg.includes('<svg')) return toast('Nada para imprimir.',1);
+      const doc=`<!doctype html><html><head><meta charset=utf-8><title>${esc2(CM.title)}</title>
+        <style>@page{size:A4;margin:12mm}body{margin:0;font-family:sans-serif}h1{font-size:16px;margin:0 0 8px}svg{width:100%;height:auto}</style>
+        </head><body><h1>${esc2(CM.title)}</h1>${svg}</body></html>`;
       const f=document.createElement('iframe');
       f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-      f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Não foi possível abrir a impressão.',1)}
-        setTimeout(()=>f.remove(),60000)};
+      f.onload=()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast('Não foi possível abrir a impressão.',1)}setTimeout(()=>f.remove(),60000)};
       document.body.appendChild(f);f.srcdoc=doc;
-    },150);
+    }catch(e){toast('Não foi possível gerar o PDF: '+(e.message||'erro'),1)}
   }
 
+  /* ---------- tocar ---------- */
+  async function cmTocar(){
+    lerCampos();
+    try{
+      if(!await renderizarOculto()) return toast('Revise as notas antes de tocar.',1);
+      CM.api.play();
+    }catch(e){toast('Não foi possível tocar: '+(e.message||'erro'),1)}
+  }
+
+  /* ---------- sincronização ---------- */
   function erroAmigavel(e){
     const m=String((e&&e.message)||e||'');
     if(!navigator.onLine||/fetch|network|failed|timeout|Load failed/i.test(m))
-      return 'Sem conexão com o sistema. Sua partitura continua salva no navegador; tente sincronizar de novo quando a internet voltar.';
-    return 'Não foi possível sincronizar: '+(m||'erro desconhecido')+'. Sua partitura continua salva no navegador.';
+      return 'Sem conexão com o sistema. A partitura continua salva no navegador; tente de novo quando a internet voltar.';
+    return 'Não foi possível sincronizar: '+(m||'erro desconhecido')+'. A partitura continua salva no navegador.';
   }
-  /* ---------- sincronização com Supabase ---------- */
   async function cmSync(){
-    lerTextarea();
-    const titulo=tituloDaPartitura();
-    if(!titulo)return toast('Informe o título com \\title "..." no alphaTex.',1);
-    cmRenderizar();
-    await new Promise(r=>setTimeout(r,400));
-    if(!CM.renderOk)return toast('A partitura não renderizou. Corrija o alphaTex antes de sincronizar.',1);
-    const versaoNova=(CM.versao||0)+1;
-    const msg=`Sincronizar "${titulo}" como versão ${versaoNova}?<br><small>O texto atual será guardado no histórico. Versões anteriores não são apagadas.</small>`;
-    ask(msg,()=>W(async()=>{
-      await rascunhoSalvar({texto:CM.text,id:CM.id,versao:CM.versao,syncedText:CM.syncedText});
+    lerCampos();
+    if(!CM.title||CM.title==='Sem título') return toast('Dê um título à composição antes de sincronizar.',1);
+    if(!await renderizarOculto()) return toast('A partitura não renderizou. Revise as notas antes de sincronizar.',1);
+    const nova=(CM.versao||0)+1;
+    ask(`Sincronizar "${esc2(CM.title)}" como versão ${nova}?<br><small>A versão anterior fica guardada no histórico.</small>`,()=>W(async()=>{
+      await guardarRascunho();
       try{
-      const {data:{user}}=await sb.auth.getUser();
-      if(!CM.id){CM.id=crypto.randomUUID();
-        const ins=await sb.from('composicoes').insert({id:CM.id,titulo,criado_por:user.id,versao:0});
-        if(ins.error)throw ins.error;}
-      const v=await sb.from('composicao_versoes').insert({composicao_id:CM.id,versao:versaoNova,titulo,alphatex:CM.text,criado_por:user.id});
-      if(v.error)throw v.error;
-      const up=await sb.from('composicoes').update({titulo,versao:versaoNova,atualizado_em:new Date().toISOString()}).eq('id',CM.id);
-      if(up.error)throw up.error;
-      CM.versao=versaoNova;CM.syncedText=CM.text;
-      await rascunhoSalvar({texto:CM.text,id:CM.id,versao:CM.versao,syncedText:CM.syncedText});
+        const {data:{user}}=await sb.auth.getUser();
+        if(!CM.id){CM.id=crypto.randomUUID();
+          const ins=await sb.from('composicoes').insert({id:CM.id,titulo:CM.title,criado_por:user.id,versao:0});
+          if(ins.error) throw ins.error;}
+        const v=await sb.from('composicao_versoes').insert({composicao_id:CM.id,versao:nova,titulo:CM.title,alphatex:alphaTexDe(),criado_por:user.id});
+        if(v.error) throw v.error;
+        const up=await sb.from('composicoes').update({titulo:CM.title,versao:nova,atualizado_em:new Date().toISOString()}).eq('id',CM.id);
+        if(up.error) throw up.error;
       }catch(e){throw new Error(erroAmigavel(e))}
-      render();return true;
-    },`Versão ${versaoNova} sincronizada.`));
+      CM.versao=nova; CM.syncedKey=chaveAtual();
+      await guardarRascunho(); render(); return true;
+    },`Versão ${nova} sincronizada.`));
   }
 
-  /* ---------- reabrir composição sincronizada ---------- */
+  /* ---------- abrir composição ---------- */
   async function cmListar(){
-    if(CM.id&&!sincronizado())
-      return ask('Há alterações não sincronizadas. Abrir outra composição descarta essas alterações. Continuar?',()=>cmMostrarLista());
-    cmMostrarLista();
+    if(CM.id&&!sincronizado()) return ask('Há alterações não sincronizadas. Abrir outra composição descarta essas alterações. Continuar?',()=>mostrarLista());
+    mostrarLista();
   }
-  async function cmMostrarLista(){
+  async function mostrarLista(){
     const {data,error}=await sb.from('composicoes').select('id,titulo,versao,atualizado_em').order('atualizado_em',{ascending:false,nullsFirst:false});
-    if(error)return toast('Não foi possível listar as composições: '+(error.message||'erro'),1);
-    if(!data||!data.length)return openD('<h3>Abrir composição</h3><p class=mu>Nenhuma composição sincronizada ainda.</p><div class=row><button class=btn2 data-a=cd>Fechar</button></div>');
+    if(error) return toast('Não foi possível listar as composições: '+(error.message||'erro'),1);
+    if(!data||!data.length) return openD('<h3>Abrir composição</h3><p class=mu>Nenhuma composição sincronizada ainda.</p><div class=row><button class=btn2 data-a=cd>Fechar</button></div>');
     const itens=data.map(c=>`<button class=btn2 data-a=cmAbrir data-id="${c.id}" style="width:100%;justify-content:space-between;margin-bottom:6px"><span>${esc2(c.titulo)}</span><small class=mu>versão ${c.versao}</small></button>`).join('');
-    openD(`<h3>Abrir composição</h3><p><small class=mu>Carrega a última versão sincronizada.</small></p>${itens}<div class=row><button class=btn2 data-a=cd>Cancelar</button></div>`);
+    openD(`<h3>Abrir composição</h3>${itens}<div class=row><button class=btn2 data-a=cd>Cancelar</button></div>`);
   }
   async function cmAbrir({id}){
     const {data:c,error:e1}=await sb.from('composicoes').select('id,titulo,versao').eq('id',id).maybeSingle();
-    if(e1||!c)return toast('Composição não encontrada.',1);
-    const {data:vs,error:e2}=await sb.from('composicao_versoes').select('versao,titulo,criado_em').eq('composicao_id',id).order('versao',{ascending:false});
-    if(e2||!vs||!vs.length)return toast('Não foi possível carregar as versões.',1);
+    if(e1||!c) return toast('Composição não encontrada.',1);
+    const {data:vs,error:e2}=await sb.from('composicao_versoes').select('versao,criado_em').eq('composicao_id',id).order('versao',{ascending:false});
+    if(e2||!vs||!vs.length) return toast('Não foi possível carregar as versões.',1);
     const linhas=vs.map(v=>`<button class=btn2 data-a=cmAbrirV data-id="${c.id}" data-v="${v.versao}" style="width:100%;justify-content:space-between;margin-bottom:6px"><span>Versão ${v.versao}${v.versao==c.versao?' (atual)':''}</span><small class=mu>${v.criado_em?new Date(v.criado_em).toLocaleString('pt-BR'):''}</small></button>`).join('');
-    openD(`<h3>${esc2(c.titulo)}</h3><p><small class=mu>Escolha a versão para abrir. As versões anteriores não são apagadas.</small></p>${linhas}<div class=row><button class=btn2 data-a=cmListar2>Voltar</button><button class=btn2 data-a=cd>Cancelar</button></div>`);
+    openD(`<h3>${esc2(c.titulo)}</h3><p><small class=mu>Escolha a versão. As versões anteriores não são apagadas.</small></p>${linhas}<div class=row><button class=btn2 data-a=cmListar2>Voltar</button><button class=btn2 data-a=cd>Cancelar</button></div>`);
   }
   async function cmAbrirV({id,v}){
     const {data:x,error}=await sb.from('composicao_versoes').select('versao,alphatex').eq('composicao_id',id).eq('versao',Number(v)).maybeSingle();
-    if(error||!x)return toast('Não foi possível carregar a versão.',1);
-    CM.id=id;CM.text=x.alphatex;CM.versao=x.versao;
-    // a partitura só fica "sincronizada" se for a versão mais recente
+    if(error||!x) return toast('Não foi possível carregar a versão.',1);
+    const d=alphaTexLer(x.alphatex);
+    CM.id=id; CM.title=d.title; CM.tempo=d.tempo; CM.measures=d.measures; CM.versao=x.versao;
     const {data:c}=await sb.from('composicoes').select('versao').eq('id',id).maybeSingle();
-    CM.syncedText=(c&&c.versao===x.versao)?x.alphatex:null;
-    await rascunhoSalvar({texto:CM.text,id:CM.id,versao:CM.versao,syncedText:CM.syncedText});
-    closeD();toast('Versão '+x.versao+' aberta.'+(CM.syncedText?'':' Esta não é a versão atual: sincronizar cria uma nova versão.'));render();
-  }
-
-  /* ---------- backup do texto (.txt) ---------- */
-  function cmExportarTxt(){
-    lerTextarea();
-    const nome=(tituloDaPartitura()||'partitura').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'partitura';
-    const blob=new Blob([CM.text],{type:'text/plain;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download=nome+'.alphatex.txt';
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-    toast('Texto da partitura exportado.');
+    CM.syncedKey=(c&&c.versao===x.versao)?chaveAtual():null;
+    await guardarRascunho(); closeD();
+    toast('Versão '+x.versao+' aberta.'+(CM.syncedKey?'':' Não é a versão atual: sincronizar cria uma nova.'));
+    render();
   }
 
   /* ---------- ações ---------- */
   Object.assign(AC,{
-    cmNovo:()=>{lerTextarea();novoCompasso();render()},
-    cmInserir:()=>{lerTextarea();inserirNota(document.getElementById('cmnota')?.value||'c',document.getElementById('cmdur')?.value||'4');render()},
-    cmApagar:()=>{lerTextarea();if(!apagarUltimaNota())return toast('Não há notas para apagar.',1);render()},
-    cmRender:()=>{lerTextarea();cmRenderizar()},
-    cmTocar:()=>{lerTextarea();if(!CM.api)return;cmRenderizar();try{CM.api.play()}catch(e){cmStatus('Não foi possível tocar.',true)}},
+    cmDur:({d})=>{CM.dur=parseInt(d);render()},
+    cmTool:()=>{CM.tool=CM.tool==='apagar'?'nota':'apagar';render()},
+    cmNovo:()=>{lerCampos();CM.measures.push([]);render()},
+    cmTocar:()=>cmTocar(),
     cmParar:()=>{try{CM.api&&CM.api.stop()}catch(e){}},
-    cmSalvar:()=>{lerTextarea();rascunhoSalvar({texto:CM.text,id:CM.id,versao:CM.versao,syncedText:CM.syncedText})
-      .then(()=>toast('Rascunho salvo no navegador.')).catch(()=>toast('Falha ao salvar o rascunho local.',1))},
+    cmSalvar:()=>{lerCampos();guardarRascunho().then(()=>toast('Rascunho salvo no navegador.')).catch(()=>toast('Falha ao salvar o rascunho local.',1))},
     cmPDF:()=>cmPDF(),
+    cmExportar:()=>{lerCampos();const url=URL.createObjectURL(new Blob([alphaTexDe()],{type:'text/plain;charset=utf-8'}));
+      const a=document.createElement('a');a.href=url;a.download=(CM.title||'partitura').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.alphatex.txt';
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Texto exportado.')},
     cmSync:()=>cmSync(),
     cmListar:()=>cmListar(),
+    cmListar2:()=>mostrarLista(),
     cmAbrir:(d)=>cmAbrir(d),
-    cmAbrirV:(d)=>cmAbrirV(d),
-    cmListar2:()=>cmMostrarLista(),
-    cmExportar:()=>cmExportarTxt()
+    cmAbrirV:(d)=>cmAbrirV(d)
   });
 
-  /* ---------- carregamento inicial ---------- */
-  rascunhoCarregar().then(async r=>{if(!r)return;
-    CM.text=r.texto||PADRAO;CM.id=r.id||null;CM.versao=r.versao||0;CM.syncedText=r.syncedText||null;
-    if(tab==='cm')render();
+  /* ---------- início ---------- */
+  rascunhoCarregar().then(r=>{if(!r)return;
+    CM.title=r.title||CM.title; CM.tempo=r.tempo||CM.tempo; CM.measures=r.measures||CM.measures;
+    CM.id=r.id||null; CM.versao=r.versao||0; CM.syncedKey=r.syncedKey||null;
+    if(tab==='cm') render();
   }).catch(()=>{});
 })();
 
