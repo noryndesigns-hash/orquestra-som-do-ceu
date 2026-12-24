@@ -4055,8 +4055,12 @@ function parseMscx(xml){
   .ms{font-family:Rubik,system-ui,sans-serif;color:#1c2b4a;display:flex;flex-direction:column;gap:8px}
   .ms-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#f4f6fb;border:1px solid #d9e0ee;border-radius:10px;padding:6px 8px}
   .ms-bar .ms-title{font-weight:800;font-size:16px;margin-right:8px}
-  .ms-grid{display:grid;grid-template-columns:200px 1fr 220px;gap:8px;align-items:start}
-  @media (max-width:1100px){.ms-grid{grid-template-columns:1fr}}
+  .ms-grid{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,230px);gap:8px;align-items:start;width:100%}
+  .ms-grid>*{min-width:0}
+  .ms-score-col{min-width:0;overflow:hidden}
+  .ms-score{overflow-x:auto;min-width:0}
+  #cmpreview{overflow-x:auto;min-width:0}
+  @media (max-width:1100px){.ms-grid{grid-template-columns:minmax(0,1fr)}}
   .ms-panel{background:#fff;border:1px solid #d9e0ee;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
   .ms-panel h4{margin:0;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#56627e}
   .ms-btn{border:1px solid #c9d3e6;background:#fff;border-radius:7px;padding:5px 9px;font:inherit;font-size:13px;cursor:pointer;color:#1c2b4a}
@@ -4133,14 +4137,14 @@ function parseMscx(xml){
     <h4>Fermata</h4>
     <select id="cm2fer" class="ms-btn" style="padding:5px"><option value="">—</option><option value="short" ${CM.nextFer==='short'?'selected':''}>curta</option><option value="medium" ${CM.nextFer==='medium'?'selected':''}>média</option><option value="long" ${CM.nextFer==='long'?'selected':''}>longa</option></select>
    </aside>
-   <main class="ms-score-col">
+   <div class="ms-score-col">
     <div class="ms-row" style="justify-content:space-between;margin-bottom:6px">
      <span class="ms-hint">${CM.tracks.length} pauta(s) · ${Math.max(...CM.tracks.map(t=>t.measures.length))} compassos</span>
      <span class="ms-row"><button class="ms-btn" data-a="cm2ZoomOut">−</button><span class="ms-hint">${Math.round(CM.zoom*100)}%</span><button class="ms-btn" data-a="cm2ZoomIn">+</button><button class="ms-btn" data-a="cm2NewMeasure">+ Compasso</button></span>
     </div>
     <div class="ms-score"><div id="cmpautawrap" style="overflow-x:auto">${scoreSvg()}</div></div>
     <div class="ms-panel" style="margin-top:8px"><h4>Notação (visualização)</h4><div id="cmpreview" style="background:#fff;border-radius:10px;padding:6px;overflow-x:auto;min-height:120px"></div></div>
-   </main>
+   </div>
    <aside class="ms-panel">
     <h4>Composição</h4>
     <label class="ms-field">Título<input id="cmtit" value="${esc(CM.title)}" maxlength="120"></label>
