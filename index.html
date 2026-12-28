@@ -1841,6 +1841,15 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px color-
 .card.k{-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 12px 30px rgba(11,25,86,.18),inset 0 1px 0 rgba(255,255,255,.4)!important}
 .g>.card.k:nth-child(odd){background:radial-gradient(circle at 100% 0%,rgba(246,210,122,.42),rgba(246,210,122,0) 60%),linear-gradient(135deg,rgba(63,116,214,.62),rgba(90,166,238,.52))!important}
 .g>.card.k:nth-child(even){background:radial-gradient(circle at 100% 0%,rgba(246,210,122,.42),rgba(246,210,122,0) 60%),linear-gradient(135deg,rgba(79,140,240,.62),rgba(127,214,247,.50))!important}
+
+/* ===== Menu: ícones alinhados e centralizados ===== */
+#nv button{align-items:center;gap:14px;padding:11px 14px}
+#nv button>span:first-child{width:26px!important;height:26px!important;flex:0 0 26px!important;display:flex!important;align-items:center;justify-content:center}
+#nv .nv-i{width:20px!important;height:20px!important;flex:0 0 20px;display:block;stroke-width:1.9!important;overflow:visible}
+
+/* ===== Cabeçalho que se esconde ao rolar ===== */
+#tp{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease,margin-bottom .45s cubic-bezier(.22,1,.36,1)!important;will-change:transform}
+#tp.tp-off{transform:translateY(calc(-100% - 24px));opacity:0;pointer-events:none}
 </style><style>
 .fm-pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cv-b{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
@@ -3519,28 +3528,7 @@ Object.assign(AC,{
   }
 });
 
-function skH(){
-  const b=(w,h,x='')=>`<i class="sk sk-b${x?' '+x:''}" style="width:${w};height:${h}"></i>`;
-  const av=()=>`<i class="sk sk-av"></i>`;
-  const tit=`<div class=sk-hd>${b('170px','28px')}${b('90px','16px')}</div>`;
-  const tabs={
-    home:`${tit}<div class=sk-hero>${b('42%','22px')}${b('28%','14px')}${b('130px','38px','sk-pill')}</div>
-      <div class=sk-kpis>${[0,1,2,3].map(()=>`<div class=sk-kpi>${b('55%','12px')}${b('40%','26px')}${b('70%','10px')}</div>`).join('')}</div>
-      <div class=sk-two><div class=sk-card>${b('160px','18px')}${[0,1,2,3].map(()=>`<div class=sk-row>${av()}<div class=sk-t>${b('60%','14px')}${b('35%','10px')}</div>${b('56px','22px','sk-pill')}</div>`).join('')}</div><div class=sk-card>${b('140px','18px')}${[0,1,2].map(()=>`<div class=sk-row>${av()}<div class=sk-t>${b('70%','14px')}${b('40%','10px')}</div></div>`).join('')}</div></div>`,
-    mem:`${tit}<div class=sk-bar><div class=sk-in>${b('100%','40px','sk-btn')}</div>${b('150px','40px','sk-btn')}${b('150px','40px','sk-btn')}</div>
-      <div class=sk-mgrid>${[0,1,2,3,4,5].map(()=>`<div class=sk-mcard><div class=sk-row>${av()}<div class=sk-t>${b('75%','16px')}${b('50%','11px')}</div>${b('60px','22px','sk-pill')}</div><div class=sk-stats>${[0,1,2].map(()=>`<div class=sk-stat>${b('50%','16px')}${b('65%','9px')}</div>`).join('')}</div>${b('100%','7px')}<div class=sk-tags>${b('120px','22px','sk-pill')}${b('100px','22px','sk-pill')}</div><div class=sk-acts>${b('100%','40px','sk-btn sk-wide')}${b('100%','40px','sk-btn')}${b('100%','40px','sk-btn')}</div></div>`).join('')}</div>`,
-    fr:`${tit}<div class=sk-card>${b('100%','36px','sk-nav')}<div class=sk-leg>${[0,1,2,3].map(()=>b('110px','12px')).join('')}</div><div class=sk-dts>${[0,1,2,3,4,5,6].map(()=>`<div class=sk-dt>${b('40%','10px')}${b('60%','24px')}${b('70%','10px')}</div>`).join('')}</div></div>
-      <div class=sk-card style="margin-top:18px">${b('220px','22px')}<div class=sk-stats>${[0,1,2,3].map(()=>`<div class=sk-stat>${b('50%','16px')}${b('65%','9px')}</div>`).join('')}</div>${[0,1,2,3,4].map(()=>`<div class=sk-row>${av()}<div class=sk-t>${b('55%','14px')}</div>${b('64px','22px','sk-pill')}</div>`).join('')}</div>`,
-    nv:`${tit}<div class=sk-hero style="min-height:110px">${b('150px','46px')}${b('100%','12px')}</div>
-      <div class=sk-card style="margin-top:18px">${b('180px','18px')}${[0,1,2,3,4,5].map(()=>`<div class=sk-bline>${b('12px','12px','sk-dot')}${b('120px','13px')}${b('100%','9px')}${b('26px','13px')}</div>`).join('')}</div>
-      <div class=sk-ng>${[0,1,2,3,4,5].map(()=>`<div class=sk-card>${b('120px','18px')}${[0,1,2].map(()=>`<div class=sk-row>${av()}<div class=sk-t>${b('65%','14px')}${b('100%','6px')}</div></div>`).join('')}</div>`).join('')}</div>`,
-    bd:`${tit}<div class=sk-banner>${b('220px','24px')}${b('160px','12px')}</div><div class=sk-mgrid>${[0,1,2,3,4,5].map(()=>`<div class=sk-mcard>${av()}${b('70%','15px')}${b('45%','11px')}</div>`).join('')}</div>`,
-    rp:`${tit}<div class=sk-card>${b('100%','40px','sk-nav')}</div><div class=sk-kpis>${[0,1,2,3].map(()=>`<div class=sk-kpi>${b('50%','12px')}${b('40%','26px')}</div>`).join('')}</div><div class=sk-two><div class=sk-card style="min-height:260px">${b('160px','18px')}${b('100%','200px','sk-chart')}</div><div class=sk-card style="min-height:260px">${b('160px','18px')}${b('100%','200px','sk-chart')}</div></div>`,
-    cc:`${tit}<div class=sk-tabs>${[0,1,2,3,4,5,6].map(()=>b('130px','40px','sk-pill')).join('')}</div><div class=sk-card style="margin-top:14px">${b('160px','20px')}${[0,1,2,3].map(()=>`<div class=sk-row>${b('100%','40px','sk-btn')}</div>`).join('')}</div>`,
-    cfg:`${tit}<div class=sk-tabs>${[0,1,2,3,4,5].map(()=>b('120px','40px','sk-pill')).join('')}</div><div class=sk-card style="margin-top:14px">${[0,1,2,3].map(()=>`<div class=sk-row style="flex-direction:column;align-items:stretch">${b('35%','14px')}${b('100%','40px','sk-btn')}</div>`).join('')}</div>`
-  };
-  return `<div class=sk-root aria-busy=true aria-label="Carregando">${tabs[tab]||tabs.home}</div>`;
-}
+function skH(){return `<div style="padding:48px 0;text-align:center;color:var(--mu);font-weight:600">Carregando…</div>`}
 /* ══ FREQUÊNCIA: banner de resumo do mês (mesmo padrão da tela inicial) ══ */
 function frHero(){const ym=F.ym||T().slice(0,7),t=T(),[y,mo]=ym.split('-').map(Number),pad=n=>String(n).padStart(2,'0');
  let nHeld=0,pend=null,sP=0,sT=0;
@@ -4800,4 +4788,26 @@ function importFile(){let f=document.getElementById('cm2file');if(f){f.value='';
 </script>
 <script>setTimeout(function(){if(!window.cmV){window.cmFalhou=1;if(typeof tab!=="undefined"&&tab==="cm")render()}},6000)</script>
 
+<script>
+/* Cabeçalho: some ao rolar para baixo, volta ao rolar para cima */
+(function(){
+  var tp=document.getElementById('tp'); if(!tp) return;
+  var last=0, acc=0, hidden=false;
+  function setHidden(v){
+    if(v===hidden) return; hidden=v;
+    tp.classList.toggle('tp-off',v);
+    tp.style.marginBottom = v ? ('-'+(tp.offsetHeight+14)+'px') : '';
+  }
+  function onScroll(e){
+    var t=e.target, y=(t===document||t===document.documentElement||t===document.body||t===window)?(window.scrollY||document.documentElement.scrollTop):(t.scrollTop||0);
+    if(y<=24){ acc=0; setHidden(false); last=y; return; }
+    var d=y-last; last=y;
+    if(Math.abs(d)<2) return;
+    acc = (Math.sign(d)===Math.sign(acc)) ? acc+d : d;
+    if(acc>28) setHidden(true);
+    else if(acc<-18) setHidden(false);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true, capture:true});
+})();
+</script>
 </body></html>
