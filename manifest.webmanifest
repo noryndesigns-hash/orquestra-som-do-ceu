@@ -1,17 +1,18 @@
 {
-  "name": "Orquestra Som do Céu — Gestão de Presença",
+  "name": "Orquestra Som do Céu",
   "short_name": "Som do Céu",
-  "description": "Chamada, frequência, aniversários e relatórios da Orquestra Som do Céu.",
-  "lang": "pt-BR",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Gestão de Integrantes da Orquestra Som do Céu",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b1956",
-  "theme_color": "#0b1956",
+  "background_color": "#000002",
+  "theme_color": "#0a1030",
+  "lang": "pt-BR",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/pwa/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
