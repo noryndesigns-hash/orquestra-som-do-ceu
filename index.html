@@ -1726,6 +1726,7 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px color-
 :root[data-theme=dark] .al-ic.red,:root:not([data-theme=light]) .al-ic.red{color:#ff8a8a}
 :root[data-theme=dark] .al-ic.amber,:root:not([data-theme=light]) .al-ic.amber{color:#f5c451}
 .cm-keys{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;margin:0 0 8px;background:#f4f7fc;border:1px solid #dbe3f0;border-radius:10px;font-size:13px}.cm-keys-t{font-weight:700;color:#1e3a5f;margin-right:4px}.cm-chip{background:#fff;border:1px solid #c9d3e6;border-radius:6px;padding:3px 8px;color:#334155}.cm-chip b{color:#1e3a5f}.cm-help{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}.cm-help-box{background:#fff;color:#0f172a;border-radius:14px;padding:18px 20px;width:min(520px,94vw);max-height:86vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.35)}.cm-help-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.cm-help-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}.cm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cbd5e1;margin:0 3px}.cm-dot.on{background:#1e3a5f}.cm-keytab td{padding:5px 8px;border-bottom:1px solid #eef2f7;font-size:14px}.cm-keytab td:first-child{white-space:nowrap;color:#1e3a5f}
+.cm-glab{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:#64748b;margin:0 2px 0 10px}
 </style><style>
 .fm-pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cv-b{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
@@ -4198,19 +4199,20 @@ function cmV(){setTimeout(()=>{mount();refreshPreview()},0);const TAB=CM.uiTab||
    <button class="ms-btn" data-a="cm2Import">Importar</button>
   </div>
   <div class="ms-bar ${TAB==='notas'?'':'cm-hide'}">
-   <span class="ms-hint">Entrada de notas:</span>
+   <span class="cm-glab">Entrada</span>
    <button class="ms-btn ${CM.tool==='nota'?'on':''}" data-a="cm2NoteInput" title="N">Notas (N)</button>
-   ${durBtns}
+   <span class="cm-glab">Figura</span>${durBtns}
    <button class="ms-btn ${CM.tool==='pausa'?'on':''}" data-a="cm2Rest" title="R">Pausa (R)</button>
    <button class="ms-btn ${CM.dotted?'on':''}" data-a="cm2Dot" title=".">Ponto (.)</button>
    <button class="ms-btn ${CM.voice===2?'on':''}" data-a="cm2Voice" title="Voz 2 do compasso (tecla V)">Voz 2 (V)</button>
    <select id="cm2tup" title="Quiáltera (Ctrl+3, Ctrl+5, Ctrl+6, Ctrl+7)" style="max-width:240px;height:36px;border:1px solid #c9d3e6;border-radius:7px;padding:0 6px;background:#fff;font-size:14px">${[['','Sem quiáltera'],[3,'Tercina (3:2)'],[5,'Quintina (5:4)'],[6,'Sextina (6:4)'],[7,'Septina (7:4)']].map(([v,l])=>`<option value="${v}" ${(CM.nextTup||'')===v?'selected':''}>${l}</option>`).join('')}</select>
-   <button class="ms-btn" data-a="cm2Acc" data-v="1" title="Sustenido">♯</button>
+   <span class="cm-glab">Acidente</span><button class="ms-btn" data-a="cm2Acc" data-v="1" title="Sustenido">♯</button>
    <button class="ms-btn" data-a="cm2Acc" data-v="-1" title="Bemol">♭</button>
    <button class="ms-btn" data-a="cm2Acc" data-v="0" title="Bequadro">♮</button>
    <button class="ms-btn ${CM.chordMode?'on':''}" data-a="cm2Chord" title="Acorde">Acorde</button>
    <button class="ms-btn ${CM.tool==='apagar'?'on':''}" data-a="cm2Erase" title="Delete">Apagar</button><button class="ms-btn ${CM.tool==='selecionar'?'on':''}" data-a="cm2SelTool" title="Clique em notas para selecionar; Shift+clique seleciona várias">Selecionar notas</button>${CM.tool==='selecionar'?`<span class="ms-hint">${(CM.noteSel||[]).length} nota(s)</span>`:''}${(CM.noteSel&&CM.noteSel.length)?`<button class="ms-btn danger" data-a="cm2DelNotes">Apagar seleção</button><button class="ms-btn" data-a="cm2NSemUp">Semitom ▲</button><button class="ms-btn" data-a="cm2NSemDn">Semitom ▼</button><button class="ms-btn" data-a="cm2NGrauUp">Grau ▲</button><button class="ms-btn" data-a="cm2NGrauDn">Grau ▼</button>`:''}
    <span style="flex:1"></span>
+   <span class="cm-glab">Edição</span>
    <button class="ms-btn" data-a="cm2Undo" ${CM.undo.length?'':'disabled'} title="Ctrl+Z">↶ Desfazer</button>
    <button class="ms-btn" data-a="cm2Redo" ${CM.redo.length?'':'disabled'} title="Ctrl+Y">↷ Refazer</button>
    <button class="ms-btn" data-a="cm2Copy">Copiar compasso</button>
@@ -4275,7 +4277,7 @@ function cmV(){setTimeout(()=>{mount();refreshPreview()},0);const TAB=CM.uiTab||
     </div>
     <div class="${TAB==='trecho'?'':'cm-hide'}">
     <h4>Trecho</h4>
-    <div class="ms-hint">Compassos ${selRange()[0]+1} a ${selRange()[1]+1} (${selRange()[1]-selRange()[0]+1}). Shift+clique num compasso estende o trecho; clique simples volta a um compasso.</div>
+    <div class="ms-hint">Compassos ${selRange()[0]+1} a ${selRange()[1]+1} (${selRange()[1]-selRange()[0]+1}). Shift+clique estende o trecho.</div>
     <div class="ms-row"><button class="ms-btn" data-a="cm2CopyRange">Copiar trecho</button><button class="ms-btn" data-a="cm2PasteRange">Colar aqui</button><button class="ms-btn danger" data-a="cm2DelRange">Excluir trecho</button></div>
     <div class="ms-row"><button class="ms-btn" data-a="cm2TrUp1" title="Sobe um grau na escala, na pauta ativa">Grau ▲</button><button class="ms-btn" data-a="cm2TrDn1" title="Desce um grau na escala, na pauta ativa">Grau ▼</button><button class="ms-btn" data-a="cm2TrUp8" title="Sobe uma oitava, na pauta ativa">Oitava ▲</button><button class="ms-btn" data-a="cm2TrDn8" title="Desce uma oitava, na pauta ativa">Oitava ▼</button><button class="ms-btn" data-a="cm2TrSemUp" title="Sobe um semitom, na pauta ativa">Semitom ▲</button><button class="ms-btn" data-a="cm2TrSemDn" title="Desce um semitom, na pauta ativa">Semitom ▼</button></div>
     </div>
@@ -4294,7 +4296,7 @@ function cmV(){setTimeout(()=>{mount();refreshPreview()},0);const TAB=CM.uiTab||
     <h4>Andamento e fórmula (compasso ${curMi()+1})</h4>
     <div class="ms-row"><input id="cm2barTempo" type="number" min="20" max="300" placeholder="BPM" value="${bmCur().tempo||''}" style="width:80px;height:36px;border:1px solid #c9d3e6;border-radius:7px;padding:0 6px"><button class="ms-btn" data-a="cm2SetTempo">Definir BPM</button><button class="ms-btn" data-a="cm2ClearTempo">Herdar</button></div>
     <div class="ms-row"><select id="cm2barTs" style="height:36px;border:1px solid #c9d3e6;border-radius:7px;padding:0 6px;background:#fff">${[['','Herdar fórmula'],['2/4','2/4'],['3/4','3/4'],['4/4','4/4'],['5/4','5/4'],['2/2','2/2'],['3/8','3/8'],['6/8','6/8'],['7/8','7/8'],['9/8','9/8'],['12/8','12/8']].map(([v,l])=>'<option value="'+v+'" '+((bmCur().ts?bmCur().ts.b+'/'+bmCur().ts.u:'')===v?'selected':'')+'>'+l+'</option>').join('')}</select></div>
-    <div class="ms-hint">Andamento e fórmula valem a partir deste compasso, até a próxima mudança. Compassos com mais ou menos tempos que a fórmula aparecem como incompletos na Análise.</div>
+    <div class="ms-hint">Valem a partir deste compasso, até a próxima mudança.</div>
     <h4>Quebras (compasso ${curMi()+1})</h4>
     <div class="ms-row"><button class="ms-btn ${bmCur().lb?'on':''}" data-a="cm2BrkLine" title="Começar uma nova linha neste compasso">Nova linha</button><button class="ms-btn ${bmCur().pb?'on':''}" data-a="cm2BrkPage" title="Marca quebra de página (vai para o MusicXML como new-page)">Nova página</button></div>
     <div class="ms-hint">A nova linha aparece na notação e na impressão. A quebra de página fica marcada no MusicXML, mas a impressão ainda pagina automaticamente.</div>
@@ -4302,7 +4304,7 @@ function cmV(){setTimeout(()=>{mount();refreshPreview()},0);const TAB=CM.uiTab||
     <div class="${TAB==='texto'?'':'cm-hide'}">
     <h4>Cifras (compasso ${curMi()+1})</h4>
     <textarea id="cm2chd" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #c9d3e6;border-radius:7px;padding:6px;font:inherit" placeholder="Ex.: C _ G7 Am">${esc((()=>{const a=(active().measures[curMi()]||[]).filter(n=>!n.rest&&vOfN(n)===1).map(n=>n.ch||'_');while(a.length&&a[a.length-1]==='_')a.pop();return a.join(' ')})())}</textarea>
-    <div class="ms-hint">Uma cifra por nota, separadas por espaço (_ pula a nota). Vale para a pauta ativa.</div>
+    <div class="ms-hint">Uma cifra por nota, separadas por espaço. _ pula.</div>
     <div class="ms-row"><button class="ms-btn" data-a="cm2Chords">Aplicar cifras</button></div>
     <h4>Letra</h4>
     <textarea id="cm2lyr2" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #c9d3e6;border-radius:7px;padding:6px;font:inherit;margin-top:4px" placeholder="Estrofe 2 (opcional)">${esc(lyricText(active(),"ly2"))}</textarea>
@@ -4321,7 +4323,7 @@ function cmV(){setTimeout(()=>{mount();refreshPreview()},0);const TAB=CM.uiTab||
    <span style="flex:1"></span>
    <span id="cmst">${esc(CM.status)}</span>
   </div>
-  <p class="ms-hint">Atalhos: N notas · 1–6 duração · R pausa · . ponto · letras A–G entram notas · setas ↑↓ altura · Del apaga · Espaço reproduz/para · Ctrl+S salva · Ctrl+P imprime. Reprodução com alphaTab (MPL-2.0, alphatab.net).</p>
+  <p class="ms-hint">Reprodução com alphaTab (MPL-2.0, alphatab.net).</p>
  </section>`;}
 
  window.cmV=function(){return cmV()};
