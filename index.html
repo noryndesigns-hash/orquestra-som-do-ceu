@@ -1820,6 +1820,10 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px color-
 .card.k{transition:transform .35s var(--spring,ease),box-shadow .35s ease}
 .card.k:hover{transform:translateY(-4px) scale(1.01)}
 @media (prefers-reduced-motion:reduce){.g>.card.k,.card.k::after,.card.k:hover::after{animation:none!important}.card.k{transition:none!important}}
+
+/* ===== Cards de resumo: dourado sempre visível ===== */
+.card.k::before{opacity:1!important;transition:none!important}
+.card.k{background:radial-gradient(circle at 100% 0%,rgba(246,210,122,.42),rgba(246,210,122,0) 60%),linear-gradient(135deg,var(--c1),var(--c2))!important}
 </style><style>
 .fm-pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cv-b{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
