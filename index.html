@@ -1791,6 +1791,13 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px color-
 .dt.x .dt-i{background:linear-gradient(135deg,#6b7594,#a3adc7)!important;box-shadow:none!important}
 .dt.h{background:linear-gradient(160deg,rgba(63,224,160,.20),rgba(255,255,255,.04)),var(--gl2)!important}
 .dt.h b{color:#0b6b4a}
+
+/* ===== Cards de resumo: paleta única (azul do logo) ===== */
+.g>.card.k:nth-child(odd){--c1:#0c2a6e;--c2:#1f6fd1}
+.g>.card.k:nth-child(even){--c1:#1733ba;--c2:#22abe2}
+.g>.card.k:nth-child(5n+1),.g>.card.k:nth-child(5n+2),.g>.card.k:nth-child(5n+3),.g>.card.k:nth-child(5n+4),.g>.card.k:nth-child(5n+5){--c1:#0c2a6e;--c2:#1f6fd1}
+.g>.card.k:nth-child(even){--c1:#1733ba;--c2:#22abe2}
+.card.k small{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important}
 </style><style>
 .fm-pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cv-b{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
