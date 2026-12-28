@@ -1850,6 +1850,63 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px color-
 /* ===== Cabeçalho que se esconde ao rolar ===== */
 #tp{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease,margin-bottom .45s cubic-bezier(.22,1,.36,1)!important;will-change:transform}
 #tp.tp-off{transform:translateY(calc(-100% - 24px));opacity:0;pointer-events:none}
+
+/* ===== Menu da conta: fundo sólido e organizado ===== */
+#am{background:#ffffff!important;border:1px solid rgba(11,25,86,.10)!important;box-shadow:0 26px 60px rgba(11,25,86,.28),0 2px 6px rgba(11,25,86,.10)!important;padding:14px!important;border-radius:22px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important}
+:root[data-theme=dark] #am{background:#131c35!important;border-color:rgba(255,255,255,.10)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #am{background:#131c35!important;border-color:rgba(255,255,255,.10)!important}}
+#am .mh2{padding:6px 6px 14px;margin-bottom:8px;gap:14px}
+#am .mh2 b{display:block;font-size:16px;color:var(--tx);line-height:1.25}
+#am .mh2 small{font-size:12.5px;line-height:1.35}
+#am button{padding:12px 14px;min-height:48px;font-size:15px;font-weight:600;border-radius:14px;gap:14px}
+#am button svg,#am button .ico{width:20px;height:20px;flex:none;color:var(--bl)}
+#am button:hover{background:var(--sb)}
+#am button[data-a=xout]{color:#d64545;margin-top:6px}
+#am button[data-a=xout] svg,#am button[data-a=xout] .ico{color:#d64545}
+#am p{text-align:center;margin:12px 0 2px;font-size:12px;color:var(--mu)}
+
+/* ===== Gráfico de aniversários: fundo sólido e legível ===== */
+.card.bdy{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:var(--tx)!important;border:1px solid var(--bd)!important;padding:20px 22px 14px!important;box-shadow:0 14px 34px rgba(11,25,86,.14)!important}
+.card.bdy h3{color:var(--tx)!important;font-size:18px;margin:0 0 8px}
+.card.bdy .vb i{background:linear-gradient(180deg,#3b8fe6,#1733ba)!important;opacity:1!important;box-shadow:0 6px 14px rgba(23,51,186,.22)}
+.card.bdy .vb b{color:var(--tx)!important;font-size:12px;font-weight:700}
+.card.bdy .vb span{color:var(--mu)!important;font-size:11px}
+
+/* ===== Central Musical: visual completo + modo escuro ===== */
+.ms{color:var(--tx)!important;gap:10px}
+.ms-title{font-size:18px;letter-spacing:-.01em;color:var(--tx)}
+.ms-bar{background:var(--gl)!important;border:1px solid var(--ln)!important;border-radius:16px!important;padding:10px 12px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 18px rgba(11,25,86,.06)}
+.ms-hint,.ms-field,.ms-field span{color:var(--mu)!important}
+.ms-ok{color:#0f9d6b!important;font-weight:600}
+.ms-warn{color:#d64545!important;font-weight:600}
+.ms-panel{background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:18px!important;padding:14px!important;box-shadow:0 8px 22px rgba(11,25,86,.08);color:var(--tx)}
+.ms-panel h4{color:var(--tx);margin:4px 0 6px;font-size:14px}
+.ms-score{background:#fbfcff!important;color:#1c2b4a!important;border:1px solid var(--bd)!important;border-radius:18px!important;padding:14px!important;min-height:280px;box-shadow:0 10px 28px rgba(11,25,86,.10)}
+.ms-btn{background:var(--sb)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:12px!important;padding:8px 14px!important;min-height:38px;font-weight:600;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.ms-btn:hover:not(:disabled){background:var(--card)!important;border-color:var(--bl)!important;transform:translateY(-1px);box-shadow:0 6px 14px rgba(11,25,86,.10)}
+.ms-btn.on,.ms-btn.primary{background:linear-gradient(135deg,var(--bl),var(--sk))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 18px rgba(23,51,186,.28)}
+.ms-btn.danger{color:#d64545!important}
+.ms-btn:disabled{opacity:.45!important}
+.ms-dur{background:var(--sb)!important;color:var(--tx)!important;border:1px solid var(--bd)!important;border-radius:12px!important;min-height:42px;transition:transform .2s,box-shadow .2s}
+.ms-dur:hover{transform:translateY(-1px)}
+.ms-dur.on{background:linear-gradient(135deg,var(--bl),var(--sk))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 18px rgba(23,51,186,.3)}
+.cm-tabs{border-bottom:1px solid var(--bd)!important;gap:4px!important;margin:0 0 10px!important}
+.cm-tabs button{color:var(--mu)!important;border-radius:12px 12px 0 0;padding:10px 16px!important;font-size:14px!important}
+.cm-tabs button:hover{color:var(--tx)!important;background:var(--sb)!important}
+.cm-tabs button.on{color:var(--bl)!important;border-bottom-color:var(--bl)!important;background:transparent!important;font-weight:700}
+.cm-keys{background:var(--gl)!important;border:1px solid var(--ln)!important;border-radius:14px!important}
+.cm-keys-t{color:var(--bl)!important}
+.cm-chip{background:var(--card)!important;border:1px solid var(--bd)!important;color:var(--tx)!important;border-radius:8px!important}
+.cm-chip b{color:var(--bl)!important}
+.cm-help-box{background:var(--card)!important;color:var(--tx)!important;border:1px solid var(--bd)}
+.cm-help-h b{color:var(--tx)}
+.cm-keytab td{border-bottom:1px solid var(--bd)!important;color:var(--tx)!important}
+.cm-keytab td:first-child{color:var(--bl)!important}
+.cm-dot{background:var(--bd)!important}.cm-dot.on{background:var(--bl)!important}
+
+/* ===== Partitura: folha de papel no estilo MuseScore (sempre clara) ===== */
+#cmpautawrap{background:#fdfdfb!important;border-radius:6px;box-shadow:inset 0 0 0 1px #e5e7eb,0 6px 18px rgba(0,0,0,.08);padding:6px}
+.ms-score{background:#f3f4f6!important;border:1px solid #d1d5db!important;padding:18px!important}
 </style><style>
 .fm-pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cv-b{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
@@ -4436,7 +4493,7 @@ function cmV(){setTimeout(()=>{mount();refreshPreview()},0);const TAB=CM.uiTab||
  let prevT=null;
  function refreshPreview(){clearTimeout(prevT);prevT=setTimeout(mountView,300)}
  async function mountView(){const el=document.getElementById('cmpreview');if(!el)return;try{const at=await loadAlpha();if(CM.viewApi){try{CM.viewApi.destroy()}catch(_){}}el.innerHTML='';
-  const api=new at.AlphaTabApi(el,{core:{fontDirectory:AT_BASE+'font/',useWorkers:false,tex:true,enableLazyLoading:false,tracks:'all'},display:{layoutMode:'page'},player:{enablePlayer:false},notation:{displayTranspositionPitches:CM.tracks.map(t=>t.transpose||0)}});
+  const api=new at.AlphaTabApi(el,{core:{fontDirectory:AT_BASE+'font/',useWorkers:false,tex:true,enableLazyLoading:false,tracks:'all'},display:{layoutMode:'page',padding:[28,28,28,28],resources:{mainGlyphColor:'#111827',secondaryGlyphColor:'#6b7280',staffLineColor:'#1f2937',barNumberColor:'#6b7280',scoreInfoColor:'#111827'}},player:{enablePlayer:false},notation:{elements:{scoreTitle:true,scoreArtist:true,trackNames:true},displayTranspositionPitches:CM.tracks.map(t=>t.transpose||0)}});
   CM.viewApi=api; CM.viewMulti=false;
   api.renderFinished.on(()=>{if(!CM.viewMulti&&api.score&&api.score.tracks.length>1){CM.viewMulti=true;api.renderTracks(api.score.tracks)}});
   api.beatMouseDown.on(beat=>selBeat(beat));
@@ -4624,7 +4681,7 @@ function letterEntry(L){const t=active();const cap=CM.timeBeats*(4/CM.timeUnit);
  function midiExport(){readFields();const vlq=n=>{let b=[n&127];while((n>>=7))b.unshift((n&127)|128);return b;};const chunk=ev=>[0x4d,0x54,0x72,0x6b,(ev.length>>>24)&255,(ev.length>>>16)&255,(ev.length>>>8)&255,ev.length&255,...ev];const chunks=[];const po=playOrder(Math.max(1,...CM.tracks.map(t=>t.measures.length)));const offm=[];let accm=0;po.forEach(mi=>{offm.push(accm);accm+=Math.round(capAt(mi)*480)});const mev=[];po.forEach((mi,oi)=>{const bm=(CM.barMeta&&CM.barMeta[mi])||{};if(oi===0||bm.tempo){const us=Math.round(60000000/tempoAt(mi));mev.push({t:offm[oi],b:[0xff,0x51,3,(us>>>16)&255,(us>>>8)&255,us&255]})}if(oi===0||bm.ts){const tt=tsAt(mi);mev.push({t:offm[oi],b:[0xff,0x58,4,tt.b,Math.round(Math.log2(tt.u)),24,8]})}});mev.sort((a,b)=>a.t-b.t);const metaBytes=[];let lastT=0;mev.forEach(e=>{metaBytes.push(...vlq(e.t-lastT),...e.b);lastT=e.t});metaBytes.push(0,0xff,0x2f,0);chunks.push(chunk(metaBytes));CM.tracks.forEach((t,ti)=>{let ch=ti%15;if(ch>=9)ch++;let events=[{t:0,data:[0xc0|ch,Math.max(0,Math.min(127,t.program||0))]}];const order=playOrder(t.measures.length);const offs=[];let acc=0;order.forEach((mi,oi)=>{offs.push(acc);acc+=Math.round(capAt(mi)*480)});order.forEach((mi,oi)=>{const arr=t.measures[mi]||[];[1,2].forEach(vv=>{let pos=offs[oi];arr.forEach(n=>{if((n.v===2?2:1)!==vv)return;let dur=(BEATS[n.d]||1)*(n.dotted?1.5:1)*(n.tup?n.tup.m/n.tup.n:1)*480;if(!n.rest){let p=n.p,steps=[0,2,4,5,7,9,11],midi=(Math.floor(p/7)+1)*12+steps[((p%7)+7)%7]+(n.accidental||0);midi=Math.max(0,Math.min(127,midi));events.push({t:Math.round(pos),data:[0x90|ch,midi,Math.round(96*(t.volume??85)/100)]},{t:Math.round(pos+dur),data:[0x80|ch,midi,0]});}pos+=dur;});});});events.sort((a,b)=>a.t-b.t);let ev=[],last=0;events.forEach(e=>{ev.push(...vlq(Math.max(0,e.t-last)),...e.data);last=e.t;});ev.push(0,0xff,0x2f,0);chunks.push(chunk(ev));});let header=[0x4d,0x54,0x68,0x64,0,0,0,6,0,1,(chunks.length>>8)&255,chunks.length&255,1,224];download(new Uint8Array([...header,...chunks.flat()]),'partitura.mid','audio/midi');}
  async function loadAlpha(){if(!CM.at)CM.at=await import(AT_BASE+'alphaTab.mjs');return CM.at;}
  function hidden(){let e=document.getElementById('cmhid');if(!e){e=document.createElement('div');e.id='cmhid';e.style.cssText='position:fixed;left:-10000px;top:0;width:1100px;height:800px;overflow:hidden;pointer-events:none';document.body.appendChild(e);}return e;}
- async function apiReady(){if(CM.api)return CM.api;let at=await loadAlpha();CM.api=new at.AlphaTabApi(hidden(),{core:{fontDirectory:AT_BASE+'font/',useWorkers:false,tex:true,enableLazyLoading:false},display:{layoutMode:'page'},player:{enablePlayer:true,soundFont:AT_BASE+'soundfont/sonivox.sf2'}});CM.api.error.on(e=>{CM.lastErr=e?.message||String(e);status('Erro de reprodução: '+CM.lastErr,true);});CM.api.renderFinished.on(()=>{CM.renderOk=true;});CM.api.playerReady.on(()=>{CM.soundOk=true;});wireSound(CM.api);return CM.api;}
+ async function apiReady(){if(CM.api)return CM.api;let at=await loadAlpha();CM.api=new at.AlphaTabApi(hidden(),{core:{fontDirectory:AT_BASE+'font/',useWorkers:false,tex:true,enableLazyLoading:false},display:{layoutMode:'page',padding:[28,28,28,28],resources:{mainGlyphColor:'#111827',secondaryGlyphColor:'#6b7280',staffLineColor:'#1f2937',barNumberColor:'#6b7280',scoreInfoColor:'#111827'}},notation:{elements:{scoreTitle:true,scoreArtist:true,trackNames:true}},player:{enablePlayer:true,soundFont:AT_BASE+'soundfont/sonivox.sf2'}});CM.api.error.on(e=>{CM.lastErr=e?.message||String(e);status('Erro de reprodução: '+CM.lastErr,true);});CM.api.renderFinished.on(()=>{CM.renderOk=true;});CM.api.playerReady.on(()=>{CM.soundOk=true;});wireSound(CM.api);return CM.api;}
  async function renderHidden(){let api=await apiReady();CM.renderOk=false;CM.soundOk=false;CM.lastErr=null;try{api.settings.notation.displayTranspositionPitches=CM.tracks.map(t=>t.transpose||0);api.updateSettings()}catch(_){}hookBreaks(api);api.tex(alphaTex());for(let i=0;i<160&&!CM.renderOk&&!CM.lastErr;i++)await new Promise(r=>setTimeout(r,50));if(CM.renderOk&&api.score){CM.renderOk=false;CM.lastErr=null;api.renderTracks(api.score.tracks);for(let i=0;i<160&&!CM.renderOk&&!CM.lastErr;i++)await new Promise(r=>setTimeout(r,50));}if(CM.renderOk)applyMixer(api);return CM.renderOk;}
  function applyMixer(api){const trs=(api.score&&api.score.tracks)||[];CM.tracks.forEach((t,i)=>{const tr=trs[i];if(!tr)return;try{api.changeTrackMute([tr],!!t.muted);api.changeTrackSolo([tr],!!t.solo);api.changeTrackVolume([tr],(t.volume??85)/100);}catch(_){}});}
  function stopMetro(){if(CM.metroTimer){clearInterval(CM.metroTimer);CM.metroTimer=null;}CM.metroBeat=0;}
