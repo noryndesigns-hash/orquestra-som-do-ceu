@@ -1761,6 +1761,14 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px color-
 .cm-glab{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:#64748b;margin:0 2px 0 10px}
 
 
+
+/* ===== Cards de resumo: texto sem estourar + visual atualizado ===== */
+.card.k{position:relative;overflow:hidden;min-width:0;min-height:128px;display:flex;flex-direction:column;gap:2px;padding:18px 18px 16px!important;background:linear-gradient(160deg,rgba(34,171,226,.20),rgba(255,255,255,.05)),var(--gl)!important;border:1px solid var(--ln)!important}
+.card.k::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--bl),var(--sk));z-index:1}
+.card.k small{color:var(--mu)!important;font-size:11.5px!important;font-weight:700;text-transform:uppercase;letter-spacing:.06em;line-height:1.3;overflow-wrap:anywhere;word-break:normal}
+.card.k b{font:700 clamp(20px,1.85vw,26px)/1.15 Rubik,sans-serif!important;color:var(--bl)!important;-webkit-text-fill-color:var(--bl)!important;overflow-wrap:anywhere;word-break:normal;max-width:100%;margin:4px 0 2px}
+.card.k span{color:var(--mu)!important;font-size:12.5px!important;line-height:1.4;overflow-wrap:anywhere}
+.card.k:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(11,25,86,.18)}
 </style><style>
 .fm-pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cv-b{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
