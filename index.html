@@ -1847,7 +1847,7 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px color-
 
 /* ===== Cabeçalho que se esconde ao rolar ===== */
 #tp{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease,margin-bottom .45s cubic-bezier(.22,1,.36,1)!important;will-change:transform}
-#tp.tp-off{transform:translateY(calc(-100% - 24px));opacity:0;pointer-events:none}
+#tp{max-height:260px;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1),margin .45s cubic-bezier(.22,1,.36,1),padding .45s cubic-bezier(.22,1,.36,1),opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1)!important}#tp.tp-off{max-height:0!important;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;border-width:0!important;opacity:0;transform:translateY(-12px);pointer-events:none}
 
 /* ===== Menu da conta: fundo sólido e organizado ===== */
 #am{background:#ffffff!important;border:1px solid rgba(11,25,86,.10)!important;box-shadow:0 26px 60px rgba(11,25,86,.28),0 2px 6px rgba(11,25,86,.10)!important;padding:14px!important;border-radius:22px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:1!important}
@@ -4897,7 +4897,6 @@ document.addEventListener('dblclick',e=>{const svg=e.target&&e.target.closest&&e
   function setHidden(v){
     if(v===hidden) return; hidden=v;
     tp.classList.toggle('tp-off',v);
-    tp.style.marginBottom = v ? ('-'+(tp.offsetHeight+14)+'px') : '';
   }
   function onScroll(e){
     var t=e.target, y=(t===document||t===document.documentElement||t===document.body||t===window)?(window.scrollY||document.documentElement.scrollTop):(t.scrollTop||0);
