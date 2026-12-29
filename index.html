@@ -1950,6 +1950,26 @@ h2{color:var(--tx)}
   .ms-btn,.ms-dur{min-height:44px!important}
   #ck,.ck-box,[class*=ck-banner]{max-height:46vh;overflow:auto}
 }
+
+/* ===== Cards de resumo: brancos com degradê dourado, números em azul animado ===== */
+@keyframes kBlend{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+:root .g>.card.k,:root .card.k{background:radial-gradient(circle at 100% 0%,rgba(246,210,122,.42),rgba(246,210,122,0) 58%),linear-gradient(160deg,#ffffff,#fbf7ea)!important;border:1px solid rgba(199,148,39,.28)!important;box-shadow:0 12px 30px rgba(11,25,86,.12),inset 0 1px 0 rgba(255,255,255,.9)!important;color:#1e3a8a!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.card.k small,.card.k span{color:#1e3a8a!important;-webkit-text-fill-color:#1e3a8a!important}
+.card.k small{opacity:.85}
+.card.k b{color:#1733ba!important;-webkit-text-fill-color:transparent!important;background:linear-gradient(90deg,#1733ba,#22abe2,#3b82f6,#1733ba);background-size:250% auto;-webkit-background-clip:text;background-clip:text;animation:kBlend 4s ease-in-out infinite;text-shadow:none!important}
+@media (prefers-reduced-motion:reduce){.card.k b{animation:none}}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){.card.k b{-webkit-text-fill-color:#1733ba!important;background:none!important}}
+:root:not([data-theme=light]) .card.k,:root[data-theme=dark] .card.k{color:#1e3a8a!important}
+.card.k b{font-size:clamp(18px,1.55vw,22px)!important;overflow-wrap:normal!important;word-break:normal!important}
+
+/* ===== Resumo da Frequência: texto branco sobre o degradê azul ===== */
+.fr-hero h3,.fr-hero p,.fr-hero .big span,.fr-hero .big,.fr-hero small,.fr-hero div:not(.big div){color:#fff!important;-webkit-text-fill-color:#fff!important}
+.fr-hero .big div{color:#f6e3ae!important;-webkit-text-fill-color:#f6e3ae!important}
+.fr-hero h3{text-shadow:0 1px 10px rgba(0,20,60,.25)}
+/* ===== Menu lateral: rótulos alinhados à esquerda, sem quebra ===== */
+#nv button{white-space:nowrap}
+#nv button>span:not(:first-child){text-align:left;white-space:nowrap;flex:1;min-width:0}
+#nv button em{display:block;text-align:left!important;white-space:nowrap;flex:1;min-width:0;font-style:normal;line-height:1.2}
 </style><style>
 .fm-pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cv-b{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
