@@ -1922,6 +1922,11 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 3px color-
 .cm-ctx button:hover{background:var(--sb);color:var(--bl)}
 .cm-ctx hr{border:0;border-top:1px solid var(--bd);margin:5px 4px}
 #cmtit{cursor:text}
+
+/* ===== Partitura: uma única folha, sem camadas extras ===== */
+.ms-score{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important}
+#cmpautawrap{background:#fdfdfb!important;border:1px solid #e5e7eb!important;border-radius:16px!important;box-shadow:0 10px 26px rgba(11,25,86,.10)!important;padding:18px 20px!important;min-height:0!important}
+#cmpautawrap svg{display:block}
 </style><style>
 .fm-pre{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .cv-b{padding:9px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
@@ -3990,7 +3995,7 @@ Object.assign(AC,{
 /* Central Musical 2.0 — editor de partituras multi-instrumento */
 (function(){
  const AT_BASE='https://cdn.jsdelivr.net/npm/@coderline/alphatab@1.9.0/dist/'
-let SF_PICK=null;async function pickSoundFont(){if(SF_PICK)return SF_PICK;try{const r=await fetch('/soundfont/sonivox.sf2',{method:'HEAD',cache:'force-cache'});if(r.ok){SF_PICK=location.origin+'/soundfont/sonivox.sf2';return SF_PICK}}catch(_){}SF_PICK=AT_BASE+'soundfont/sonivox.sf2';return SF_PICK};
+let SF_PICK=null;async function pickSoundFont(){if(SF_PICK)return SF_PICK;try{const r=await fetch(AT_BASE+'soundfont/sonivox.sf2',{method:'HEAD',cache:'force-cache'});if(r.ok){SF_PICK=location.origin+AT_BASE+'soundfont/sonivox.sf2';return SF_PICK}}catch(_){}SF_PICK=AT_BASE+'soundfont/sonivox.sf2';return SF_PICK};
  const DB='central-musical',STORE='rascunhos',KEY='rascunho-atual';
  const BEATS={1:4,2:2,4:1,8:.5,16:.25,32:.125};
  const DUR={1:'Semibreve',2:'Mínima',4:'Semínima',8:'Colcheia',16:'Semicolcheia',32:'Fusa'};
