@@ -3994,7 +3994,7 @@ Object.assign(AC,{
 <script>
 /* Central Musical 2.0 — editor de partituras multi-instrumento */
 (function(){
- const AT_BASE='https://cdn.jsdelivr.net/npm/@coderline/alphatab@1.9.0/dist/'
+ const AT_BASE='/alphatab/'
 let SF_PICK=null;async function pickSoundFont(){if(SF_PICK)return SF_PICK;try{const r=await fetch(AT_BASE+'soundfont/sonivox.sf2',{method:'HEAD',cache:'force-cache'});if(r.ok){SF_PICK=location.origin+AT_BASE+'soundfont/sonivox.sf2';return SF_PICK}}catch(_){}SF_PICK=AT_BASE+'soundfont/sonivox.sf2';return SF_PICK};
  const DB='central-musical',STORE='rascunhos',KEY='rascunho-atual';
  const BEATS={1:4,2:2,4:1,8:.5,16:.25,32:.125};
