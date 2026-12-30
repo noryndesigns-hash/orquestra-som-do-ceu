@@ -2134,6 +2134,10 @@ dialog{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:to
 </style><style>
 /* Esqueleto: nenhuma animação (inclui o contêiner .sk-root, seus filhos e pseudo-elementos) */
 .sk-root,.sk-root *,.sk-root::before,.sk-root::after,.sk-root *::before,.sk-root *::after,.sk,.sk::before,.sk::after{animation:none!important;transition:none!important}
+</style><style>
+/* Menu da conta dentro da folha inferior (mobile): sem posicionamento flutuante do cabeçalho */
+#dg #am{position:static!important;top:auto!important;left:auto!important;right:auto!important;width:100%!important;max-height:none!important;transform:none!important;opacity:1!important;visibility:visible!important;display:block!important;margin:0!important;padding:4px 4px 12px!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;z-index:auto!important;overflow:visible!important}
+#dg #am button{width:100%!important}
 </style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
@@ -2682,7 +2686,7 @@ Object.assign(AC,{am:()=>{if(matchMedia('(max-width:700px)').matches){AMO=false;
 Object.assign(CCP,{pf(){const s=(k,l,o)=>`<label>${l}<select data-pk=${k}>${o.map(([v,t])=>`<option value=${v} ${PREF[k]==v?'selected':''}>${t}</option>`).join('')}</select></label>`;return`<div class=card><h3>Preferências deste aparelho</h3><p><small class=mu>Valem só para você, neste navegador, e são lembradas nas próximas visitas. Em “Automático”, vale o tema padrão do grupo (definido em Ajustes).</small></p><div class=fg>${s('theme','Tema',[['auto','Automático'],['light','Claro'],['dark','Escuro']])}${s('motion','Animações',[['full','Completas'],['reduced','Reduzidas']])}${s('glass','Efeito vidro e desfoque',[['on','Ativado'],['off','Desativado (mais leve)']])}${s('size','Tamanho do texto',[['normal','Normal'],['big','Grande']])}</div></div><div class=card><h3>Efeitos sonoros</h3><p><small class=mu>Cliques, trocas de aba, respostas da IA e avisos. Valem só para este aparelho.</small></p><div class=sv-row><button class="mp-chip mp-som${SOM.on?' on':''}" data-a=somTog>${SOM.on?'Ligados':'Desligados'}</button></div><label class=sv-lab>Volume <b id=somvN>${SOM.vol}%</b><input type=range id=somv min=0 max=100 step=5 value=${SOM.vol} class=sv-range></label></div><div class=card><h3>Privacidade</h3><p><small class=mu>Termos de uso, política de privacidade e cookies.</small></p><div class=sv-row><button class=mp-chip data-a=termos>${ic('file')} Termos de uso e privacidade</button></div><div class=sv-row><button class=mp-chip data-a=cookiesReset>${ic('cookie')} Revisar cookies</button></div></div>`}});
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.btn,.btn2,nav button');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&AMO){AMO=false;hdr()}});
-document.addEventListener('click',e=>{if(AMO&&!e.target.closest('#am,[data-a=am]')){AMO=false;hdr()}});
+document.addEventListener('click',e=>{if(AMO&&e.target.isConnected&&!e.target.closest('#am,[data-a=am]')){AMO=false;hdr()}});
 
 /* ===== Camada para celular: barra inferior com "Mais", folhas deslizantes e instalação ===== */
 const PWA=true;let IP=null,SY=null;
