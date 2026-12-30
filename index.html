@@ -4591,8 +4591,8 @@ function cmV(){setTimeout(()=>{mount();refreshPreview()},0);const TAB=CM.uiTab||
     ${toolbar}
     <div class="cm-scorehd"><span class="ms-hint">${CM.tracks.length} pauta(s) · ${maxM} compassos</span>
      <span class="cm-zoom"><button class="ms-btn" data-a="cm2ZoomOut">−</button><span class="ms-hint">${Math.round(CM.zoom*100)}%</span><button class="ms-btn" data-a="cm2ZoomIn">+</button><button class="ms-btn" data-a="cm2NewMeasure">+ Compasso</button></span></div>
-    <div class="cm-score"><div id="cmpautawrap" style="overflow-x:auto">${scoreSvg()}</div></div>
-    <details class="cm-prev" open><summary>Prévia da partitura</summary><div id="cmpreview" style="overflow-x:auto;min-height:120px"></div></details>
+    <div class="cm-score"><div id="cmpreview" style="overflow-x:auto;min-height:260px"></div></div>
+    
    </div>
    <aside class="cm-side">${side}</aside>
   </div>
@@ -4611,7 +4611,7 @@ function cmV(){setTimeout(()=>{mount();refreshPreview()},0);const TAB=CM.uiTab||
  window.cmV=function(){return cmV()};
  function status(s,err=false){CM.status=s;let e=document.getElementById('cmst');if(e){e.textContent=s;e.style.color=err?'#c43e4b':'';}}
  function readFields(){let t=document.getElementById('cmtit');if(t)CM.title=t.value.trim()||'Sem título';let b=document.getElementById('cmbpm');if(b){let n=+b.value;if(n>=30&&n<=300)CM.tempo=n;}let m=document.getElementById('cm2meter');if(m){let [a,c]=m.value.split('/').map(Number);CM.timeBeats=a;CM.timeUnit=c;}let k=document.getElementById('cm2key');if(k)CM.keySig=k.value;let mt=document.getElementById('cm2metro');if(mt)CM.metronome=mt.checked;}
- function draw(){let w=document.getElementById('cmpautawrap');if(w)w.innerHTML=scoreSvg();mount();status('Alterações locais. Salve ou sincronize para manter uma cópia na nuvem.');render();}
+ function draw(){mount();status('Alterações locais. Salve ou sincronize para manter uma cópia na nuvem.');render();}
  function mount(){/* cliques tratados por ouvinte único (delegação) */}
  let prevT=null;
  function refreshPreview(){clearTimeout(prevT);prevT=setTimeout(mountView,300)}
