@@ -2170,7 +2170,27 @@ dialog{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:to
   .cm-play #cmst{grid-column:1 / -1;margin-left:0;max-width:none;text-align:center}
 }
 .cm-bpm input{background:#fff!important;color:#1c2b4a!important}
-</style><style>.cm-txtsel{outline:2px solid #2563eb;outline-offset:2px;background:#eff6ff!important}</style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
+</style><style>.cm-txtsel{outline:2px solid #2563eb;outline-offset:2px;background:#eff6ff!important}</style><style>
+/* Menu da conta no computador: painel compacto, × no canto, sem a alça de celular */
+#dg #am button:not(.am-x){width:100%!important}
+#dg #am .am-x{width:36px!important;height:36px!important;min-height:36px!important;padding:0!important;display:grid!important;place-items:center;border-radius:50%!important;border:1px solid var(--ln)!important;background:rgba(255,255,255,.6)!important;color:var(--tx)!important;font-size:22px!important;line-height:1;cursor:pointer}
+#dg #am .am-x:hover{background:#fff!important}
+#dg #am button:not(.am-x){color:var(--tx)!important}
+#dg #am button:not(.am-x) svg{color:var(--ac,#2563eb);stroke:currentColor}
+#dg #am .mh2 b{color:var(--tx)!important}
+#dg #am button[data-a=xout]{color:#f87171!important}
+#dg #am button[data-a=xout] svg{color:#f87171!important}
+#dg #am .mh2 small{color:var(--mu)!important}
+:root[data-theme=dark] #dg #am button:not(.am-x),:root:not([data-theme=light]) #dg #am button:not(.am-x){color:#e6edff!important}
+:root[data-theme=dark] #dg #am .mh2 b,:root:not([data-theme=light]) #dg #am .mh2 b{color:#f3f6ff!important}
+:root[data-theme=dark] #dg #am button:not(.am-x) svg,:root:not([data-theme=light]) #dg #am button:not(.am-x) svg{color:#8fb4ff}
+@media (min-width:761px){
+  dialog:has(#am){width:min(440px,92vw)!important;max-height:86vh;margin:auto!important;border-radius:26px!important;padding:16px 18px 20px!important}
+  dialog:has(#am)::before{display:none!important}
+  #dg #am .mh2{border-bottom:1px solid var(--ln)}
+  #dg #am button:not(.am-x){padding:12px 14px;min-height:48px;border-radius:16px}
+}
+</style></head><body><div class=bg><i></i><i></i><i></i><i></i><i></i></div><div class=app><nav id=nv></nav><div class=col><header id=tp></header><main id=v><div style="padding:20px">
   <div class="sk" style="width:140px;height:26px;border-radius:8px;margin-bottom:16px;display:block"></div>
   <div class="sk" style="width:100%;height:90px;border-radius:16px;margin-bottom:14px;display:block"></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px">
@@ -2714,7 +2734,7 @@ if(trV&&window.MutationObserver){
 function hdr(){const el=$('#tp');if(!el)return;const f=(ME.name||'').split(' ')[0],dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
 el.innerHTML=`<div class=tl><img class=ml src="${WL}" alt="Orquestra Som do Céu"><span class=gr>Olá${f?', '+esc(f):''}</span><small>${dt} · Versão ${SISTEMA_VERSAO}</small></div><div class=ac>${syncH()}<div class=acr>${notifH()}<button class=chip data-a=am aria-haspopup=menu aria-expanded=${AMO} aria-label="Menu da conta">${av({name:ME.name||'U',photo:ME.av},36)}<span class=cn><b>${esc(ME.name||'Minha conta')}</b><small>${RN[ROLE]}</small></span><i class=dot title="Sessão ativa"></i>${ic('chev')}</button></div>${AMO?menuH():''}</div>`}
 function countUp(){if(typeof performance=='undefined')return;document.querySelectorAll('#v .k b').forEach(b=>{const n=+b.textContent;if(!/^\d+$/.test(b.textContent)||n<2)return;const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/700);b.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
-Object.assign(AC,{am:()=>{AMO=false;hdr();openD(menuH().replace('<div id=am role=menu>','<div id=am role=menu><div style="display:flex;justify-content:flex-end;margin:-4px -4px 2px"><button type=button data-a=cd aria-label="Fechar menu" style="width:36px;height:36px;border-radius:50%;border:0;background:var(--sb);color:var(--tx);font-size:22px;line-height:1;cursor:pointer">&times;</button></div>'))},mi:({t,p})=>{AMO=false;closeD();tab=t;if(p)CCT=p;render();scrollTo(0,0)},hp:()=>{AMO=false;hdr();openD(helpH())}});
+Object.assign(AC,{am:()=>{AMO=false;hdr();openD(menuH().replace('<div id=am role=menu>','<div id=am role=menu><div style="display:flex;justify-content:flex-end;margin:-4px -4px 2px"><button type=button class=am-x data-a=cd aria-label="Fechar menu">&times;</button></div>'))},mi:({t,p})=>{AMO=false;closeD();tab=t;if(p)CCT=p;render();scrollTo(0,0)},hp:()=>{AMO=false;hdr();openD(helpH())}});
 Object.assign(CCP,{pf(){const s=(k,l,o)=>`<label>${l}<select data-pk=${k}>${o.map(([v,t])=>`<option value=${v} ${PREF[k]==v?'selected':''}>${t}</option>`).join('')}</select></label>`;return`<div class=card><h3>Preferências deste aparelho</h3><p><small class=mu>Valem só para você, neste navegador, e são lembradas nas próximas visitas. Em “Automático”, vale o tema padrão do grupo (definido em Ajustes).</small></p><div class=fg>${s('theme','Tema',[['auto','Automático'],['light','Claro'],['dark','Escuro']])}${s('motion','Animações',[['full','Completas'],['reduced','Reduzidas']])}${s('glass','Efeito vidro e desfoque',[['on','Ativado'],['off','Desativado (mais leve)']])}${s('size','Tamanho do texto',[['normal','Normal'],['big','Grande']])}</div></div><div class=card><h3>Efeitos sonoros</h3><p><small class=mu>Cliques, trocas de aba, respostas da IA e avisos. Valem só para este aparelho.</small></p><div class=sv-row><button class="mp-chip mp-som${SOM.on?' on':''}" data-a=somTog>${SOM.on?'Ligados':'Desligados'}</button></div><label class=sv-lab>Volume <b id=somvN>${SOM.vol}%</b><input type=range id=somv min=0 max=100 step=5 value=${SOM.vol} class=sv-range></label></div><div class=card><h3>Privacidade</h3><p><small class=mu>Termos de uso, política de privacidade e cookies.</small></p><div class=sv-row><button class=mp-chip data-a=termos>${ic('file')} Termos de uso e privacidade</button></div><div class=sv-row><button class=mp-chip data-a=cookiesReset>${ic('cookie')} Revisar cookies</button></div></div>`}});
 document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.btn,.btn2,nav button');if(!t)return;const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&AMO){AMO=false;hdr()}});
