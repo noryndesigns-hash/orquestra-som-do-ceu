@@ -2217,7 +2217,7 @@ const grp=(ds,ms)=>{let p=0,f=0,j=0;ds.forEach(d=>ms.forEach(m=>{if(m.joined>d)r
 const av=(m,z=40)=>m.photo||m.photoId?`<img class=av alt="" src="${esc(m.photoId?(PURL[m.photoId]||PH0):m.photo)}" style="width:${z}px;height:${z}px">`:`<span class=av style="width:${z}px;height:${z}px;font-size:${z/2.3}px">${esc((m.name||'?')[0]).toUpperCase()}</span>`;
 const ab=n=>{const p=n.trim().split(/\s+/);return p.length>1?p[0]+' '+p[p.length-1][0]+'.':p[0]},C=(l,v,s='')=>`<div class="card k"><small>${l}</small><b>${v}</b><span>${s}</span></div>`,bar=(l,v,t,c,id)=>`<div class=br ${id?`data-a=pf data-id=${id}`:''}><span class=bl title="${esc(l)}">${esc(l)}</span><div class=tr><i style="width:${Math.max(v||0,1)}%;background:${c}"></i></div><b>${t}</b></div>`,pl=s=>(s.lvl?`<span class="pill l${s.lvl}">${['','Amarelo','Laranja','Vermelho'][s.lvl]}: ${s.k} faltas seguidas</span> `:'')+(s.low?'<span class="pill l2">Frequência baixa</span>':'');
 const nxs=k=>{const o=[],t=T();for(let i=0;o.length<k&&i<200;i++){const d=add(t,i);sched(d)&&!isC(d)&&o.push(d)}return o};
-const toast=(t,e,dur)=>{tocar(e?'erro':(somDoTexto(t)||'aviso'));const x=$('#ts');x.textContent=t;x.className=e?'er':'';x.style.display='block';clearTimeout(tt);tt=setTimeout(()=>x.style.display='none',dur||(e?6000:2500))},openD=h=>{const g=$('#dg');clearTimeout(CT);g.classList.remove('out');g.innerHTML=h;g.open||g.showModal()},closeD=()=>{const g=$('#dg');if(!g.open)return;g.classList.add('out');CT=setTimeout(()=>{g.close();g.classList.remove('out')},170)},ask=(m,f)=>{CB=f;openD(`<p>${m}</p><div class=row><button class=btn data-a=ok>Confirmar</button><button class=btn2 data-a=cd>Cancelar</button></div>`)};
+window.tsOut=x=>{if(!x||x.style.display==='none'||x.classList.contains('ts-out'))return;x.classList.add('ts-out');setTimeout(()=>{x.style.display='none';x.classList.remove('ts-out')},220)};const toast=(t,e,dur)=>{tocar(e?'erro':(somDoTexto(t)||'aviso'));const x=$('#ts');const ms=dur||(e?6000:2500);clearTimeout(tt);x.classList.remove('ts-out');x.textContent=t;x.className=(e?'er ':'')+'ts-in';x.style.setProperty('--ts-dur',ms+'ms');x.style.display='block';void x.offsetWidth;tt=setTimeout(()=>window.tsOut(x),ms)},openD=h=>{const g=$('#dg');clearTimeout(CT);g.classList.remove('out');g.innerHTML=h;g.open||g.showModal()},closeD=()=>{const g=$('#dg');if(!g.open)return;g.classList.add('out');CT=setTimeout(()=>{g.close();g.classList.remove('out')},170)},ask=(m,f)=>{CB=f;openD(`<p>${m}</p><div class=row><button class=btn data-a=ok>Confirmar</button><button class=btn2 data-a=cd>Cancelar</button></div>`)};
 async function W(fn,ok){if(!db){toast('Banco de dados indisponível: nada foi salvo.',1);return false}if(RO){toast('Seu perfil é somente consulta.',1);return false}if(BUSY){toast('Aguarde a operação em andamento.',1);return false}BUSY=1;try{await Promise.race([fn(),new Promise((_,rj)=>setTimeout(()=>rj(new Error('timeout')),20000))]);ok&&toast(ok);return true}catch(e){toast(e.message==='timeout'?'A operação demorou demais. Verifique sua conexão.':errMsg(e),1);return false}finally{BUSY=0}}
 const qw=(p,f)=>QQ[p]=(QQ[p]||Promise.resolve()).catch(()=>{}).then(f),wr=(d,o,mt)=>qw('att/'+d,async()=>{const r=db.doc('att/'+d),b=mt?{m:o,meta:mt}:{m:o};await((S.att[d]||EX[d])?r.update(b):r.set(b));EX[d]=1});
 const roll=d=>ML().filter(m=>(!m.joined||m.joined<=d)&&(m.active!==false||rec(d,m.id))),gd=(d,id)=>(DR[d]&&DR[d][id])||{s:'F'},cn=d=>{const c={P:0,F:0,J:0};roll(d).forEach(m=>c[gd(d,m.id).s]++);return c},cH=d=>{const c=cn(d),t=(k,i,n,l)=>`<div class="fs-t ${k}"><span class=fs-i>${ic(i)}</span><div><b>${n}</b><small>${l}</small></div></div>`;return`<div class=fs-stats>${t('p','checkC',c.P,'Presentes')}${t('f','xC',c.F,'Faltas')}${t('j','file',c.J,'Justificadas')}${t('n','users',c.P+c.F+c.J,'Na chamada')}</div>`},rowH=(d,m)=>{const r=gd(d,m.id),on=r.s=='P';return`<div class=ck><input type=checkbox id=c_${m.id} data-c=${m.id} ${on?'checked':''}><label for=c_${m.id}>${av(m,40)}<span>${esc(m.name)}<small class=js>${r.s=='J'?' · '+esc(r.reason):''}</small></span></label><button class="btn2 jb" data-a=jf data-d=${d} data-id=${m.id} ${on?'hidden':''}>${r.s=='J'?'Justificativa':'Justificar'}</button></div>`};
@@ -3639,7 +3639,7 @@ Object.assign(AC,{
 setTimeout(bannerCookies,700);
 
 // Pop-up de alerta: toque para fechar
-(()=>{const x=document.getElementById('ts');if(x)x.addEventListener('click',()=>{x.style.display='none'})})();
+(()=>{const x=document.getElementById('ts');if(x)x.addEventListener('click',()=>{window.tsOut(x)})})();
 
 /* ══ Trilha instrumental da tela inicial ══════════════════════════════════ */
 const TRILHA={on:false,mudo:false,timer:null,passo:0};
@@ -5233,7 +5233,7 @@ table tbody tr:hover{background:rgba(23,51,186,.06)}
 @keyframes bd-dot{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
 @keyframes bd-spark{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(var(--sx),var(--sy)) scale(1);opacity:0}}
 @keyframes bd-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
-@keyframes bd-glow{0%,100%{box-shadow:0 0 0 0 rgba(199,148,43,0)}50%{box-shadow:0 0 18px 2px rgba(199,148,43,.45)}}
+@keyframes bd-glow{0%,100%{box-shadow:0 0 0 0 rgba(199,148,43,0)}50%{box-shadow:0 0 12px 0 rgba(199,148,43,.28)}}
 @keyframes bd-sheen{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(220%) skewX(-18deg)}}
 
 /* Calendário: entrada ao trocar o mês, dias com aniversário reagem ao mouse */
@@ -5248,13 +5248,8 @@ table tbody tr:hover{background:rgba(23,51,186,.06)}
 
 /* Cartões de aniversariantes: deslizam ao passar o mouse */
 .bdc{transition:transform .22s ease,box-shadow .22s ease,background-color .22s ease;position:relative;overflow:hidden}
-.bdc:hover{transform:translateX(5px);box-shadow:0 8px 20px rgba(11,25,86,.12)}
+.bdc:hover{box-shadow:0 8px 20px rgba(11,25,86,.12)}
 .bdc .ag{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
-.bdc:hover .ag{transform:scale(1.12) rotate(-4deg)}
-.bdc.hoje{animation:bd-glow 2.4s ease-in-out infinite}
-.bdc.hoje::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:bd-sheen 3.2s ease-in-out infinite}
-.bdc.hoje:hover{transform:translateX(5px) scale(1.01)}
-.bdc.hoje b{animation:bd-wiggle 1.6s ease-in-out infinite;display:inline-block}
 
 /* Faixa de contadores: destaque ao passar o mouse */
 .bdk{transition:transform .2s ease,box-shadow .2s ease}
@@ -5271,5 +5266,18 @@ table tbody tr:hover{background:rgba(23,51,186,.06)}
 .bdp .btn2:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(11,25,86,.16)}
 
 @media (prefers-reduced-motion:reduce){.cal,.cd,.cd b::after,.cd.td,.bdc,.bdc::after,.bdc b,.bdc.hoje,.bdk,.bdk b,.bd-banner::after{animation:none!important;transition:none!important}}
+</style>
+
+<style id="toast-motion">
+/* Avisos: entram com mola, saem suavemente e mostram o tempo restante numa barra */
+#ts{overflow:hidden;padding-bottom:14px}
+@keyframes ts-in{0%{opacity:0;transform:translate(-50%,28px) scale(.9)}60%{opacity:1;transform:translate(-50%,-3px) scale(1.01)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes ts-out{from{opacity:1;transform:translate(-50%,0) scale(1)}to{opacity:0;transform:translate(-50%,18px) scale(.94)}}
+@keyframes ts-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+#ts.ts-in{animation:ts-in .46s cubic-bezier(.22,1.2,.36,1) both}
+#ts.ts-out{animation:ts-out .22s cubic-bezier(.4,0,1,1) both}
+#ts::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:currentColor;opacity:.35;transform-origin:left center;animation:ts-bar var(--ts-dur,2.5s) linear both}
+#ts.ts-out::after{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#ts.ts-in,#ts.ts-out,#ts::after{animation:none!important}}
 </style>
 </body></html>
