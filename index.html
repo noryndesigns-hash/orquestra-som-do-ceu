@@ -853,7 +853,7 @@ main:has(.au-page){max-width:none!important;width:100%;padding:0!important;margi
 /* Confetes */
 .cf-box{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}
 .cf{position:absolute;top:-24px;display:block;opacity:.95;animation-name:cf-cai;animation-timing-function:cubic-bezier(.3,.1,.6,1);animation-fill-mode:forwards}
-@keyframes cf-cai{0%{transform:translate(0,-6vh) rotate(0deg)}100%{transform:translate(var(--sw),112vh) rotate(var(--rot))}}
+@keyframes cf-cai{0%{transform:translate(0,-6vh) rotate(0deg);opacity:1}85%{opacity:1}100%{transform:translate(var(--sw),112vh) rotate(var(--rot));opacity:0}}
 
 /* ══ Banner de cookies e termos ═══════════════════════════════════════════ */
 .ck-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 28px));z-index:9000;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:22px;background:rgba(12,22,48,.92);color:#fff;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 50px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.12);animation:ck-sobe .6s cubic-bezier(.34,1.3,.64,1) both}
@@ -3536,25 +3536,32 @@ function parabensMusica(){
   [523,659,784,1047].forEach(f=>instrumentoParabens('todos',f,1.8,t));
   tom(131,1.8,'triangle',.08,t);
 }
-function confete(qtd=140){
+function confete(qtd=160){
   if(!PODE_MOVER())return;
   const cores=['#22abe2','#1733ba','#f6c343','#ff8fb4','#7ef0b0','#ffffff'];
   const caixa=document.createElement('div');caixa.className='cf-box';
+  let fim=0;
   for(let i=0;i<qtd;i++){
     const p=document.createElement('i');p.className='cf';
+    const b=document.createElement('b');
+    const atraso=Math.random()*1.4, dur=6.5+Math.random()*2.8;
+    fim=Math.max(fim,atraso+dur);
     p.style.left=(Math.random()*100)+'%';
-    p.style.background=cores[i%cores.length];
-    p.style.width=(6+Math.random()*6)+'px';
-    p.style.height=(10+Math.random()*8)+'px';
-    p.style.borderRadius=Math.random()<.4?'50%':'3px';
-    p.style.animationDelay=(Math.random()*.7)+'s';
-    p.style.animationDuration=(2.8+Math.random()*2)+'s';
-    p.style.setProperty('--sw',(Math.random()*160-80)+'px');
-    p.style.setProperty('--rot',(Math.random()*900-450)+'deg');
+    const w=6+Math.random()*6, h=10+Math.random()*8;
+    p.style.width=w+'px';p.style.height=h+'px';
+    b.style.background=cores[i%cores.length];
+    b.style.borderRadius=Math.random()<.35?'50%':'3px';
+    p.style.animationDelay=atraso+'s';
+    p.style.animationDuration=dur+'s';
+    b.style.animationDuration=(1.4+Math.random()*1.6)+'s';
+    b.style.animationDelay=(-Math.random()*3)+'s';
+    p.style.setProperty('--sw',(Math.random()*240-120)+'px');
+    p.style.setProperty('--rot',(Math.random()*1080-540)+'deg');
+    p.appendChild(b);
     caixa.appendChild(p);
   }
   document.body.appendChild(caixa);
-  setTimeout(()=>caixa.remove(),5600);
+  setTimeout(()=>caixa.remove(),Math.ceil((fim+.6)*1000));
 }
 function bdCelebrar(){
   if(!S.ok||tab!='bd')return;
@@ -5262,6 +5269,8 @@ table tbody tr:hover{background:rgba(23,51,186,.06)}
 .bd-banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
 .bd-banner:hover::after{transform:translateX(120%)}
 
+/* Cartão do aniversário de hoje: sem animação */
+.bdc.hoje,.bdc.hoje *{animation:none!important;transition:none!important}
 /* Botões de mês: reagem antes do clique */
 .bdp .btn2:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(11,25,86,.16)}
 
@@ -5279,5 +5288,10 @@ table tbody tr:hover{background:rgba(23,51,186,.06)}
 #ts::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:currentColor;opacity:.35;transform-origin:left center;animation:ts-bar var(--ts-dur,2.5s) linear both}
 #ts.ts-out::after{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){#ts.ts-in,#ts.ts-out,#ts::after{animation:none!important}}
+</style>
+<style id="confete-motion">
+.cf b{display:block;width:100%;height:100%;animation-name:cf-sway;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;transform-style:preserve-3d;backface-visibility:visible}
+@keyframes cf-sway{0%{transform:translateX(-12px) rotateX(0deg) rotateY(0deg)}50%{transform:translateX(12px) rotateX(180deg) rotateY(25deg)}100%{transform:translateX(-12px) rotateX(360deg) rotateY(-25deg)}}
+@media (prefers-reduced-motion:reduce){.cf b{animation:none}}
 </style>
 </body></html>
